@@ -2,7 +2,7 @@
 categories: ~
 dependencies: '*.md.ru'
 keywords: heyoka, иконоборчество
-status: проверено=45676
+status: проверено=55231
 title: Случайные мысли Джо
 ---
 
@@ -23,9 +23,23 @@ title: Случайные мысли Джо
 
 Я [ИНТДЖ-А](https://www.16personalities.com/intj-personality) тип человека, который ценит эклектичные, ненормальные, нетипичные аспекты жизни. Я освоил [Вин Чунь](https://www.youtube.com/watch?v=Qexxe6ANG2o) в средней школе, [Физическая математика](https://www.math.stonybrook.edu/~leontak/#:~:text=joseph%20schaefer) в университете, и [Проектирование оптимизации](https://www.linkedin.com/in/joesuf4) в моей профессиональной карьере.
 
+### Математические статьи о тройных продуктах собственных функций и спектральной геометрии
+
+![TripleProducts](index.page/triple-products)
+
+- [Первый](triple-products.pdf.en)
+- [Второй](schrodinger-operators.pdf.en)
+- [Третий](spheres.pdf.en)
+
 ### Личная жизнь
 
 Женат на самой удивительной женщине на Земле, чья любовь ко мне благословила нас обоих с драгоценной дочерью.  Мы живем в Южной Флориде и совместно управляем моим S-CORP <https://sunstarsys.com>, который предоставляет оборудование и программное обеспечение инфраструктуры для этого сайта.
+
+<center>
+
+@sunstarsys/status/2023854010390745088
+
+</center>
 
 ### Мой дорогой друг Делия Фриз, ко мне
 

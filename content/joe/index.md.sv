@@ -2,7 +2,7 @@
 categories: ~
 dependencies: '*.md.sv'
 keywords: heyoka, ikonoklast
-status: verifierad=45676
+status: verifierad=55231
 title: Joes slumpartade tankar
 ---
 
@@ -23,9 +23,23 @@ title: Joes slumpartade tankar
 
 Jag är en [INTERN-A](https://www.16personalities.com/intj-personality) typ av person som vårdar de eklektiska, onormala, atypiska aspekterna av livet. Jag behärskar [Wing Chun](https://www.youtube.com/watch?v=Qexxe6ANG2o) i högstadiet, [Fysisk matematik](https://www.math.stonybrook.edu/~leontak/#:~:text=joseph%20schaefer) vid universitetet och [Optimeringsteknik](https://www.linkedin.com/in/joesuf4) i min yrkeskarriär.
 
+### Matematiska papper om tredubbla produkter av egenfunktioner och spektral geometri
+
+![TripleProducts](index.page/triple-products)
+
+- [Första](triple-products.pdf.en)
+- [Andra](schrodinger-operators.pdf.en)
+- [Tredje](spheres.pdf.en)
+
 ### Privatliv
 
 Gift med den mest fantastiska kvinnan på jorden, vars kärlek till mig välsignade oss båda med en dyrbar dotter.  Vi bor i södra Florida och driver tillsammans min S-CORP <https://sunstarsys.com>, som tillhandahåller infrastrukturmaskinvara och -programvara för den här webbplatsen.
+
+<center>
+
+@sunstarsys/status/2023854010390745088
+
+</center>
 
 ### Min kära vän Delia Frees, till mig
 
@@ -81,7 +95,7 @@ pie
 
 -----
 
-## Experiment
+## Experimentering
 
 ### Sandlåda: SSI Mindmap
 
