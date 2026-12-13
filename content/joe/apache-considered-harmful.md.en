@@ -3,7 +3,7 @@ Dependencies: *.md.en
 Categories: Apache, Perl
 Keywords: apache,httpd,mod_apreq2,libapreq2,mod_perl
 Important: commentAB
-Status: verified=54927
+Status: verified
 
 <div class="right">
 
@@ -63,7 +63,7 @@ Long story short, [they commented out the test](https://github.com/apache/apreq/
 
 Why do I care now? Because I'm the sucker [users reach out to for answers](https://www.mail-archive.com/dev@httpd.apache.org/msg77426.html) as a known subject matter expert.
 
-This sucks,[^2] but I'm sorry to tell you that my days wearing the Superman cape at Apache ended about a decade ago.
+This sucks,[^2] but I'm sorry to tell you that my days wearing the Superman cape at Apache[^3] ended about a decade ago.
 
 In any case, best I can do at this point is show you my production source tree for libapreq2 &mdash; @joesuf4/apreq (and @joesuf4/mod_perl).
 
@@ -72,5 +72,7 @@ In any case, best I can do at this point is show you my production source tree f
 [^1]. One doesn't simply "resign from The ASF".  To make a clean break, one must resign from not just The ASF membership, but from every project/committee one is a member of.  Otherwise one winds up drowning in neverending hellish Apache email spam.
 
 [^2]. The beta males mothballed the @apache/apreq project, and are moving on to @apache/mod_perl, because beta males have nothing better to do with their time. [Yann Ylavic](https://projects.apache.org/committee.html?httpd#:~:text=Yann%20Ylavic), the "rookie developer" above who actually worked on apreq while his teammates failed him, did not cast a vote to retire the project. Unsurprising, because he's a problem solver, not a beta male.
+
+[^3]. Turns out none of the dorks who voted out apreq know the POSIX contract for a bucket allocator either. Here's my correcting fork to save your bacon in Q4 2026: @joesuf4/httpd in the 2.4.x branch.
 
 <!-- $Date$ $Author$ $Revision$ -->
