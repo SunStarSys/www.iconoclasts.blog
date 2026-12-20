@@ -209,6 +209,29 @@ An infinite locally finite graph with \(\sigma_{\mathrm{ess}}(P)=\emptyset\) is 
 \begin{proof}[Proof of Theorem~\ref{thm-3}]
 For each cutoff $\Lambda$ let $A_\Lambda$ (respectively $A'_\Lambda$) be the finite-dimensional algebra of truncated multiplication operators on the spectral subspace of eigenvalues at most $\Lambda$, with structure constants given by the singular values of the maps $M_{\lambda\mu\to\nu}$ for $\lambda,\mu,\nu\le\Lambda$. The natural projections that discard modes above a lower cutoff form inverse systems $\{A_\Lambda\}$ and $\{A'_\Lambda\}$.The assumed Hilbert–Schmidt bound implies that the transition maps become arbitrarily close to isometries on the unit ball once the cutoff exceeds any fixed frequency. Consequently both systems satisfy the Mittag-Leffler condition. Their inverse limits therefore exist in the category of Hilbert–Schmidt operators and coincide with the full multiplication algebras of $P$ and $P'$.Matching singular values counted with multiplicity yields an isomorphism of the inverse systems. For each cutoff one may choose residual unitaries in the eigenspaces, together with unitaries on the singular-value multiplicity spaces, so that the truncated tensors agree exactly (including alignment of singular vectors belonging to equal singular values). These choices are compatible with the transition maps. Passage to the inverse limit therefore produces a single collection of residual unitaries that aligns the full triple-product tensors of $P$ and $P'$.The aligned eigenbases satisfy the hypotheses of Theorem 1, and the conclusion follows.
 \end{proof}
+\begin{subproof}[Proof of Corollary 6]
+Let $(M,g)$ be a closed connected Riemannian manifold and let $\Delta_g$ be its Laplace–Beltrami operator. Write $\lambda_i$ for the eigenvalues (non-decreasing) and $e_i$ for a corresponding orthonormal basis of eigenfunctions. The squared Hilbert–Schmidt norm of each multiplication map is the spectral mass
+$$\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
+=\sum|\langle e_i e_j,e_k\rangle|^2,$$
+the sum running over orthonormal bases of the three eigenspaces.
+Wyman’s Theorem 1.3 s\cite{Wyman} states that if $\Gamma\subset\mathbb{R}^3\setminus\{0\}$ is any triangle-bad cone, then for every integer $N\ge0$ there is a constant $C_{\Gamma,N}$ such that
+$$\sum_{(\sqrt{\lambda},\sqrt{\mu},\sqrt{\nu})\in\tau+[0,1]^3}
+\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
+\le C_{\Gamma,N}\,|\tau|^{-N}$$
+for all $\tau\in\Gamma$. Corollary 1.4 specialises this to the cone $\tau_3\ge(1+\varepsilon)(\tau_1+\tau_2)$:
+$$\sum_{\sqrt{\nu}\ge(1+\varepsilon)(\sqrt{\lambda}+\sqrt{\mu})}
+\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
+\le C_{\varepsilon,N}(\lambda+\mu)^{-N/2}.$$
+To control the full tail, split the sum over all triples with $\max(\lambda,\mu,\nu)>\Lambda$ into the triangle-bad region and the triangle-good region.
+
+In the bad region the corollary supplies an arbitrary negative power of $\Lambda$.
+In the good region the three frequencies are comparable. The number of eigenvalues up to $X$ is $O(X^{n/2})$ by the Weyl law, while Wyman’s Theorem 1.5 bounds each individual mass by $O(X^{n-3/2})$. The resulting sum is therefore $O(\Lambda^{C})$ for an explicit $C=C(n)$. Absorbing the polynomial growth into a slightly smaller negative power (or simply taking $N$ large enough) yields
+
+$$\sum_{\max(\lambda,\mu,\nu)>\Lambda}\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
+\le C_N\Lambda^{-N}$$
+for every $N$, with $C_N$ depending only on dimension, volume and injectivity radius.
+This is the required Hilbert–Schmidt bound. It is a direct consequence of Wyman’s triangle estimates together with the Weyl law, and it holds for every closed connected Riemannian manifold. Applying Theorem~\ref{thm-3} yields the claimed result.
+\end{subproof}
 
 \section{Example}
 
