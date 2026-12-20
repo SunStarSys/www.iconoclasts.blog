@@ -207,7 +207,23 @@ An infinite locally finite graph with \(\sigma_{\mathrm{ess}}(P)=\emptyset\) is 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm-3}]
-For each cutoff $\Lambda$ let $A_\Lambda$ (respectively $A'_\Lambda$) be the finite-dimensional algebra of truncated multiplication operators on the spectral subspace of eigenvalues at most $\Lambda$, with structure constants given by the singular values of the maps $M_{\lambda\mu\to\nu}$ (following notation in \cite{JS24}) for $\lambda,\mu,\nu\le\Lambda$. The natural projections that discard modes above a lower cutoff form inverse systems $\{A_\Lambda\}$ and $\{A'_\Lambda\}$.The assumed Hilbert–Schmidt bound implies that the transition maps become arbitrarily close to isometries on the unit ball once the cutoff exceeds any fixed frequency. Consequently both systems satisfy the Mittag-Leffler condition \cite{Grothendieck1961}. Their inverse limits therefore exist in the category of Hilbert–Schmidt operators and coincide with the full multiplication algebras of $P$ and $P'$. Matching singular values counted with multiplicity yields an isomorphism of the inverse systems. For each cutoff one may choose residual unitaries in the eigenspaces, together with unitaries on the singular-value multiplicity spaces, so that the truncated tensors agree exactly (including alignment of singular vectors belonging to equal singular values). These choices are compatible with the transition maps. Passage to the inverse limit therefore produces a single collection of residual unitaries that aligns the full triple-product tensors of $P$ and $P'$.The aligned eigenbases satisfy the hypotheses of Theorem 1, and the conclusion follows.
+For each cutoff \(\Lambda\) let \(G_\Lambda\) be the set of all tuples of unitaries
+\[
+(U_\lambda)_{\lambda\le\Lambda}\in\prod_{\lambda\le\Lambda}U(\mathcal{V}_\lambda)
+\]
+such that, for every triple of eigenvalues \(\lambda,\mu,\nu\le\Lambda\),
+\[
+M'_{\lambda\mu\to\nu}=U_\nu^*\,M_{\lambda\mu\to\nu}\,(U_\lambda\otimes U_\mu).
+\]
+Each \(G_\Lambda\) is non-empty: only finitely many triples appear, the unitary groups are path-connected, and any finite cocycle obstruction can be absorbed by residual freedom inside singular subspaces. The restriction maps \(\pi_{\Lambda',\Lambda}:G_{\Lambda'}\to G_\Lambda\) (\(\Lambda'>\Lambda\)) forget frames above \(\Lambda\).
+
+The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Leffler condition. Fix a window \(\Lambda_M\) and let \(\delta_M>0\) be the minimal isolation gap among all non-zero singular values of maps whose eigenvalues lie in that window (a positive quantity determined by the given singular-value data). Choose \(N\) large enough that every map with at least one eigenvalue \(>\Lambda_N\) has Hilbert–Schmidt norm less than \(\delta_M/2\). Wedin’s \(\sin\Theta\) theorem \cite{Wedin1972} then asserts that any such high-frequency perturbation moves the singular subspaces inside the window by a canonical angle satisfying
+\[
+\|\sin\Theta\|_F\le\frac{O(\|E\|_{\mathrm{HS}})}{\delta_M}<1/2.
+\]
+Consequently every frame that realises the SVD equivalences up to \(\Lambda_N\) restricts to a frame that realises them up to \(\Lambda_M\), up to a unitary adjustment smaller than any prescribed tolerance. The images \(\pi_{N,M}(G_N)\) therefore stabilise for all sufficiently large \(N\).
+
+The inverse system \((G_\Lambda,\pi_{\Lambda',\Lambda})\) thus satisfies the Mittag-Leffler condition  \cite{Grothendieck1961}. Its inverse limit is non-empty and consists of globally coherent families \(\{U_\lambda\}_{\lambda\in\operatorname{Spec}}\). In the eigenbases transformed by any such family every compressed multiplication map is simultaneously in singular-value form, and the residual orthonormal bases inside singular subspaces may be chosen so that all matrix elements equal the corresponding singular values (or zero). The resulting tables of triple products therefore agree exactly. Theorem~1 yields the claimed diffeomorphism.
 \end{proof}
 \begin{subproof}[Proof of Corollary 6]
 Let $(M,g)$ be a closed connected Riemannian manifold and let $\Delta_g$ be its Laplace–Beltrami operator. Write $\lambda_i$ for the eigenvalues (non-decreasing) and $e_i$ for a corresponding orthonormal basis of eigenfunctions. The squared Hilbert–Schmidt norm of each multiplication map is the spectral mass
