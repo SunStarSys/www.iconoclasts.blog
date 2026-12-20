@@ -142,7 +142,9 @@ Generically, isospectral manifolds are isometric if and only if the products as 
 
 \begin{corollary}[dense squares conjecture holds]
 \label{coro-3}
-Let $(M,g)$ and $(N,h)$ be closed connected Riemannian manifolds with squares of real eigenfunctions dense in $L^2$. Order orthonormal eigenbases by non-decreasing eigenvalues so that $\lambda_i(M)=\lambda_i(N)$ for all $i$. If the ordered singular values agree for every eigenspace triple, then $M$ is isometric to $N$.
+Let $(M,g)$ and $(N,h)$ be closed connected Riemannian manifolds whose singular values agree. Order the orthonormal eigenbases $\set{e^i}, \set{f^i}$ by non-decreasing eigenvalues so that $\lambda_i(M)=\lambda_i(N)$ for all $i$. If the vector space spanned by $\set{|e^i|^2}$ is dense in $\mathscr H$,
+$$\bigl|M^{i,j,k}\bigr|=\bigl|N^{i,j,k}\bigr|$$
+for every triple, then $M$ is isometric to $N$.
 \end{corollary}
 
 The motivation for the study of $\set{M^{i,j,k}}$ is loosely derived from the study of the rôle of the bilinear multiplication operator $Y:V\otimes V\rightarrow V((z))$ in the definition of a Vertex Operator Algebra \cite{FBZ04} associated with a Chiral Conformal Field Theory. Here $V$ is the Vector Space of States and $V((z))$ is the space of formal Laurent series in $z$ with coefficients in $V$. Since $V$ often comes equipped as a Hilbert Space with a traditional Fourier series orthonormal basis, indexing $Y$ using the Fourier basis elements of $V$ is only slightly more involved than the $M^{i,j,k}$ case studied here, but quite similar in spirit. However a detailed comparison is out of scope for this article.
@@ -498,14 +500,14 @@ Further, the arguments in the proof of Corollary~\ref{coro-1} are valid even whe
 
 \begin{subproof}[Proof of dense squares conjecture]
 The multiplication map
-$$M_{\alpha,\alpha\to\delta}:\mathscr V_\alpha\otimes \mathscr V_\alpha\to \mathscr V_\delta$$
-has matrix elements (relative to any orthonormal bases) given by the triple products whose first two indices lie in $\mathscr V_\alpha$ and whose third index lies in $\mathscr V_\delta$. Its singular values are invariant under the unitary action of $U(\mathscr V_\alpha)\times U(\mathscr V_\delta)$.The square of a unit vector $v\in \mathscr V_\alpha$ expands as
+$$M_{\alpha\alpha\to\delta}:\mathscr V_\alpha\otimes \mathscr V_\alpha\to \mathscr V_\delta$$
+has matrix elements (relative to any orthonormal bases) given by the triple products whose first two indices lie in $\mathscr V_\alpha$ and whose third index lies in $V_\delta$. Its singular values are invariant under the unitary action of $U(\mathscr V_\alpha)\times U(\mathscr V_\delta)$.The square of a unit vector $v\in V_\alpha$ expands as
 $$|v|^2=\sum_\delta P_{\mathscr V_\delta}(|v|^2),$$
-where the component in $\mathscr V_\delta$ is precisely the image of $v\otimes v$ under $M_{\alpha\alpha\to\delta}$. Thus the singular values of these maps are the basis-independent replacements for the absolute values of the individual Fourier coefficients of squares. Any multilinear integral of squares expands into a complete contraction of these Fourier components against one final multiplication tensor. The contraction is invariant under simultaneous unitary changes of basis in every eigenspace. Therefore the integral depends on the eigenfunctions only through the singular values of the maps $M_{\bullet,\bullet\to\bullet}$. Matching singular values imply matching integrals of all products of squares.
+where the component in $\mathscr V_\delta$ is precisely the image of $v\otimes v$ under $M_{\alpha\alpha\to\delta}$. Thus the singular values of these maps are the basis-independent replacements for the absolute values of the individual Fourier coefficients of squares. Any multilinear integral of squares expands into a complete contraction of these Fourier components against one final multiplication tensor. The contraction is invariant under simultaneous unitary changes of basis in every eigenspace. Therefore the integral depends on the eigenfunctions only through the singular values of the maps $M_{\bullet\bullet\to\bullet}$. Matching singular values imply matching integrals of all products of squares.
 
-Following the same $C^*$ isometry construction as in the proof of Theorem~\ref{thm}, density of the Gram matrix constructed from real squares of eigenfunctions implies it is representable as a diffeomorphism $F$ that preserves $\Gamma$ $$\Gamma_N\bigl(F^*(\phi^2)\bigr)=F^*\bigl(\Gamma_M(\phi^2)\bigr).$$
+Hence the Gram matrices of the two dense families of squares coincide. Following the same $C^*$ isometry construction as in the proof of Theorem~\ref{thm}, this Gram matrix map is representable as a diffeomorphism $F$ that preserves $\Gamma$ $$\Gamma_N\bigl(F^*(\phi^2)\bigr)=F^*\bigl(\Gamma_M(\phi^2)\bigr).$$
 
-Hence $F$ is a Riemannian isometry.
+Hence it is a Riemannian isometry.
 \end{subproof}
 
 \begin{remark}[Associativity and Crossing] Suppose a compact Riemannian manifold $M$ carries a smooth right $G$-action by isometries, with $G$ a connected Lie group, so that the Laplace–Beltrami operator commutes with the action and $L^2(M)$ decomposes into unitary representations of $G$. The associativity identity (in a real basis)
