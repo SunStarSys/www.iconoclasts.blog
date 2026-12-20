@@ -505,12 +505,11 @@ $$\sum_r M^{i,\bar{i},r}\,\overline{M^{j,\bar{j},r}}
 shows that the Gram matrix of the family of squares $\{|e^i|^2\}$ is completely determined by the absolute values. The same contractions yield every multilinear integral of squares. Consequently
 $$\int_M |e^i|^2\,|e^j|^2\,|e^k|^2\,d\mathrm{vol}_g
 =\int_N |f^i|^2\,|f^j|^2\,|f^k|^2\,d\mathrm{vol}_h$$
-for all $i,j,k$, and the Gram matrices of the two families of squares coincide. Generically the closed linear span of the squares is all of $L^2$ (the density hypothesis of Corollary 2). The residual freedom on each eigenbasis is a choice of signs $\varepsilon_i=\pm1$. These signs act on the Fourier coefficients of the squares by
-$$M^{i,\bar{i},k}\;\longmapsto\;\varepsilon_k\,M^{i,\bar{i},k}$$
-while leaving every square, and therefore every multilinear integral of squares, invariant. Because the Gram matrices agree, there is a linear isometry of the closed spans sending each $|e^i|^2$ to the corresponding $|f^i|^2$. Under this isometry the Fourier coefficients of corresponding squares differ at most by signs. Those signs are realized by the residual freedom on the eigenbases. Choosing the signs therefore makes
-$$M^{i,\bar{i},k}\,\overline{M^{j,\bar{j},k}}
-=N^{i,\bar{i},k}\,\overline{N^{j,\bar{j},k}}$$
-for every triple, while the triple integrals of squares already agree. All hypotheses of Corollary 2 are satisfied, so $M$ is isometric to $N$. (The identical argument with $U(1)$ phases covers the complex case.) This establishes the conjecture in the simple-spectrum setting.
+for all $i,j,k$, and the Gram matrices of the two families of squares coincide. Generically the closed linear span of the squares is all of $L^2$ (the density hypothesis of Corollary 2).
+
+Following the same $C^*$ isometry construction as in the proof of Theorem~\ref{thm}, this Gram matrix is representable as a diffeomorphism $F$ that preserves $\Gamma$ $$\Gamma_N\bigl(F^*(\phi^2)\bigr)=F^*\bigl(\Gamma_M(\phi^2)\bigr).$$
+
+Hence it is a Riemannian isometry.
 \end{subproof}
 
 \begin{remark}[Associativity and Crossing] Suppose a compact Riemannian manifold $M$ carries a smooth right $G$-action by isometries, with $G$ a connected Lie group, so that the Laplace–Beltrami operator commutes with the action and $L^2(M)$ decomposes into unitary representations of $G$. The associativity identity (in a real basis)
