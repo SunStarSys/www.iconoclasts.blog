@@ -38,7 +38,7 @@
 
 % Metadata
 \title{Triple Products of Eigenfunctions and Schr\"odinger/Witten Operators\footnote{Dedicated to Autumn.}}
-\date{2026\\October}
+\date{2026\\December}
 \author{Joe Schaefer\\President, SunStar Systems\\ \href{mailto://Joe\%20Schaefer,\%20Ph.D.\%20<joe@sunstarsys.com>}{joe@sunstarsys.com}\footnote{with assistance from Grok.}}
 
 % Theorem, Lemma, etc
@@ -131,6 +131,9 @@ $$\sum_{\max(\lambda,\mu,\nu)>\Lambda}\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2\l
 for every positive integer $N$. Suppose $P$ and $P'$ are isospectral and that all corresponding multiplication maps have identical singular values, counted with multiplicity. Then the conclusion of Theorem 1 holds.
 \end{theorem}
 
+\begin{corollary}
+On a closed connected Riemannian manifold, the ordered set of singular values of the multiplication map (restricted to eigenspaces), together with the spectrum of the Laplacian, form a neccessary and sufficient set of Riemannian invariants to characterize the manifold's isometry class.
+\end{corollary}
 \begin{corollary}
 \label{coro-g}
 Suppose compact $G$ acts by automorphisms of both operators and of both products, and $U$ is a $G$-equivariant spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$. Then the diffeomorphism $F$ of Theorem 1 is $G$-equivariant.
