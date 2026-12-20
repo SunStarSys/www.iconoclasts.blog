@@ -1,13 +1,4 @@
 {
-  "deletions": {
-    "files": {
-      "seg_ov": {
-        "count": "46",
-        "filename": "seg_ow/deletions-seg_ov.bv"
-      }
-    },
-    "format": "1"
-  },
   "documents": {
     "format": "2"
   },
@@ -16,28 +7,30 @@
   },
   "lexicon": {
     "counts": {
-      "categories": "13",
-      "content": "5669",
-      "keywords": "103",
-      "path": "54",
+      "acl": "5",
+      "categories": "23",
+      "content": "6559",
+      "keywords": "162",
+      "path": "153",
       "status": "18",
-      "title": "72"
+      "title": "139"
     },
     "format": "3",
     "index_counts": {
+      "acl": "1",
       "categories": "1",
-      "content": "45",
-      "keywords": "1",
-      "path": "1",
+      "content": "52",
+      "keywords": "2",
+      "path": "2",
       "status": "1",
-      "title": "1"
+      "title": "2"
     }
   },
   "postings": {
     "format": "1"
   },
   "segmeta": {
-    "count": "54",
+    "count": "153",
     "field_names": [
       "",
       "status",
@@ -50,11 +43,11 @@
       "keywords"
     ],
     "format": "1",
-    "name": "seg_ow"
+    "name": "seg_7d"
   },
   "sort": {
     "counts": {
-      "path": "54"
+      "path": "153"
     },
     "format": "3",
     "null_ords": {},
