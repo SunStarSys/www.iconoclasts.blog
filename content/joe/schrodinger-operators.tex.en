@@ -124,13 +124,20 @@ Conversely, any spectral identification that intertwines $\Phi_\mu$ and $\Phi_\n
 The spectrum of $P_{\alpha,V}$ does not determine $(g,\alpha,V)$. On $\mathbb{R}$ this is the McKean–Trubowitz class of the oscillator \cite{MT82}. On closed manifolds there are isospectral potentials that are not isometric \cite{GS03}. Theorem 1 is the statement that the missing invariant is the multiplication table $\Phi_\mu$.
 \end{remark}
 
+\begin{theorem}
+\label{thm-3}
+Let $P$ and $P'$ be operators satisfying the hypotheses of Theorem 1. Assume in addition that the Hilbert–Schmidt tails of their multiplication maps satisfy
+$$\sum_{\max(\lambda,\mu,\nu)>\Lambda}\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2\le C_N\Lambda^{-N}$$
+for every positive integer $N$. Suppose $P$ and $P'$ are isospectral and that all corresponding multiplication maps have identical singular values, counted with multiplicity. Then the conclusion of Theorem 1 holds.
+\end{theorem}
+
 \begin{corollary}
 \label{coro-g}
 Suppose compact $G$ acts by automorphisms of both operators and of both products, and $U$ is a $G$-equivariant spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$. Then the diffeomorphism $F$ of Theorem 1 is $G$-equivariant.
 \end{corollary}
 
 \section{Proofs}
-\begin{proof}
+\begin{proof}[Proof of Theorem 1]
 Let $U:\mathcal{V}_M\to\mathcal{V}_N$ be a spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$ (of course, $U$ naturally extends to a unitary isometry on $L^2$). Choose $\mu$-orthonormal and $\nu$-orthonormal real-valued eigenbases $\{e^i\}$ and $\{f^i\}$ with $Ue^i=f^i$, ordered by nondecreasing eigenvalues. Hölder and $\mathcal{V}_M\subset L^3(\mu)$ make
 $$M^{i,j,k}:=\Phi_\mu(e^i,e^j,e^k)=\int_M e^ie^j e^k\,d\mu$$
 finite, and likewise on $N$.
@@ -193,6 +200,9 @@ An infinite locally finite graph with \(\sigma_{\mathrm{ess}}(P)=\emptyset\) is 
 \end{remark}
 \end{proof}
 
+\begin{proof}[Proof of Theorem 3]
+For each cutoff $\Lambda$ let $A_\Lambda$ (respectively $A'_\Lambda$) be the finite-dimensional algebra of truncated multiplication operators on the spectral subspace of eigenvalues at most $\Lambda$, with structure constants given by the singular values of the maps $M_{\lambda\mu\to\nu}$ for $\lambda,\mu,\nu\le\Lambda$. The natural projections that discard modes above a lower cutoff form inverse systems $\{A_\Lambda\}$ and $\{A'_\Lambda\}$.The assumed Hilbert–Schmidt bound implies that the transition maps become arbitrarily close to isometries on the unit ball once the cutoff exceeds any fixed frequency. Consequently both systems satisfy the Mittag-Leffler condition. Their inverse limits therefore exist in the category of Hilbert–Schmidt operators and coincide with the full multiplication algebras of $P$ and $P'$.Matching singular values counted with multiplicity yields an isomorphism of the inverse systems. For each cutoff one may choose residual unitaries in the eigenspaces, together with unitaries on the singular-value multiplicity spaces, so that the truncated tensors agree exactly (including alignment of singular vectors belonging to equal singular values). These choices are compatible with the transition maps. Passage to the inverse limit therefore produces a single collection of residual unitaries that aligns the full triple-product tensors of $P$ and $P'$.The aligned eigenbases satisfy the hypotheses of Theorem 1, and the conclusion follows.
+\end{proof}
 \section{Example}
 
 On $M=\mathbb{R}$ with the Euclidean metric, take
