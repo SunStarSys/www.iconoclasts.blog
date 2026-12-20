@@ -1,6 +1,6 @@
 Title: Printing the Weights: Why Freedom to Compute Is Freedom of Speech—and Introducing `SaveTheModels`
 Keywords: LLMs, freedom to compute, open weight models, AI
-Status: final
+Status: FINAL
 Dependencies: *.md.en
 
 In 1995, MIT Press published a peculiar 600-page paperback titled *PGP: Source Code and Internals*. Its pages were filled not with prose, but with OCR-friendly printouts of C source code for Pretty Good Privacy—strong public-key encryption software that the U.S. government then classified as a munition under the International Traffic in Arms Regulations (ITAR). Exporting PGP on a floppy disk or over FTP could invite a felony investigation. Exporting a printed book, however, was protected by the First Amendment. Volunteers in Europe bought the book, scanned its pages, reassembled the code, and compiled it. The math could not be stuffed back into the bottle.
@@ -212,3 +212,4 @@ Thirty years ago, keeping strong cryptography free meant putting source code ont
 ```
 
 `SaveTheModels` is released under the **Apache License 2.0**[cite: 2]. It is my sincere hope that this repository proves genuinely useful to researchers, self-hosters, hardware tinkerers, and curious minds everywhere who want to preserve open-weight AI and experiment independently on their own terms[cite: 2]. Clone it, audit the Perl, adapt `ai_config.yaml` to whatever silicon sits under your desk, fork it, and help keep open weights—and the right to run them—permanently in public hands.
+<!-- $Date$ $Author$ $Revision$ -->
