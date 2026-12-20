@@ -69,6 +69,8 @@ For a second-order operator $P_{\alpha,V}=-\Delta_g+\langle\nabla\alpha,\nabla\c
 $$\Phi_\mu(u,v,w)=\int uvw\,d\mu,\qquad d\mu=e^{-\alpha}\,d\mathrm{vol},$$
 is implemented by a diffeomorphism $F$ with $F^*g=h$, $\beta=\alpha\circ F$, and $W=V\circ F$. Schrödinger operators are the case $\alpha=0$; Witten operators are the case $V=0$. The geometric invariant is the multiplication table on the spectral subspaces, not the spectrum alone.
 
+We also prove the conjecture claimed in the first paper: for a closed, connected Riemannian manifold, its Laplace spectrum together with the ordered set singular values (counted with multiplicites) of the multiplication operator (restricted to eigenspaces) completely characterize its isometry class.
+
 A recognition argument from an abstract $G$-package via evaluation in a finite-dimensional subrepresentation of the eigenalgebra applies only when that embedding exists. Homogeneous spaces and the isotropic oscillator admit it; a general radial well need not. The comparison theorem does not use this hypothesis.
 
 \noindent\textbf{Keywords:} spectrum, triple products, eigenfunctions, inverse problem
