@@ -225,7 +225,7 @@ The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Lef
 \[
 \|\sin\Theta\|_F\le\frac{O(\|E\|_{\mathrm{HS}})}{\delta_M}<1/2.
 \]
-Consequently every frame that realises the SVD equivalences up to \(\Lambda_N\) restricts to a frame that realises them up to \(\Lambda_M\), up to a unitary adjustment smaller than any prescribed tolerance. The images \(\pi_{N,M}(G_N)\) therefore stabilise for all sufficiently large \(N\).
+Consequently every frame that realises the SVD equivalences up to \(\Lambda_N\) restricts to a frame that realises them up to \(\Lambda_M\), up to a unitary adjustment smaller than any prescribed tolerance. The images \(\pi_{N,M}(G^+_N)\) therefore stabilise for all sufficiently large \(N\).
 
 The inverse system \((G^+_\Lambda,\pi_{\Lambda',\Lambda})\) thus satisfies the Mittag-Leffler condition \cite{Grothendieck1961}. Its inverse limit is non-empty and consists of globally coherent \(\{U_\lambda\}_{\lambda\in\operatorname{Spec}}\). In the eigenbases transformed by any such family every compressed multiplication map is simultaneously in singular-value form. Thus the resulting tables of triple products therefore agree exactly.
 
