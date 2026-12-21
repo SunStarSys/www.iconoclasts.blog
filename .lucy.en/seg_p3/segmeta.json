@@ -2,8 +2,12 @@
   "deletions": {
     "files": {
       "seg_p1": {
+        "count": "49",
+        "filename": "seg_p3/deletions-seg_p1.bv"
+      },
+      "seg_p2": {
         "count": "1",
-        "filename": "seg_p2/deletions-seg_p1.bv"
+        "filename": "seg_p3/deletions-seg_p2.bv"
       }
     },
     "format": "1"
@@ -16,15 +20,17 @@
   },
   "lexicon": {
     "counts": {
-      "content": "183",
-      "keywords": "2",
-      "path": "1",
-      "status": "2",
-      "title": "5"
+      "categories": "13",
+      "content": "6594",
+      "keywords": "113",
+      "path": "57",
+      "status": "20",
+      "title": "83"
     },
     "format": "3",
     "index_counts": {
-      "content": "2",
+      "categories": "1",
+      "content": "52",
       "keywords": "1",
       "path": "1",
       "status": "1",
@@ -35,7 +41,7 @@
     "format": "1"
   },
   "segmeta": {
-    "count": "1",
+    "count": "57",
     "field_names": [
       "",
       "status",
@@ -48,16 +54,16 @@
       "keywords"
     ],
     "format": "1",
-    "name": "seg_p2"
+    "name": "seg_p3"
   },
   "sort": {
     "counts": {
-      "path": "1"
+      "path": "57"
     },
     "format": "3",
     "null_ords": {},
     "ord_widths": {
-      "path": "1"
+      "path": "8"
     }
   }
 }
