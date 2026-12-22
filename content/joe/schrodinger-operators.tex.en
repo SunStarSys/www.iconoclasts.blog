@@ -178,7 +178,7 @@ In particular this applies to any density which is a polynomial in the ground st
 is the integral of the monomial \(X_iX_jX_kX_0^2\). The Witten triple products therefore determine the triple products against \((e^0)^2\,d\mu\), and against any measure absolutely continuous with respect to \(d\mu\) whose Radon–Nikodym derivative lies in the eigenalgebra. The multiplication table is unchanged by that change of representation, so the diffeomorphism \(F\) read from either table is the same map.
 \end{proof}
 
-It therefore suffices to work the proof from the Schr\"odinger frame with the Agmon-constraining effective potential $V_{eff}$.
+Since any weight can be expanded in its Fourier basis, and since the basis expansion is identical across manifolds, it therefore suffices to work the proof from the Schr\"odinger frame with the Agmon-constraining effective potential $V_{eff}$.
 
 \begin{proof}[Proof of Theorem 1]
 Let $U:\mathcal{V}_M\to\mathcal{V}_N$ be a spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$ (of course, $U$ naturally extends to a unitary isometry on $L^2$). Choose $\mu$-orthonormal and $\nu$-orthonormal real-valued eigenbases $\{e^i\}$ and $\{f^i\}$ with $Ue^i=f^i$, ordered by nondecreasing eigenvalues. Hölder and $\mathcal{V}_M\subset L^3(\mu)$ make
