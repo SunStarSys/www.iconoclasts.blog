@@ -204,7 +204,7 @@ The Radon--Nikodym derivative of \(d\mu=e^{-\alpha}\,d\mathrm{vol}\) against Rie
 Division by the positive ground state implements the same unitary equivalence and replaces \(P_{\alpha,V}\) by a Schrödinger operator \(-\Delta+V_{\mathrm{eff}}\) whose potential satisfies the Agmon condition. The lemma identifies polynomial moments in that portrait with moments already determined by the original triple products and by the \(L^2(d\mathrm{vol})\) class of \(e^{-\alpha/2}\). The remainder of the proof is given for that Schrödinger operator, Agmon supplies the decay of its eigenfunctions at infinity. The stored eigenfunctions of \(P_{\alpha,V}\) are those portrait functions divided by \(e^{-\alpha/2}\), and the decay is not claimed for them.
 \end{remark}
 
-\begin{proof}[Proof of Theorem 1]
+\begin{proof}[Proof of Theorem 1 for Schr\"odinger Operators]
 Let $U:\mathcal{V}_M\to\mathcal{V}_N$ be a spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$ (of course, $U$ naturally extends to a unitary isometry on $L^2$). Choose $\mu$-orthonormal and $\nu$-orthonormal real-valued eigenbases $\{e^i\}$ and $\{f^i\}$ with $Ue^i=f^i$, ordered by nondecreasing eigenvalues. Hölder and $\mathcal{V}_M\subset L^3(\mu)$ make
 $$M^{i,j,k}:=\Phi_\mu(e^i,e^j,e^k)=\int_M e^ie^j e^k\,d\mu$$
 finite, and likewise on $N$.
