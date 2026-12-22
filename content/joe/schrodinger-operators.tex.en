@@ -207,7 +207,7 @@ An infinite locally finite graph with \(\sigma_{\mathrm{ess}}(P)=\emptyset\) is 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm-3}]
-For each cutoff \(\Lambda\) let \(G_\Lambda\) be the set of all tuples of unitaries
+Let $\set{\sigma_k}$ be the (relatively) ordered set of singular values (counted with multiplicity). For each cutoff \(\Lambda\) let \(G_\Lambda\) be the set of all tuples of unitaries
 \[
 (U_\lambda)_{\lambda\le\Lambda}\in\prod_{\lambda\le\Lambda}U(\mathcal{V}_\lambda)
 \]
@@ -231,7 +231,7 @@ The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Lef
 \]
 Consequently every frame that realises the SVD equivalences up to \(\Lambda_N\) restricts to a frame that realises them up to \(\Lambda_M\), up to a unitary adjustment smaller than any prescribed tolerance. The images \(\pi_{N,M}(G^+_N)\) therefore stabilise for all sufficiently large \(N\).
 
-The inverse system \((G^+_\Lambda,\pi_{\Lambda',\Lambda})\) thus satisfies the Mittag-Leffler condition \cite{Grothendieck1961}. Its inverse limit is unique given our positivity convention governed by the original eigenbasis, and consists of globally coherent \(\{U_\lambda\}_{\lambda\in\operatorname{Spec}}\). In the eigenbases transformed by any such family every compressed multiplication map is simultaneously in singular-value form. Thus the resulting tables of triple products therefore agree exactly.
+The inverse system \((G^+_\Lambda,\pi_{\Lambda',\Lambda})\) thus satisfies the Mittag-Leffler condition \cite{Grothendieck1961}. Its inverse limit is unique given our positivity convention governed by the original eigenbasis, and consists of globally coherent \(\{U_\lambda\}_{\lambda\in\operatorname{Spec}}\). In the eigenbases transformed by any such family every compressed multiplication map is simultaneously in singular-value form. Thus the resulting tables of triple products in this SVD eigenbasis are explicit and in perfect agreement: $$M^{i,j,k} = \sigma_k\delta_{ij}.$$
 
 Corollary~2 yields the claimed diffeomorphism.
 \end{proof}
