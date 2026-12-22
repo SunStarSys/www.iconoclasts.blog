@@ -177,7 +177,7 @@ Weyl’s law gives $\lambda_n\asymp n^{2/d}$, hence the series
 $$\sum_n\lambda_n^{-s}\|e_n\|_{C^1(K)}<\infty$$
 for every $s>d/2+1$. Consequently the partial sums of any eigenfunction expansion of a $C^\infty$ function converge in the $C^1$ topology on $K$. In particular the family $\{e_n\}$ itself is equicontinuous on $K$ (each term is equicontinuous and the tails are uniformly small in $C^1$).The same argument applies verbatim to the second manifold $N$. Therefore the joint evaluation maps
 $$\mathrm{Ev}_M:M\to\mathbb{R}^{\mathbb{N}},\qquad \mathrm{Ev}_N:N\to\mathbb{R}^{\mathbb{N}}$$
-are continuous (in fact locally Lipschitz) when $\mathbb{R}^\mathbb{N}$ is equipped with the product topology, and the algebra isomorphism $\Psi$ induced by matching triple products extends by uniform limits on compact sets to a continuous isomorphism of the uniform closures.
+are continuous (in fact locally Lipschitz) when $\mathbb{R}^{\mathbb{N}}$ is equipped with the product topology, and the algebra isomorphism $\Psi$ induced by matching triple products extends by uniform limits on compact sets to a continuous isomorphism of the uniform closures.
 \end{subproof}
 
 Hence $\Psi$ is compact-open continuous on $\mathcal{A}_M$ and extends to a compact-open algebra isomorphism $$\Psi:C(M)\xrightarrow{\sim}C(N).$$ The compact-open characters of $C(M)$ are the evaluations $\mathrm{ev}_p$, $p\in M$ \cite{GJ60}, and likewise for $N$. For each $q\in N$,$$\chi_q=\mathrm{ev}_q\circ\Psi:C(M)\to\mathbb{R}$$is a compact-open continuous character, hence $\chi_q=\mathrm{ev}_p$ for a unique $p\in M$. Set $F(q)=p$. Then $e^n\circ F=f^n$ for all $n$, and $F$ is a homeomorphism $N\to M$. The existence of $F$ establishes the claim.
