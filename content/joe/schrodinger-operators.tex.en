@@ -143,6 +143,43 @@ Suppose compact $G$ acts by automorphisms of both operators and of both products
 \end{corollary}
 
 \section{Proofs}
+
+\begin{lemma}[Polynomial integrals from triple products]
+\label{lem:polynomial-moments}
+Let \(\{e^i\}\) and \(\{f^i\}\) be real orthonormal eigenbases, with
+\[
+M^{i,j,k}
+=\int_M e^ie^je^k\,d\mu
+=\int_N f^if^jf^k\,d\nu.
+\]
+Then every polynomial in the eigenfunctions has the same integral on both sides: for each
+\(p\in\mathbb{C}[X_0,X_1,\ldots]\) in finitely many variables,
+\[
+\int_M p(e^0,e^1,\ldots)\,d\mu
+=\int_N p(f^0,f^1,\ldots)\,d\nu.
+\]
+\end{lemma}
+
+\begin{proof}
+Pointwise multiplication is associative, and the triple products are its structure constants. In \(L^2(\mu)\),
+\[
+e^ae^b=\sum_r M^{a,b,r}e^r.
+\]
+A longer product is reduced by iterating this identity. Parenthesization does not matter, so a monomial \(e^{i_1}\cdots e^{i_m}\) expands as \(\sum_k c_k e^k\), where each coefficient \(c_k\) is a universal polynomial in the array \(M^{\bullet,\bullet,\bullet}\). Integrating against \(d\mu\) retains only the pairing of \((c_k)\) with the Fourier coefficients \(\beta_k=\int e^k\,d\mu\) of the constant function \(1\). Those coefficients are themselves determined by the triples: orthonormality is the contraction
+\[
+\sum_r M^{i,j,r}\beta_r=\delta_{ij}.
+\]
+The same polynomial in \(M^{\bullet,\bullet,\bullet}\) computes the integral on \(N\). A general polynomial \(p\) is a finite sum of monomials.
+
+In particular this applies to any density which is a polynomial in the ground state. The ground-state transformation multiplies \(d\mu\) by \((e^0)^2\), and
+\[
+\int_M e^ie^je^k(e^0)^2\,d\mu
+\]
+is the integral of the monomial \(X_iX_jX_kX_0^2\). The Witten triple products therefore determine the triple products against \((e^0)^2\,d\mu\), and against any measure absolutely continuous with respect to \(d\mu\) whose Radon–Nikodym derivative lies in the eigenalgebra. The multiplication table is unchanged by that change of representation, so the diffeomorphism \(F\) read from either table is the same map.
+\end{proof}
+
+It therefore suffices to work the proof from the Schr\"odinger frame with the Agmon-constraining effective potential $V_{eff}$.
+
 \begin{proof}[Proof of Theorem 1]
 Let $U:\mathcal{V}_M\to\mathcal{V}_N$ be a spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$ (of course, $U$ naturally extends to a unitary isometry on $L^2$). Choose $\mu$-orthonormal and $\nu$-orthonormal real-valued eigenbases $\{e^i\}$ and $\{f^i\}$ with $Ue^i=f^i$, ordered by nondecreasing eigenvalues. Hölder and $\mathcal{V}_M\subset L^3(\mu)$ make
 $$M^{i,j,k}:=\Phi_\mu(e^i,e^j,e^k)=\int_M e^ie^j e^k\,d\mu$$
