@@ -219,7 +219,7 @@ Each \(G_\Lambda\) is non-empty: only finitely many triples appear, the unitary 
 
 The representation of $G$ as a system of finite dimensional unitary matrices presumes a starting eigenbasis. Let $G^+$ be the (unique) restriction of $G$ to "positive unitaries" as in the Claim below.
 
-\begin{claim}[Positivity convention]
+\begin{claim}[Unique positivity convention]
 Order the singular values of each map non-increasingly and, within each positive singular value of multiplicity $m$, choose orthonormal singular vectors so that the associated $m\times m$ block of triple products is positive-definite (or, equivalently, so that the leading principal minors are positive). For the zero singular value the multiplicity space may be left arbitrary, since it does not contribute to the tensor.
 
 Since the positive cone is a fundamental domain for unitary conjugation, this makes $G^+$ unique as a function of the original eigenbasis.
@@ -232,7 +232,7 @@ The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Lef
 Consequently every frame that realises the SVD equivalences up to \(\Lambda_N\) restricts to a frame that realises them up to \(\Lambda_M\), up to a unitary adjustment smaller than any prescribed tolerance. The images \(\pi_{N,M}(G^+_N)\) therefore stabilise for all sufficiently large \(N\).
 
 The inverse system \((G^+_\Lambda,\pi_{\Lambda',\Lambda})\) thus satisfies the Mittag-Leffler condition \cite{Grothendieck1961}. Its inverse limit is unique given our positivity convention governed by the original eigenbasis, and consists of globally coherent \(\{U_\lambda\}_{\lambda\in\operatorname{Spec}}\). In the eigenbases transformed by any such family every compressed multiplication map is simultaneously in singular-value form. Thus the resulting tables of triple products in this positive SVD eigenbasis are explicit and in perfect agreement:
-$$M^{ijk}
+$$M^{i,j,k}
 =
 \begin{cases}
 \sigma_r & \text{if }i,j,k\text{ index the }r\text{-th singular vector of a positive singular value},\\
