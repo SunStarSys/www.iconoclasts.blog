@@ -169,6 +169,8 @@ $$\int_M |e_n|^2 e^{c\,\mathrm{dist}(x,x_0)}\,d\mu\le C$$
 for some $c>0$ and all $n$.Claim. The family $\{e_n\}$ is equicontinuous on every compact subset $K\subset M$, and the partial-sum operators of the eigenfunction expansion converge uniformly on $K$.
 \end{proposition}
 \begin{subproof}
+When the manifold is compact the estimate trivializes, so we focus on the noncompact case.
+
 By standard elliptic regularity for Schrödinger operators with smooth coefficients, each eigenfunction is smooth. The Agmon estimates further yield the pointwise bound
 $$|e_n(x)|\le C_\varepsilon\lambda_n^{d/4+\varepsilon}e^{-\delta\,\mathrm{dist}(x,x_0)}$$
 uniformly in $n$, for any $\varepsilon>0$ and a positive $\delta$ depending only on the confining potential (see, e.g., the Agmon–Simon estimates).On a fixed compact set $K$ the exponential weight is bounded, so
