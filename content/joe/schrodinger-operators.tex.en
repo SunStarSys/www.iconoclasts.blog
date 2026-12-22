@@ -178,7 +178,31 @@ In particular this applies to any density which is a polynomial in the ground st
 is the integral of the monomial \(X_iX_jX_kX_0^2\). The Witten triple products therefore determine the triple products against \((e^0)^2\,d\mu\), and against any measure absolutely continuous with respect to \(d\mu\) whose Radon–Nikodym derivative lies in the eigenalgebra. The multiplication table is unchanged by that change of representation, so the diffeomorphism \(F\) read from either table is the same map.
 \end{proof}
 
-Since any weight can be expanded in its Fourier basis, and since the basis expansion is identical across manifolds, it therefore suffices to work the proof from the Schr\"odinger frame with the Agmon-constraining effective potential $V_{eff}$.
+\begin{lemma}[A fourth factor carried as a Hilbert-space vector]
+\label{lem:fourth-factor}
+Let \(U:\mathcal{V}_M\to\mathcal{V}_N\) be a spectral identification with \(Ue^i=f^i\) for real orthonormal eigenbases, and let \(w\in L^2(M,\mu)\) and \(w'\in L^2(N,\nu)\) be real functions whose unitary extensions satisfy \(Uw=w'\). Then every polynomial \(p\) in the eigenfunctions has the same moment against the two factors:
+\[
+\int_M p(e)\,w\,d\mu
+=
+\int_N p(f)\,w'\,d\nu.
+\]
+\end{lemma}
+\begin{proof}
+Expand \(p(e)=\sum_k d_k e^k\) in \(L^2(M,\mu)\). Each coefficient \(d_k\) is a finite polynomial in the triple products \(M^{i,j,k}\). A product of two eigenfunctions is \(\sum_k M^{i,j,k}e^k\), and a longer product is obtained by iterating that rule, so the coefficients are fixed by associativity of pointwise multiplication. The same polynomial in the triple products is the expansion of \(p(f)\). The moment is the pairing \(\sum_k d_k c_k\) of those coefficients against the Fourier coefficients \(c_k=\int e^k w\,d\mu\). Since \(Ue^k=f^k\) and \(Uw=w'\),
+\[
+\int_M e^k w\,d\mu
+=
+\int_N f^k w'\,d\nu.
+\]
+The two pairings therefore agree.
+\end{proof}
+
+\begin{remark}[Reduction to a Schrödinger operator]
+\label{rem:schrodinger-reduction}
+The Radon--Nikodym derivative of \(d\mu=e^{-\alpha}\,d\mathrm{vol}\) against Riemannian volume is \(e^{-\alpha}\). Finite weighted volume places its square root in the unweighted space: \(e^{-\alpha/2}\in L^2(d\mathrm{vol})\). Multiplication by \(e^{-\alpha/2}\) is the unitary identification of \(L^2(\mu)\) with \(L^2(d\mathrm{vol})\), and it carries \(e^i\) to the Schrödinger portrait \(e^{-\alpha/2}e^i\). Lemma~\ref{lem:fourth-factor} uses this factor as one Hilbert-space vector. The two half-densities are not required to agree pointwise.
+
+Division by the positive ground state implements the same unitary equivalence and replaces \(P_{\alpha,V}\) by a Schrödinger operator \(-\Delta+V_{\mathrm{eff}}\) whose potential satisfies the Agmon condition. The lemma identifies polynomial moments in that portrait with moments already determined by the original triple products and by the \(L^2(d\mathrm{vol})\) class of \(e^{-\alpha/2}\). The remainder of the proof is given for that Schrödinger operator, Agmon supplies the decay of its eigenfunctions at infinity. The stored eigenfunctions of \(P_{\alpha,V}\) are those portrait functions divided by \(e^{-\alpha/2}\), and the decay is not claimed for them.
+\end{remark}
 
 \begin{proof}[Proof of Theorem 1]
 Let $U:\mathcal{V}_M\to\mathcal{V}_N$ be a spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$ (of course, $U$ naturally extends to a unitary isometry on $L^2$). Choose $\mu$-orthonormal and $\nu$-orthonormal real-valued eigenbases $\{e^i\}$ and $\{f^i\}$ with $Ue^i=f^i$, ordered by nondecreasing eigenvalues. Hölder and $\mathcal{V}_M\subset L^3(\mu)$ make
