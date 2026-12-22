@@ -222,7 +222,7 @@ The representation of $G$ as a system of finite dimensional unitary matrices pre
 \begin{claim}[Positivity convention]
 Order the singular values of each map non-increasingly and, within each positive singular value of multiplicity $m$, choose orthonormal singular vectors so that the associated $m\times m$ block of triple products is positive-definite (or, equivalently, so that the leading principal minors are positive). For the zero singular value the multiplicity space may be left arbitrary, since it does not contribute to the tensor.
 
-Since the positive cone is a fundamental domain for unitary conjugation, this makes $G^+$ unique given the starting ONB.
+Since the positive cone is a fundamental domain for unitary conjugation, this makes $G^+$ unique as a function of the original eigenbasis.
 \end{claim}
 
 The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Leffler condition. Fix a window \(\Lambda_M\) and let \(\delta_M>0\) be the minimal isolation gap among all non-zero singular values of maps whose eigenvalues lie in that window (a positive quantity determined by the given singular-value data). Choose \(N\) large enough that every map with at least one eigenvalue \(>\Lambda_N\) has Hilbert–Schmidt norm less than \(\delta_M/2\). Wedin’s \(\sin\Theta\) theorem \cite{Wedin1972} then asserts that any such high-frequency perturbation moves the singular subspaces inside the window by a canonical angle satisfying
@@ -231,7 +231,7 @@ The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Lef
 \]
 Consequently every frame that realises the SVD equivalences up to \(\Lambda_N\) restricts to a frame that realises them up to \(\Lambda_M\), up to a unitary adjustment smaller than any prescribed tolerance. The images \(\pi_{N,M}(G^+_N)\) therefore stabilise for all sufficiently large \(N\).
 
-The inverse system \((G^+_\Lambda,\pi_{\Lambda',\Lambda})\) thus satisfies the Mittag-Leffler condition \cite{Grothendieck1961}. Its inverse limit is unique given our positivity convention and original eigenbasis, and consists of globally coherent \(\{U_\lambda\}_{\lambda\in\operatorname{Spec}}\). In the eigenbases transformed by any such family every compressed multiplication map is simultaneously in singular-value form. Thus the resulting tables of triple products therefore agree exactly.
+The inverse system \((G^+_\Lambda,\pi_{\Lambda',\Lambda})\) thus satisfies the Mittag-Leffler condition \cite{Grothendieck1961}. Its inverse limit is unique given our positivity convention governed by the original eigenbasis, and consists of globally coherent \(\{U_\lambda\}_{\lambda\in\operatorname{Spec}}\). In the eigenbases transformed by any such family every compressed multiplication map is simultaneously in singular-value form. Thus the resulting tables of triple products therefore agree exactly.
 
 Corollary~2 yields the claimed diffeomorphism.
 \end{proof}
