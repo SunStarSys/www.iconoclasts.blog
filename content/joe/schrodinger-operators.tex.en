@@ -222,7 +222,7 @@ The representation of $G$ as a system of finite dimensional unitary matrices pre
 \begin{claim}[Unique positivity convention]
 Order the singular values of each map non-increasingly and, within each positive singular value of multiplicity $m$, choose orthonormal singular vectors so that the associated $m\times m$ block of triple products is positive-definite (or, equivalently, so that the leading principal minors are positive). For the zero singular value the multiplicity space may be left arbitrary, since it does not contribute to the tensor.
 
-Since the positive cone is a fundamental domain for unitary conjugation, this makes $G^+$ unique as a function of the original eigenbasis.
+Since the positive cone is a fundamental domain for unitary conjugation, this proves $\lim_\leftarrowG^+$ is unique as a function of the original eigenbasis outside the kernel of $M$, which only manifests in these finite dimensional projections.
 \end{claim}
 
 The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Leffler condition. Fix a window \(\Lambda_M\) and let \(\delta_M>0\) be the minimal isolation gap among all non-zero singular values of maps whose eigenvalues lie in that window (a positive quantity determined by the given singular-value data). Choose \(N\) large enough that every map with at least one eigenvalue \(>\Lambda_N\) has Hilbert–Schmidt norm less than \(\delta_M/2\). Wedin’s \(\sin\Theta\) theorem \cite{Wedin1972} then asserts that any such high-frequency perturbation moves the singular subspaces inside the window by a canonical angle satisfying
