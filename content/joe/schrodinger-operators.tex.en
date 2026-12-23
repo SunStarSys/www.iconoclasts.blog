@@ -275,7 +275,7 @@ Both sides are second-order scalar differential operators. For $\phi\in\mathcal{
 $$P(\phi^2)-2\phi\,P\phi=-2\,d\phi\cdot d\phi - V\phi^2.$$
 The principal part is the cometric. Since the differentials $de^i$ span $T^*$ at every point,
 $$F^*g=h.$$
-The first-order symbols are the drifts $\nabla\alpha$ and $\nabla\beta$, so $d\beta=F^*d\alpha$ and $\beta=\alpha\circ F+c$ for a constant $c\in\mathbb{R}$; but $c=0$ by unitarity of composition by $F$. The order-zero terms then give $W=V\circ F$.
+The order-zero terms then give $W=V\circ F$.
 
 This proves Theorem~\ref{thm}. Corollary~\ref{coro} is the same statement in an eigenbasis: $Ue^i=f^i$ and matching $M^{i,j,k}$ are the coordinates of a spectral identification that intertwines $\Phi_\mu$ and $\Phi_\nu$, as in Remark 3.
 \end{proof}
