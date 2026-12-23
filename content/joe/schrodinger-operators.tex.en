@@ -199,18 +199,18 @@ The two pairings therefore agree.
 
 \begin{lemma}[A Witten-ratio embedding is a Schrödinger embedding]
 \label{lem:witten-embeds-schrodinger}
-Let \(\{e^i\}\) be a real eigenbasis of \(P_{\alpha,V}\) with \(e^0\) strictly positive, and let \(F\) be a finite set of indices with \(0\in F\). Ground-state conjugation puts the packet in Witten gauge,
+Let \(\{e^i\}\) be a real eigenbasis of \(P_{\alpha,V}\) with \(e^0\) strictly positive, and let \(I\) be a finite set of indices with \(0\in I\). Ground-state conjugation puts the packet in Witten gauge,
 \[
-W_F:M\to\mathbb{R}^F,\qquad
-W_F(x)_0=1,\qquad
-W_F(x)_i=\frac{e^i(x)}{e^0(x)}\quad(i\in F\setminus\{0\}).
+W_I:M\to\mathbb{R}^F,\qquad
+W_I(x)_0=1,\qquad
+W_I(x)_i=\frac{e^i(x)}{e^0(x)}\quad(i\in F\setminus\{0\}).
 \]
 Multiplication by the half-density \(e^{-\alpha/2}\) puts the same packet in the Schrödinger picture,
 \[
-S_F:M\to\mathbb{R}^F,\qquad
-S_F(x)_i=e^{-\alpha(x)/2}\,e^i(x).
+S_I:M\to\mathbb{R}^I,\qquad
+S_I(x)_i=e^{-\alpha(x)/2}\,e^i(x).
 \]
-If \(W_F\) is an embedding, then \(S_F\) is an embedding.
+If \(W_I\) is an embedding, then \(S_I\) is an embedding.
 \end{lemma}
 
 \begin{subproof}
@@ -220,7 +220,7 @@ The half-density is nowhere zero, so it cancels in every ratio and
 =
 \frac{e^{-\alpha/2}e^i}{e^{-\alpha/2}e^0}.
 \]
-The ground coordinate of \(S_F\) equals \(e^{-\alpha/2}e^0\) and is strictly positive, so the image of \(S_F\) lies in the half-space \(\{v\in\mathbb{R}^F:v_0>0\}\). On that half-space the map \(\sigma\) given by \(\sigma(v)_0=1\) and \(\sigma(v)_i=v_i/v_0\) for \(i\neq 0\) is continuous, and \(W_F=\sigma\circ S_F\). Both factors are continuous. A continuous composite that is an embedding forces the inner factor to be an embedding, and the inclusion of the half-space is an embedding, so \(S_F:M\to\mathbb{R}^F\) is an embedding.
+The ground coordinate of \(S_I\) equals \(e^{-\alpha/2}e^0\) and is strictly positive, so the image of \(S_I\) lies in the half-space \(\{v\in\mathbb{R}^I:v_0>0\}\). On that half-space the map \(\sigma\) given by \(\sigma(v)_0=1\) and \(\sigma(v)_i=v_i/v_0\) for \(i\neq 0\) is continuous, and \(W_I=\sigma\circ S_I\). Both factors are continuous. A continuous composite that is an embedding forces the inner factor to be an embedding, and the inclusion of the half-space is an embedding, so \(S_I:M\to\mathbb{R}^I\) is an embedding.
 \end{subproof}
 \begin{remark}[Reduction to a Schrödinger operator]
 \label{rem:schrodinger-reduction}
