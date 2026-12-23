@@ -201,9 +201,9 @@ The two pairings therefore agree.
 \label{lem:witten-embeds-schrodinger}
 Let \(\{e^i\}\) be a real eigenbasis of \(P_{\alpha,V}\) with \(e^0\) strictly positive, and let \(I\) be a finite set of indices with \(0\in I\). Ground-state conjugation puts the packet in Witten gauge,
 \[
-W_I:M\to\mathbb{R}^F,\qquad
+W_I:M\to\mathbb{R}^I,\qquad
 W_I(x)_0=1,\qquad
-W_I(x)_i=\frac{e^i(x)}{e^0(x)}\quad(i\in F\setminus\{0\}).
+W_I(x)_i=\frac{e^i(x)}{e^0(x)}\quad(i\in I\setminus\{0\}).
 \]
 Multiplication by the half-density \(e^{-\alpha/2}\) puts the same packet in the Schrödinger picture,
 \[
