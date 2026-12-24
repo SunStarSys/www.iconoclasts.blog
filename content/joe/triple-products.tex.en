@@ -502,7 +502,7 @@ Further, the arguments in the proof of Corollary~\ref{coro-1} are valid even whe
 \begin{subproof}[Proof of generic conjecture]
 The singular values $|M^{i,j,k}|$ are invariant under the $U(1)\otimes U(1)\otimes U(1)$, as are the integrals of polynomials of modulus squared eigenfunctions, hence matching singular values imply matching integrals of all products of such polynomials.
 
-The same unitary invariance of the products in the diagonal litmus test also follows from matching singular values, so we may apply the full force of Corollary~\ref{coro-2} to conclude the manifolds are isometric.
+It is straightforward to apply the Gram-Schmidt process to the dense set of squares to show that triple products agree for that constructed pairing of orthonormal bases. Agreement in one basis yields agreement in every corresponding basis, including the original eigenbasis. Theorem 1 gives the isometry.
 \end{subproof}
 
 \begin{remark}[Associativity and Crossing] Suppose a compact Riemannian manifold $M$ carries a smooth right $G$-action by isometries, with $G$ a connected Lie group, so that the Laplace–Beltrami operator commutes with the action and $L^2(M)$ decomposes into unitary representations of $G$. The associativity identity (in a real basis)
