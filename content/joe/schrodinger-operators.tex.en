@@ -108,13 +108,6 @@ Then there is a diffeomorphism $F:N\to M$ such that
 $$F^*g=h,\qquad \beta=\alpha\circ F,\qquad W=V\circ F.$$
 \end{theorem}
 
-\begin{remark}[Unitary invariance of $|\Phi|$]
-The absolute value $|\Phi(u,v,w)|$ is invariant under unitary changes of basis inside the eigenspaces. Indeed, the trilinear form $\Phi$ defines a rank-one operator
-$$T_{u,v,w}:L^2\otimes L^2\otimes L^2\to\mathbb{C},\qquad
-\xi\otimes\eta\otimes\zeta\mapsto\Phi\bigl(P_u\xi,P_v\eta,P_w\zeta\bigr)$$
-by orthogonal projection onto the lines spanned by $u$, $v$ and $w$. The operator norm of $T_{u,v,w}$ equals $|\Phi(u,v,w)|$. Any unitary that preserves the three eigenspaces conjugates $T_{u,v,w}$ to the corresponding operator formed from the image vectors, and therefore leaves the norm unchanged. Hence $|\Phi|$ descends to a well-defined function of the spectral subspaces alone.(The same conclusion follows from the fact that the singular values of the multiplication maps are basis-independent, but the rank-one realization makes the invariance of the individual absolute triple products immediate.)
-\end{remark}
-
 Equivalently, in basis coordinates we have the following
 
 \begin{corollary}
@@ -242,7 +235,7 @@ The principal part is the cometric. Since the differentials $de^i$ span $T^*$ at
 $$F^*g=h.$$
 The order-zero terms then give $W=V\circ F$.
 
-This proves Theorem~\ref{thm}. Corollary~\ref{coro} is the same statement in an eigenbasis: $Ue^i=f^i$ and matching $M^{i,j,k}$ are the coordinates of a spectral identification that intertwines $\Phi_\mu$ and $\Phi_\nu$, as in Remark 4.
+This proves Theorem~\ref{thm}. Corollary~\ref{coro} is the same statement in an eigenbasis: $Ue^i=f^i$ and matching $M^{i,j,k}$ are the coordinates of a spectral identification that intertwines $\Phi_\mu$ and $\Phi_\nu$, as in Remark 3.
 \end{proof}
 
 \begin{subproof}[Proof of Corollary~\ref{coro-g}]
@@ -270,7 +263,7 @@ The same reconstruction applies to graphs, with the amount of analysis matching 
 
 On a finite weighted graph the eigenfunctions of a Schr\"odinger matrix span \(\mathbb{R}^V\). The array \(M^{i,j,k}\) is the multiplication table of that algebra, characters are vertices, and \(P(\phi^2)-2\phi P\phi\) recovers the edge weights  \cite{GS01}. Spectrum alone does not: Sunada graphs \cite{Sun85} and isospectral trees are distinguished by \(\Phi\).
 
-A compact quantum graph is a one-dimensional Riemannian space with singularities. Discrete spectrum, \(\mathcal{V}\subset L^3\), and Claim~4.1 give a homeomorphism of the underlying metric graphs. The principal-symbol identity on each edge recovers lengths; vertex conditions follow from the isometry as in Remark~7. Combinatorial type is not enough: equal graphs with different length vectors are separated by \(\Phi\).
+A compact quantum graph is a one-dimensional Riemannian space with singularities. Discrete spectrum, \(\mathcal{V}\subset L^3\), and Claim~4.1 give a homeomorphism of the underlying metric graphs. The principal-symbol identity on each edge recovers lengths; vertex conditions follow from the isometry as in Remark~6. Combinatorial type is not enough: equal graphs with different length vectors are separated by \(\Phi\).
 
 An infinite locally finite graph with \(\sigma_{\mathrm{ess}}(P)=\emptyset\) is formally in the same class. Compact-open Stone--Weierstrass on the discrete space \(V\) produces a bijection of vertices once the generated algebra separates points and the ground state vanishes nowhere (Perron--Frobenius on a connected graph). The same quadratic identity recovers weights. Two hypotheses are not free: eigenfunctions must lie in \(\ell^3(\mu)\), which is an Agmon-type decay statement, and they must separate vertices, which fails if a nontrivial automorphism commutes with \(P\). An infinite quantum graph with discrete spectrum \cite{BK13} is the hybrid of the last two paragraphs.
 \end{remark}
@@ -291,7 +284,7 @@ The representation of $G$ as a system of finite dimensional unitary matrices pre
 \begin{claim}[positivity convention implies uniqueness of inverse limit]
 Order the singular values of each map non-increasingly and, within each positive singular value of multiplicity $m$, choose orthonormal singular vectors so that the associated $m\times m$ block of triple products is positive-definite (or, equivalently, so that the leading principal minors are positive). For the zero singular value the multiplicity space may be left arbitrary, since it does not contribute to the tensor.
 
-In fact, this ambiguity does not manifest in the inverse limit. Since the positive cone is a fundamental domain for unitary conjugation, the inverse limit $\lim_\leftarrow G^+$ is unique (assuming it exists) as a function of the original eigenbasis outside the kernel of $M_{\bullet\bullet\to\bullet}$, which can only manifest in these finite dimensional projections of the full multiplication operator (integrating  a function's square norm against the positive ground state eigenfunction can only be zero if the function was zero to begin with). The existence of this inverse limit is what remains of the proof of Theorem~\ref{thm-3}.
+In fact, this ambiguity does not manifest in the inverse limit. Since the positive cone is a fundamental domain for unitary conjugation, the inverse limit $\lim_\leftarrow G^+$ is unique (assuming it exists) as a function of the original eigenbasis outside the kernel of $M_{\bullet\bullet\to\bullet}$, which can only manifest in these finite dimensional projections of the full multiplication operator (integrating  a function's square norm against the positive ground state eigenfunction can only be zero if the function was zero to begin with). The existence of this inverse limit is what remains of the proof of Theorem 5.
 \end{claim}
 
 The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Leffler condition. Fix a window \(\Lambda_M\) and let \(\delta_M>0\) be the minimal isolation gap among all non-zero singular values of maps whose eigenvalues lie in that window (a positive quantity determined by the given singular-value data). Choose \(N\) large enough that every map with at least one eigenvalue \(>\Lambda_N\) has Hilbert–Schmidt norm less than \(\delta_M/2\). Wedin’s \(\sin\Theta\) theorem \cite{Wedin1972} then asserts that any such high-frequency perturbation moves the singular subspaces inside the window by a canonical angle satisfying
@@ -314,9 +307,9 @@ $$M_{\lambda\mu\to\nu}(e^a\otimes e^b)
 \sum_c\sigma_c\,\delta_{a,\,i_c}\delta_{b,\,j_c}\,e^{k_c},$$
 where $\sigma_c$ runs over the singular values (repeated according to multiplicity) and $(i_c,j_c,k_c)$ are the indices of the corresponding positively oriented singular vectors. All other triple products vanish.
 
-Corollary~3 yields the claimed diffeomorphism.
+Corollary~2 yields the claimed diffeomorphism.
 \end{proof}
-\begin{subproof}[Proof of Corollary 7]
+\begin{subproof}[Proof of Corollary 6]
 Let $(M,g)$ be a closed connected Riemannian manifold and let $\Delta_g$ be its Laplace–Beltrami operator. Write $\lambda_i$ for the eigenvalues (non-decreasing) and $e_i$ for a corresponding orthonormal basis of eigenfunctions. The squared Hilbert–Schmidt norm of each multiplication map is the spectral mass
 $$\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
 =\sum|\langle e_i e_j,e_k\rangle|^2,$$
