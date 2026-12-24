@@ -108,6 +108,13 @@ Then there is a diffeomorphism $F:N\to M$ such that
 $$F^*g=h,\qquad \beta=\alpha\circ F,\qquad W=V\circ F.$$
 \end{theorem}
 
+\begin{remark}[Unitary invariance of $|\Phi|$]
+The absolute value $|\Phi(u,v,w)|$ is invariant under unitary changes of basis inside the eigenspaces. Indeed, the trilinear form $\Phi$ defines a rank-one operator
+$$T_{u,v,w}:L^2\otimes L^2\otimes L^2\to\mathbb{C},\qquad
+\xi\otimes\eta\otimes\zeta\mapsto\Phi\bigl(P_u\xi,P_v\eta,P_w\zeta\bigr)$$
+by orthogonal projection onto the lines spanned by $u$, $v$ and $w$. The operator norm of $T_{u,v,w}$ equals $|\Phi(u,v,w)|$. Any unitary that preserves the three eigenspaces conjugates $T_{u,v,w}$ to the corresponding operator formed from the image vectors, and therefore leaves the norm unchanged. Hence $|\Phi|$ descends to a well-defined function of the spectral subspaces alone.(The same conclusion follows from the fact that the singular values of the multiplication maps are basis-independent, but the rank-one realization makes the invariance of the individual absolute triple products immediate.)
+\end{remark}
+
 Equivalently, in basis coordinates we have the following
 
 \begin{corollary}
