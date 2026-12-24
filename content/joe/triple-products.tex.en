@@ -72,11 +72,14 @@ The spectrum of the Laplace–Beltrami operator on a closed Riemannian manifold 
 
 Let $(M,g)$ be closed and connected, and let $\{e^i\}$ be an orthonormal eigenbasis ordered by non-decreasing eigenvalues. Set
 $$M^{i,j,k}=\int_M e^i e^j\bar{e^k}\,\sqrt{g}dx.$$
+
 A second closed manifold $N$ is isometric to $M$ if and only if it is isospectral to $M$ and admits an orthonormal eigenbasis with the same eigenvalues and the same triple products $M^{i,j,k}$.
 
 Thus the spectrum together with the multiplication table of eigenfunctions determines the isometry class. In the generic case a diagonal test reduces the comparison to products of squared eigenfunctions. The argument is elementary once matching bases are given; the remaining task is to decide whether such bases exist.
 
-This note isolates the discriminant. Finite-window versions, quantitative stability, and invariant formulation extensions to Witten and Schrödinger operators appear in companion papers \cite{Sch26sph, Sch26}.
+We also prove a certain singular value conjecture in the generic case.
+
+This note isolates the discriminant. Finite-window versions, quantitative stability, and invariant formulation extensions to Witten and Schrödinger operators appear in companion papers \cite{Sch26sph, Sch26}. A full proof of the singular value conjecture appears in \cite{Sch26}.
 
 \noindent\textbf{Keywords:} spectrum, triple products, inverse problem, representation theory
 \end{abstract}
