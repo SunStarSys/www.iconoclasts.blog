@@ -500,13 +500,9 @@ Further, the arguments in the proof of Corollary~\ref{coro-1} are valid even whe
 \end{proof}
 
 \begin{subproof}[Proof of generic conjecture]
-The multiplication map
-$$M_{\alpha\alpha\to\delta}:\mathscr V_\alpha\otimes \mathscr V_\alpha\to \mathscr V_\delta$$
-has matrix elements (relative to any orthonormal bases) given by the triple products whose first two indices lie in $\mathscr V_\alpha$ and whose third index lies in $V_\delta$. Its singular values $|M^{i,j,k}|$ are invariant under the $U(1)\otimes U(1)\otimes U(1)$ action of $U(\mathscr V_\alpha)\times U(\mathscr V_\delta)$.The square of a unit vector $v\in V_\alpha$ expands as
-$$|v|^2=\sum_\delta P_{\mathscr V_\delta}(|v|^2),$$
-where the component in $\mathscr V_\delta$ is precisely the image of $v\otimes v$ under $M_{\alpha\alpha\to\delta}$. Thus the singular values of these maps are the basis-independent replacements for the absolute values of the individual Fourier coefficients of squares. Any multilinear integral of squares expands into a complete contraction of these Fourier components against one final multiplication tensor. The contraction is invariant under simultaneous unitary changes of basis in every eigenspace. Therefore the integral depends on the eigenfunctions only through the singular values of the maps $M_{\bullet\bullet\to\bullet}$. Matching singular values imply matching integrals of all products of squares.
+The singular values $|M^{i,j,k}|$ are invariant under the $U(1)\otimes U(1)\otimes U(1)$, as are the integrals of polynomials of modulus squared eigenfunctions, hence matching singular values imply matching integrals of all products of such polynomials.
 
-Hence the Gram matrices of the two dense families of squares coincide. Following the same $C^*$ isometry construction as in the proof of Theorem~\ref{thm}, this Gram matrix map is representable as a diffeomorphism $F$ that preserves $\Gamma$ $$\Gamma_N\bigl(F^*(\phi^2)\bigr)=F^*\bigl(\Gamma_M(\phi^2)\bigr).$$
+Thus the Gram matrices of the two dense families of squares coincide. Following the same $C^*$ isometry construction as in the proof of Theorem~\ref{thm}, this Gram matrix map is representable as a diffeomorphism $F$ that preserves $\Gamma$ $$\Gamma_N\bigl(F^*(\phi^2)\bigr)=F^*\bigl(\Gamma_M(\phi^2)\bigr).$$
 
 Hence it is a Riemannian isometry.
 \end{subproof}
