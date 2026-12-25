@@ -77,7 +77,7 @@ A second closed manifold $N$ is isometric to $M$ if and only if it is isospectra
 
 Thus the spectrum together with the multiplication table of eigenfunctions determines the isometry class. In the generic case a diagonal test reduces the comparison to products of squared eigenfunctions. The argument is elementary once matching bases are given; the remaining task is to decide whether such bases exist.
 
-We also prove a certain singular value conjecture in the generic case.
+We also prove a certain singular value conjecture in a special case.
 
 This note isolates the discriminant. Finite-window versions, quantitative stability, and invariant formulation extensions to Witten and Schrödinger operators appear in companion papers \cite{Sch26sph, Sch26}. A full proof of the singular value conjecture appears in \cite{Sch26}.
 
@@ -148,7 +148,7 @@ is injective.
 Generically, isospectral manifolds are isometric if and only if the products as defined in Corollary~\ref{coro-1} agree as real values, and the inherited triple-product-integrals on diagonal basis elements agree.
 \end{corollary}
 
-\begin{theorem}[density of squares conjecture holds]
+\begin{theorem}[conjecture holds for invariance of triple product integrals on dense sums of squares plus HS-norm of $M_{\bullet\bullet\to\bullet}$ invariance and moduli invariance]
 \label{thm-3}
 Let $(M,g)$ and $(N,h)$ be closed connected Riemannian manifolds, with real orthonormal eigenbases of the non-negative Laplacians whose eigenvalues agree, counted with multiplicity. For each eigenvalue $\alpha$ write $\mathscr V_\alpha$ for the eigenspace and
 \[
