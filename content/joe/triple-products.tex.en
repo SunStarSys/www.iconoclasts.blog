@@ -148,14 +148,68 @@ is injective.
 Generically, isospectral manifolds are isometric if and only if the products as defined in Corollary~\ref{coro-1} agree as real values, and the inherited triple-product-integrals on diagonal basis elements agree.
 \end{corollary}
 
-\begin{corollary}[generic conjecture holds]
+\begin{corollary}[density conjecture holds]
 \label{coro-3}
-Let $(M,g)$ and $(N,h)$ be closed connected Riemannian manifolds. Let $\{e^i\}$ and $\{f^i\}$ be real orthonormal eigenbases of the non-negative Laplacians, ordered by non-decreasing eigenvalues, with each eigenvalue simple and with $\lambda_i(M)=\lambda_i(N)$ for every $i$. Suppose $|M^{i,j,k}|=|N^{i,j,k}|$ for all indices $i,j,k$, and
+Let $(M,g)$ and $(N,h)$ be closed connected Riemannian manifolds, with real orthonormal eigenbases of the non-negative Laplacians whose eigenvalues agree, counted with multiplicity. For each eigenvalue $\alpha$ write $\mathscr V_\alpha$ for the eigenspace and
 \[
-\int_M (e^i)^2(e^j)^2(e^k)^2\sqrt{g}\,dx
-=\int_N (f^i)^2(f^j)^2(f^k)^2\sqrt{h}\,dy
+q_\alpha=\sum_{\lambda_i=\alpha}(e^i)^2,
 \]
-for all indices $i,j,k$. If the linear span of $\bigl\{(e^i)^2\bigr\}$ is dense in $H^1(M)$ and the linear span of $\bigl\{(f^i)^2\bigr\}$ is dense in $H^1(N)$, then $(M,g)$ is isometric to $(N,h)$.
+and likewise $q'_\alpha$ on $N$. The sum is independent of the orthonormal basis of $\mathscr V_\alpha$. Let
+\[
+M_{\alpha\beta\to\delta}:\mathscr V_\alpha\otimes\mathscr V_\beta\to\mathscr V_\delta
+\]
+be the multiplication map with matrix entries $M^{i,j,k}$, and assume that for every triple of eigenvalues the ordered singular values of $M_{\alpha\beta\to\delta}$ and of its counterpart on $N$ agree. Write $\Delta$ for either Laplacian.
+
+Let $\Gamma$ be the carré du champ of Equation~\ref{eqn-15}. Set $\Gamma_0(u,v)=uv$ and
+\[
+\Gamma_{n+1}(u,v)
+=\frac12\Bigl(-\Delta\Gamma_n(u,v)+\Gamma_n(\Delta u,v)+\Gamma_n(u,\Delta v)\Bigr).
+\]
+The moments of a pair of canonical densities are
+\[
+L_n(\alpha,\beta)
+=\bra{q_\alpha}\ket{\Delta^n q_\beta}
+=\int_M\Gamma_n(q_\alpha,q_\beta)\sqrt{g}\,dx.
+\]
+The singular values determine the moments of order $0$ and $1$, through the squared Hilbert--Schmidt norms $\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2=\sum_i\sigma_i(M_{\alpha\beta\to\delta})^2$:
+\begin{align*}
+L_0(\alpha,\beta)
+&=\sum_\delta\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2,\\
+L_1(\alpha,\beta)
+&=2\sum_\delta(\alpha+\beta-\delta)\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+\end{align*}
+Set $\Gamma_\alpha=\sum_{\lambda_i=\alpha}\Gamma(e^i,e^i)$, so that $\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha$. The modulus of the pair $(\alpha,\beta)$ is the sequence, for $m\ge 0$,
+\[
+\mu_m(\alpha,\beta)
+=\int_M\Gamma_\alpha\,\Delta^m\Gamma_\beta\,\sqrt{g}\,dx.
+\]
+It determines every higher moment through
+\[
+L_{m+2}(\alpha,\beta)
+=4\mu_m(\alpha,\beta)-4\alpha\beta\,L_m(\alpha,\beta)+2(\alpha+\beta)\,L_{m+1}(\alpha,\beta).
+\]
+The same formulae on $(N,h)$ define $L_n^N(\alpha,\beta)$ and $\mu_m^N(\alpha,\beta)$. Assume
+\[
+\mu_m(\alpha,\beta)=\mu_m^N(\alpha,\beta)
+\]
+for every $m\ge 0$ and every pair of eigenvalues $\alpha,\beta$. Assume the integrals of products of three canonical densities agree,
+\[
+\int_M q_\alpha q_\beta q_\gamma\sqrt{g}\,dx
+=\int_N q'_\alpha q'_\beta q'_\gamma\sqrt{h}\,dy,
+\]
+for all eigenvalues $\alpha,\beta,\gamma$. Assume the linear span of $\{q_\alpha\}$ is dense in $C(M)$ and the linear span of $\{q'_\alpha\}$ is dense in $C(N)$.
+
+Then there is a Riemannian isometry $F:(N,h)\to(M,g)$ such that
+\[
+q_\alpha\circ F=q'_\alpha
+\]
+for every eigenvalue $\alpha$. The heat kernels therefore agree along $F$:
+\[
+p_t^N(x,y)=p_t^M\bigl(F(x),F(y)\bigr),
+\qquad
+p_t^M(x,y)=\sum_\alpha e^{-t\alpha}K_\alpha(x,y),
+\]
+where $K_\alpha(x,y)=\sum_{\lambda_i=\alpha}e^i(x)e^i(y)$ and $q_\alpha(x)=K_\alpha(x,x)$.
 \end{corollary}
 
 The motivation for the study of $\set{M^{i,j,k}}$ is loosely derived from the study of the rôle of the bilinear multiplication operator $Y:V\otimes V\rightarrow V((z))$ in the definition of a Vertex Operator Algebra \cite{FBZ04} associated with a Chiral Conformal Field Theory. Here $V$ is the Vector Space of States and $V((z))$ is the space of formal Laurent series in $z$ with coefficients in $V$. Since $V$ often comes equipped as a Hilbert Space with a traditional Fourier series orthonormal basis, indexing $Y$ using the Fourier basis elements of $V$ is only slightly more involved than the $M^{i,j,k}$ case studied here, but quite similar in spirit. However a detailed comparison is out of scope for this article.
@@ -510,91 +564,78 @@ Further, the arguments in the proof of Corollary~\ref{coro-1} are valid even whe
 \end{proof}
 
 \begin{subproof}[Proof of Corollary~\ref{coro-3}]
-Each eigenvalue is simple, so the multiplication map
-\(M_{\lambda_i\lambda_j\to\lambda_k}\) is a \(1\times 1\) block and \(|M^{i,j,k}|\) is its singular value. Write
-\[
-N^{i,j,k}
-:=\int_N f^i f^j f^k\sqrt{h}\,dy.
-\]
-The eigenfunctions are real, so
-\(M^{i,j,k}=\int_M e^i e^j e^k\sqrt{g}\,dx\)
-is real and symmetric in its three indices, and likewise for \(N^{i,j,k}\). The hypothesis is that these absolute values agree for every triple.
+The eigenvalue $0$ is simple, and $e^0=\mathrm{vol}(M)^{-1/2}$, so $q_0=\mathrm{vol}(M)^{-1}$. The same holds on $N$.
 
-For each pair \(i,j\) define
+The squared Hilbert--Schmidt norm is the sum of the squares of the singular values, so
+\[
+\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2
+=\sum_{\lambda_i=\alpha}\sum_{\lambda_j=\beta}\sum_{\lambda_k=\delta}|M^{i,j,k}|^2
+\]
+agrees for $(M,g)$ and $(N,h)$. For real eigenfunctions, $(e^i e^j)^2=(e^i)^2(e^j)^2$ and Parseval gives
+\[
+\bra{(e^i)^2}\ket{(e^j)^2}=\sum_k|M^{i,j,k}|^2.
+\]
+Summing over the eigenbases of $\mathscr V_\alpha$ and $\mathscr V_\beta$ yields
+\[
+L_0(\alpha,\beta)=\bra{q_\alpha}\ket{q_\beta}
+=\sum_\delta\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+\]
+Thus $L_0$ agrees, and in particular $\mathrm{vol}(M)=\mathrm{vol}(N)$.
+
+The carré du champ is bilinear and satisfies $\int\Gamma(u,v)=\bra{u}\ket{\Delta v}$. For an eigenfunction, $\Gamma(e^i,e^i)=\lambda_i(e^i)^2-\frac12\Delta(e^i)^2$, so
+\[
+\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha.
+\]
+The product rule gives $\nabla(e^i)^2=2e^i\nabla e^i$, hence
+\[
+\Gamma\bigl((e^i)^2,(e^j)^2\bigr)=4e^ie^j\Gamma(e^i,e^j).
+\]
+The Fourier expansion $\Gamma(e^i,e^j)=\frac12\sum_k(\lambda_i+\lambda_j-\lambda_k)M^{i,j,k}e^k$ therefore implies
+\[
+\bra{(e^i)^2}\ket{\Delta(e^j)^2}
+=2\sum_k(\lambda_i+\lambda_j-\lambda_k)|M^{i,j,k}|^2.
+\]
+Summing over the two eigenbases, with $\lambda_i=\alpha$ and $\lambda_j=\beta$, gives
+\[
+L_1(\alpha,\beta)=2\sum_\delta(\alpha+\beta-\delta)\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+\]
+Thus $L_1$ agrees.
+
+Self-adjointness of $\Delta$ expands the modulus. Substitute $\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha$ and $\Gamma_\beta=\beta q_\beta-\frac12\Delta q_\beta$:
 \begin{align*}
-G_{ij}
-&=\bra{(e^i)^2}\ket{(e^j)^2},&
-H_{ij}
-&=\bra{(e^i)^2}\ket{\Delta_M(e^j)^2}.
+\mu_m(\alpha,\beta)
+&=\bra{\Gamma_\alpha}\ket{\Delta^m\Gamma_\beta}\\
+&=\alpha\beta\,L_m(\alpha,\beta)-\frac{\alpha+\beta}{2}L_{m+1}(\alpha,\beta)+\frac14 L_{m+2}(\alpha,\beta).
 \end{align*}
-Equation~\ref{assoc} gives
+Solving for the top moment produces the stated recurrence. Starting from $L_0$ and $L_1$, the common values of $\mu_m$ give $L_n(\alpha,\beta)=L_n^N(\alpha,\beta)$ for every $n$. The exponential series is the heat pairing,
 \[
-G_{ij}
-=\sum_r M^{i,i,r}M^{j,j,r}
-=\sum_r |M^{i,j,r}|^2.
+\bra{q_\alpha}\ket{e^{-t\Delta}q_\beta}
+=\sum_{n\ge 0}\frac{(-t)^n}{n!}L_n(\alpha,\beta),
 \]
-The same expansion of \(\Delta_M(e^j)^2\) gives
-\[
-H_{ij}
-=\sum_r\lambda_r M^{i,i,r}M^{j,j,r}.
-\]
-On a closed manifold, \(\bra{u}\ket{\Delta v}=\int\Gamma(u,v)\sqrt{g}\,dx\). The product rule for the carré du champ in Equation~\ref{eqn-15} is \(\Gamma(u^2,v^2)=4uv\,\Gamma(u,v)\), and the Fourier coefficients of \(\Gamma(e^i,e^j)\) are
-\[
-\bra{\Gamma(e^i,e^j)}\ket{e^r}
-=\frac12(\lambda_i+\lambda_j-\lambda_r)M^{i,j,r}.
-\]
-Therefore
-\begin{align*}
-H_{ij}
-&=\int_M\Gamma\bigl((e^i)^2,(e^j)^2\bigr)\sqrt{g}\,dx
-=4\bra{\Gamma(e^i,e^j)}\ket{e^ie^j}\\
-&=2\sum_r(\lambda_i+\lambda_j-\lambda_r)|M^{i,j,r}|^2.
-\end{align*}
-Both formulae depend on the eigenvalues and on the absolute values \(|M^{i,j,r}|\) alone. The same computation on \(N\) yields the same matrices \(G\) and \(H\).
+so these pairings agree for every $t>0$.
 
-Let \(S\) be the linear span of \(\{(e^i)^2\}\) and \(T\) the linear span of \(\{(f^i)^2\}\). If a finite combination \(\sum c_i(e^i)^2\) vanishes in \(L^2(M,g)\), its Gram quadratic form \(\sum_{i,j}c_i G_{ij}c_j\) vanishes, so \(\sum c_i(f^i)^2\) vanishes as well. The assignment
+Let $A_0$ be the linear span of $\{q_\alpha\}$ and let $A$ be the unital algebra it generates. Agreement of $L_0$ is agreement of the Gram matrix, so the assignment $q_\alpha\mapsto q'_\alpha$ extends to a linear $L^2$-isometry $\Phi:A_0\to A_0'$. The integrals of three canonical densities are the trilinear form $\tau(\varphi,\psi,\chi)=\int\varphi\psi\chi$ on $A_0$. Both volumes are finite, so $\tau$ is continuous for the uniform norm. By density it extends to $C(M)$, and the same construction on $N$ produces the same extension of $\tau$ under $\Phi$. Since $1=\mathrm{vol}(M)\,q_0$ lies in $A_0$, every uniform moment $\int\varphi^n$ agrees. In particular, for $\varphi\in A$,
 \[
-U_0\Bigl(\sum_i c_i(e^i)^2\Bigr)
-=\sum_i c_i(f^i)^2
+\lVert\varphi\rVert_\infty=\lim_{n\to\infty}\lVert\varphi^n\rVert_2^{1/n}
 \]
-is a well-defined linear map of \(S\) onto \(T\). Preservation of \(G\) makes \(U_0\) an \(L^2\) isometry, and preservation of \(H\) makes it preserve the Dirichlet integral. The Sobolev inner product
-\[
-\bra{u}\ket{v}_{H^1}
-=\bra{u}\ket{v}+\int\Gamma(u,v)
-\]
-is consequently preserved. By hypothesis \(S\) is dense in \(H^1(M)\) and \(T\) is dense in \(H^1(N)\), where \(H^1\) is the space of \(L^2\) functions with square-integrable weak gradient. Thus \(U_0\) extends by continuity to an isometric isomorphism
-\[
-U:H^1(M)\xrightarrow{\sim}H^1(N).
-\]
-The inclusion \(H^1\hookrightarrow L^2\) is continuous and \(H^1\) is dense in \(L^2\), so \(\overline S=L^2(M,g)\) and \(\overline T=L^2(N,h)\). The same map is the unitary extension of \(U_0\) to \(L^2\).
+is preserved by $\Phi$. Thus $\Phi$ is a unital isometric $*$-isomorphism of $A$ onto the corresponding algebra on $N$. Density of $A_0$ makes $A$ uniformly dense, so $\Phi$ extends to a $C^*$-isomorphism $C(M)\cong C(N)$. Gelfand--Naimark supplies a homeomorphism $F:N\to M$ with $\Phi\varphi=\varphi\circ F$. Every $q_\alpha$ lies in $A_0$, so $q_\alpha\circ F=q'_\alpha$.
 
-The non-negative Laplacian is the operator of this Dirichlet form. A function \(u\in H^1(M)\) lies in the domain of \(\Delta_M\), with \(\Delta_M u=h\), precisely when
+The extended trilinear form gives $\int_N(\psi\circ F)\,d\mathrm{vol}_N=\int_M\psi\,d\mathrm{vol}_M$ for every $\psi\in C(M)$. Thus $F$ pushes $\mathrm{vol}_N$ forward to $\mathrm{vol}_M$, and composition is a unitary $C:L^2(M)\to L^2(N)$. On the canonical densities the heat pairings become
 \[
-\int_M\Gamma(u,v)\sqrt{g}\,dx=\bra{h}\ket{v}
+\bra{q_\alpha}\ket{e^{-t\Delta_M}q_\beta}_M
+=\bra{q_\alpha\circ F}\ket{e^{-t\Delta_N}(q_\beta\circ F)}_N.
 \]
-for every \(v\in H^1(M)\). The form \(\int\Gamma\) is continuous on \(H^1\times H^1\), so \(U\) preserves it on all of \(H^1\). Substituting \(w=Uv\) and using surjectivity of \(U\) onto \(H^1(N)\) gives \(U(\operatorname{Dom}\Delta_M)\subset\operatorname{Dom}\Delta_N\) and
+Density of $A_0$ in $L^2$ and boundedness of the heat operators extend this identity to all of $L^2$, so
 \[
-U\Delta_M=\Delta_N U.
+e^{-t\Delta_N}(u\circ F)=(e^{-t\Delta_M}u)\circ F.
 \]
+The integral kernels of the two sides are the heat kernels. After the change of variables $z=F(y)$,
+\[
+p_t^N(x,y)=p_t^M\bigl(F(x),F(y)\bigr).
+\]
+The spectral expansion of the kernel on $M$ is $\sum_\alpha e^{-t\alpha}K_\alpha(x,y)$, and evaluating on the diagonal recovers $q_\alpha(x)=K_\alpha(x,x)$.
 
-The eigenvalue \(\lambda_k\) is simple, and \(U\) is real, so \(Ue^k\) is a real unit eigenfunction of \(\Delta_N\) for that eigenvalue:
-\[
-Ue^k=\varepsilon_k f^k,\qquad\varepsilon_k=\pm 1.
-\]
-The sign depends only on \(k\). Since \(U(e^i)^2=(f^i)^2\),
-\[
-M^{i,i,k}
-=\bra{(e^i)^2}\ket{e^k}
-=\bra{(f^i)^2}\ket{\varepsilon_k f^k}
-=\varepsilon_k N^{i,i,k}.
-\]
-Hence
-\[
-M^{i,i,k}M^{j,j,k}=N^{i,i,k}N^{j,j,k}.
-\]
-For a real basis one has \(\bar\imath=i\) and \((e^i)^2=|e^i|^2\), so these are the products of Corollary~\ref{coro-1}.
-
-The integrals of triple products of squares are the remaining comparison in that corollary, and they are a hypothesis of the present statement. Density of the squares in \(H^1\) implies their density in \(\mathscr H\). Corollary~\ref{coro-1} therefore applies: the common products determine signs for which \(e^i\mapsto\varepsilon_i f^i\) preserves every triple product. Theorem~\ref{thm} yields the isometry.
+Varadhan's formula, $\lim_{t\downarrow 0}4t\log p_t(x,y)=-d(x,y)^2$, converts the kernel identity into $d_N(x,y)=d_M(F(x),F(y))$. By the Myers--Steenrod theorem, a distance-preserving bijection of closed Riemannian manifolds is a smooth Riemannian isometry.
 \end{subproof}
 
 \begin{remark}[Associativity and Crossing] Suppose a compact Riemannian manifold $M$ carries a smooth right $G$-action by isometries, with $G$ a connected Lie group, so that the Laplace–Beltrami operator commutes with the action and $L^2(M)$ decomposes into unitary representations of $G$. The associativity identity (in a real basis)
