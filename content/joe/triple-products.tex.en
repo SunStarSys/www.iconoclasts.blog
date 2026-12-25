@@ -148,8 +148,8 @@ is injective.
 Generically, isospectral manifolds are isometric if and only if the products as defined in Corollary~\ref{coro-1} agree as real values, and the inherited triple-product-integrals on diagonal basis elements agree.
 \end{corollary}
 
-\begin{corollary}[density conjecture holds]
-\label{coro-3}
+\begin{theorem}[density conjecture holds]
+\label{thm-3}
 Let $(M,g)$ and $(N,h)$ be closed connected Riemannian manifolds, with real orthonormal eigenbases of the non-negative Laplacians whose eigenvalues agree, counted with multiplicity. For each eigenvalue $\alpha$ write $\mathscr V_\alpha$ for the eigenspace and
 \[
 q_\alpha=\sum_{\lambda_i=\alpha}(e^i)^2,
@@ -204,7 +204,7 @@ Then there is a Riemannian isometry $F:(N,h)\to(M,g)$ such that
 q_\alpha\circ F=q'_\alpha
 \]
 for every eigenvalue $\alpha$.
-\end{corollary}
+\end{theorem}
 
 The motivation for the study of $\set{M^{i,j,k}}$ is loosely derived from the study of the rôle of the bilinear multiplication operator $Y:V\otimes V\rightarrow V((z))$ in the definition of a Vertex Operator Algebra \cite{FBZ04} associated with a Chiral Conformal Field Theory. Here $V$ is the Vector Space of States and $V((z))$ is the space of formal Laurent series in $z$ with coefficients in $V$. Since $V$ often comes equipped as a Hilbert Space with a traditional Fourier series orthonormal basis, indexing $Y$ using the Fourier basis elements of $V$ is only slightly more involved than the $M^{i,j,k}$ case studied here, but quite similar in spirit. However a detailed comparison is out of scope for this article.
 
@@ -556,82 +556,6 @@ Why? Since generic manifolds can be presumed to also have multiplicity-1 spectra
 
 Further, the arguments in the proof of Corollary~\ref{coro-1} are valid even when the manifolds are non-isospectral, so we can represent the basis map as a homeomorphism if and only if the products match in the generic case above. Isospectrality then becomes equivalent to this homeomorphism being promoted to a Riemannian isometry -- due to Sobolev norm equivalence on the corresponding Fourier coefficients (realizing it as a diffeomorphism), and leading to principal symbol preservation on the Laplacians for full isometry as in the proof of the Theorem.
 \end{proof}
-
-\begin{subproof}[Proof of Corollary~\ref{coro-3}]
-The eigenvalue $0$ is simple, and $e^0=\mathrm{vol}(M)^{-1/2}$, so $q_0=\mathrm{vol}(M)^{-1}$. The same holds on $N$.
-
-The squared Hilbert--Schmidt norm is the sum of the squares of the singular values, so
-\[
-\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2
-=\sum_{\lambda_i=\alpha}\sum_{\lambda_j=\beta}\sum_{\lambda_k=\delta}|M^{i,j,k}|^2
-\]
-agrees for $(M,g)$ and $(N,h)$. For real eigenfunctions, $(e^i e^j)^2=(e^i)^2(e^j)^2$ and Parseval gives
-\[
-\bra{(e^i)^2}\ket{(e^j)^2}=\sum_k|M^{i,j,k}|^2.
-\]
-Summing over the eigenbases of $\mathscr V_\alpha$ and $\mathscr V_\beta$ yields
-\[
-L_0(\alpha,\beta)=\bra{q_\alpha}\ket{q_\beta}
-=\sum_\delta\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
-\]
-Thus $L_0$ agrees, and in particular $\mathrm{vol}(M)=\mathrm{vol}(N)$.
-
-The carré du champ is bilinear and satisfies $\int\Gamma(u,v)=\bra{u}\ket{\Delta v}$. For an eigenfunction, $\Gamma(e^i,e^i)=\lambda_i(e^i)^2-\frac12\Delta(e^i)^2$, so
-\[
-\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha.
-\]
-The product rule gives $\nabla(e^i)^2=2e^i\nabla e^i$, hence
-\[
-\Gamma\bigl((e^i)^2,(e^j)^2\bigr)=4e^ie^j\Gamma(e^i,e^j).
-\]
-The Fourier expansion $\Gamma(e^i,e^j)=\frac12\sum_k(\lambda_i+\lambda_j-\lambda_k)M^{i,j,k}e^k$ therefore implies
-\[
-\bra{(e^i)^2}\ket{\Delta(e^j)^2}
-=2\sum_k(\lambda_i+\lambda_j-\lambda_k)|M^{i,j,k}|^2.
-\]
-Summing over the two eigenbases, with $\lambda_i=\alpha$ and $\lambda_j=\beta$, gives
-\[
-L_1(\alpha,\beta)=2\sum_\delta(\alpha+\beta-\delta)\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
-\]
-Thus $L_1$ agrees.
-
-Self-adjointness of $\Delta$ expands the modulus. Substitute $\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha$ and $\Gamma_\beta=\beta q_\beta-\frac12\Delta q_\beta$:
-\begin{align*}
-\mu_m(\alpha,\beta)
-&=\bra{\Gamma_\alpha}\ket{\Delta^m\Gamma_\beta}\\
-&=\alpha\beta\,L_m(\alpha,\beta)-\frac{\alpha+\beta}{2}L_{m+1}(\alpha,\beta)+\frac14 L_{m+2}(\alpha,\beta).
-\end{align*}
-Solving for the top moment produces the stated recurrence. Starting from $L_0$ and $L_1$, the common values of $\mu_m$ give $L_n(\alpha,\beta)=L_n^N(\alpha,\beta)$ for every $n$. The exponential series is the heat pairing,
-\[
-\bra{q_\alpha}\ket{e^{-t\Delta}q_\beta}
-=\sum_{n\ge 0}\frac{(-t)^n}{n!}L_n(\alpha,\beta),
-\]
-so these pairings agree for every $t>0$.
-
-Let $A_0$ be the linear span of $\{q_\alpha\}$ and let $A$ be the unital algebra it generates. Agreement of $L_0$ is agreement of the Gram matrix, so the assignment $q_\alpha\mapsto q'_\alpha$ extends to a linear $L^2$-isometry $\Phi:A_0\to A_0'$. The integrals of three canonical densities are the trilinear form $\tau(\varphi,\psi,\chi)=\int\varphi\psi\chi$ on $A_0$. Both volumes are finite, so $\tau$ is continuous for the uniform norm. By density it extends to $C(M)$, and the same construction on $N$ produces the same extension of $\tau$ under $\Phi$. Since $1=\mathrm{vol}(M)\,q_0$ lies in $A_0$, every uniform moment $\int\varphi^n$ agrees. In particular, for $\varphi\in A$,
-\[
-\lVert\varphi\rVert_\infty=\lim_{n\to\infty}\lVert\varphi^n\rVert_2^{1/n}
-\]
-is preserved by $\Phi$. Thus $\Phi$ is a unital isometric $*$-isomorphism of $A$ onto the corresponding algebra on $N$. Density of $A_0$ makes $A$ uniformly dense, so $\Phi$ extends to a $C^*$-isomorphism $C(M)\cong C(N)$. Gelfand--Naimark supplies a homeomorphism $F:N\to M$ with $\Phi\varphi=\varphi\circ F$. Every $q_\alpha$ lies in $A_0$, so $q_\alpha\circ F=q'_\alpha$.
-
-The extended trilinear form gives $\int_N(\psi\circ F)\,d\mathrm{vol}_N=\int_M\psi\,d\mathrm{vol}_M$ for every $\psi\in C(M)$. Thus $F$ pushes $\mathrm{vol}_N$ forward to $\mathrm{vol}_M$, and composition is a unitary $C:L^2(M)\to L^2(N)$. On the canonical densities the heat pairings become
-\[
-\bra{q_\alpha}\ket{e^{-t\Delta_M}q_\beta}_M
-=\bra{q_\alpha\circ F}\ket{e^{-t\Delta_N}(q_\beta\circ F)}_N.
-\]
-Density of $A_0$ in $L^2$ and boundedness of the heat operators extend this identity to all of $L^2$, so
-\[
-e^{-t\Delta_N}(u\circ F)=(e^{-t\Delta_M}u)\circ F.
-\]
-The integral kernels of the two sides are the heat kernels. After the change of variables $z=F(y)$,
-\[
-p_t^N(x,y)=p_t^M\bigl(F(x),F(y)\bigr).
-\]
-The spectral expansion of the kernel on $M$ is $\sum_\alpha e^{-t\alpha}K_\alpha(x,y)$, and evaluating on the diagonal recovers $q_\alpha(x)=K_\alpha(x,x)$.
-
-Varadhan's formula, $\lim_{t\downarrow 0}4t\log p_t(x,y)=-d(x,y)^2$, converts the kernel identity into $d_N(x,y)=d_M(F(x),F(y))$. By the Myers--Steenrod theorem, a distance-preserving bijection of closed Riemannian manifolds is a smooth Riemannian isometry.
-\end{subproof}
-
 \begin{remark}[Associativity and Crossing] Suppose a compact Riemannian manifold $M$ carries a smooth right $G$-action by isometries, with $G$ a connected Lie group, so that the Laplace–Beltrami operator commutes with the action and $L^2(M)$ decomposes into unitary representations of $G$. The associativity identity (in a real basis)
 $$\sum_k M^{i,j,k}M^{\ell,m,k}=\sum_k M^{j,\ell,k}M^{i,m,k}$$
 is an identity in the algebra of functions on $M$. In a $G$-adapted eigenbasis each factor sits in an isotype, and the same identity becomes a crossing equation: the two association trees for a four-linear pairing are related by the recoupling kernels of $G$,
@@ -766,6 +690,83 @@ K(j_1,j_2;j_4,j_3\mid j)
 \end{equation}
 and likewise for $K'$ after the paired legs are swapped. Then $(\dagger)$ reduces to a finite equality of dimension factors.
 \end{remark}
+
+\section{Proof of Theorem~\ref{thm-3}}
+
+\begin{proof}
+The eigenvalue $0$ is simple, and $e^0=\mathrm{vol}(M)^{-1/2}$, so $q_0=\mathrm{vol}(M)^{-1}$. The same holds on $N$.
+
+The squared Hilbert--Schmidt norm is the sum of the squares of the singular values, so
+\[
+\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2
+=\sum_{\lambda_i=\alpha}\sum_{\lambda_j=\beta}\sum_{\lambda_k=\delta}|M^{i,j,k}|^2
+\]
+agrees for $(M,g)$ and $(N,h)$. For real eigenfunctions, $(e^i e^j)^2=(e^i)^2(e^j)^2$ and Parseval gives
+\[
+\bra{(e^i)^2}\ket{(e^j)^2}=\sum_k|M^{i,j,k}|^2.
+\]
+Summing over the eigenbases of $\mathscr V_\alpha$ and $\mathscr V_\beta$ yields
+\[
+L_0(\alpha,\beta)=\bra{q_\alpha}\ket{q_\beta}
+=\sum_\delta\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+\]
+Thus $L_0$ agrees, and in particular $\mathrm{vol}(M)=\mathrm{vol}(N)$.
+
+The carré du champ is bilinear and satisfies $\int\Gamma(u,v)=\bra{u}\ket{\Delta v}$. For an eigenfunction, $\Gamma(e^i,e^i)=\lambda_i(e^i)^2-\frac12\Delta(e^i)^2$, so
+\[
+\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha.
+\]
+The product rule gives $\nabla(e^i)^2=2e^i\nabla e^i$, hence
+\[
+\Gamma\bigl((e^i)^2,(e^j)^2\bigr)=4e^ie^j\Gamma(e^i,e^j).
+\]
+The Fourier expansion $\Gamma(e^i,e^j)=\frac12\sum_k(\lambda_i+\lambda_j-\lambda_k)M^{i,j,k}e^k$ therefore implies
+\[
+\bra{(e^i)^2}\ket{\Delta(e^j)^2}
+=2\sum_k(\lambda_i+\lambda_j-\lambda_k)|M^{i,j,k}|^2.
+\]
+Summing over the two eigenbases, with $\lambda_i=\alpha$ and $\lambda_j=\beta$, gives
+\[
+L_1(\alpha,\beta)=2\sum_\delta(\alpha+\beta-\delta)\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+\]
+Thus $L_1$ agrees.
+
+Self-adjointness of $\Delta$ expands the modulus. Substitute $\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha$ and $\Gamma_\beta=\beta q_\beta-\frac12\Delta q_\beta$:
+\begin{align*}
+\mu_m(\alpha,\beta)
+&=\bra{\Gamma_\alpha}\ket{\Delta^m\Gamma_\beta}\\
+&=\alpha\beta\,L_m(\alpha,\beta)-\frac{\alpha+\beta}{2}L_{m+1}(\alpha,\beta)+\frac14 L_{m+2}(\alpha,\beta).
+\end{align*}
+Solving for the top moment produces the stated recurrence. Starting from $L_0$ and $L_1$, the common values of $\mu_m$ give $L_n(\alpha,\beta)=L_n^N(\alpha,\beta)$ for every $n$. The exponential series is the heat pairing,
+\[
+\bra{q_\alpha}\ket{e^{-t\Delta}q_\beta}
+=\sum_{n\ge 0}\frac{(-t)^n}{n!}L_n(\alpha,\beta),
+\]
+so these pairings agree for every $t>0$.
+
+Let $A_0$ be the linear span of $\{q_\alpha\}$ and let $A$ be the unital algebra it generates. Agreement of $L_0$ is agreement of the Gram matrix, so the assignment $q_\alpha\mapsto q'_\alpha$ extends to a linear $L^2$-isometry $\Phi:A_0\to A_0'$. The integrals of three canonical densities are the trilinear form $\tau(\varphi,\psi,\chi)=\int\varphi\psi\chi$ on $A_0$. Both volumes are finite, so $\tau$ is continuous for the uniform norm. By density it extends to $C(M)$, and the same construction on $N$ produces the same extension of $\tau$ under $\Phi$. Since $1=\mathrm{vol}(M)\,q_0$ lies in $A_0$, every uniform moment $\int\varphi^n$ agrees. In particular, for $\varphi\in A$,
+\[
+\lVert\varphi\rVert_\infty=\lim_{n\to\infty}\lVert\varphi^n\rVert_2^{1/n}
+\]
+is preserved by $\Phi$. Thus $\Phi$ is a unital isometric $*$-isomorphism of $A$ onto the corresponding algebra on $N$. Density of $A_0$ makes $A$ uniformly dense, so $\Phi$ extends to a $C^*$-isomorphism $C(M)\cong C(N)$. Gelfand--Naimark supplies a homeomorphism $F:N\to M$ with $\Phi\varphi=\varphi\circ F$. Every $q_\alpha$ lies in $A_0$, so $q_\alpha\circ F=q'_\alpha$.
+
+The extended trilinear form gives $\int_N(\psi\circ F)\,d\mathrm{vol}_N=\int_M\psi\,d\mathrm{vol}_M$ for every $\psi\in C(M)$. Thus $F$ pushes $\mathrm{vol}_N$ forward to $\mathrm{vol}_M$, and composition is a unitary $C:L^2(M)\to L^2(N)$. On the canonical densities the heat pairings become
+\[
+\bra{q_\alpha}\ket{e^{-t\Delta_M}q_\beta}_M
+=\bra{q_\alpha\circ F}\ket{e^{-t\Delta_N}(q_\beta\circ F)}_N.
+\]
+Density of $A_0$ in $L^2$ and boundedness of the heat operators extend this identity to all of $L^2$, so
+\[
+e^{-t\Delta_N}(u\circ F)=(e^{-t\Delta_M}u)\circ F.
+\]
+The integral kernels of the two sides are the heat kernels. After the change of variables $z=F(y)$,
+\[
+p_t^N(x,y)=p_t^M\bigl(F(x),F(y)\bigr).
+\]
+The spectral expansion of the kernel on $M$ is $\sum_\alpha e^{-t\alpha}K_\alpha(x,y)$, and evaluating on the diagonal recovers $q_\alpha(x)=K_\alpha(x,x)$.
+
+Varadhan's formula, $\lim_{t\downarrow 0}4t\log p_t(x,y)=-d(x,y)^2$, converts the kernel identity into $d_N(x,y)=d_M(F(x),F(y))$. By the Myers--Steenrod theorem, a distance-preserving bijection of closed Riemannian manifolds is a smooth Riemannian isometry.
+\end{proof}
 
 \section{Example}
 \label{sec:ex}
