@@ -203,13 +203,7 @@ Then there is a Riemannian isometry $F:(N,h)\to(M,g)$ such that
 \[
 q_\alpha\circ F=q'_\alpha
 \]
-for every eigenvalue $\alpha$. The heat kernels therefore agree along $F$:
-\[
-p_t^N(x,y)=p_t^M\bigl(F(x),F(y)\bigr),
-\qquad
-p_t^M(x,y)=\sum_\alpha e^{-t\alpha}K_\alpha(x,y),
-\]
-where $K_\alpha(x,y)=\sum_{\lambda_i=\alpha}e^i(x)e^i(y)$ and $q_\alpha(x)=K_\alpha(x,x)$.
+for every eigenvalue $\alpha$.
 \end{corollary}
 
 The motivation for the study of $\set{M^{i,j,k}}$ is loosely derived from the study of the rôle of the bilinear multiplication operator $Y:V\otimes V\rightarrow V((z))$ in the definition of a Vertex Operator Algebra \cite{FBZ04} associated with a Chiral Conformal Field Theory. Here $V$ is the Vector Space of States and $V((z))$ is the space of formal Laurent series in $z$ with coefficients in $V$. Since $V$ often comes equipped as a Hilbert Space with a traditional Fourier series orthonormal basis, indexing $Y$ using the Fourier basis elements of $V$ is only slightly more involved than the $M^{i,j,k}$ case studied here, but quite similar in spirit. However a detailed comparison is out of scope for this article.
