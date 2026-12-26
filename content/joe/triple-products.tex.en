@@ -209,30 +209,58 @@ for every eigenvalue $\alpha$.
 \begin{corollary}
 \label{coro:finite-isom}
 Let $(M,g)$ and $(N,h)$ be closed and connected, with finite isometry groups
-$G=\mathrm{Isom}(M,g)$ and $H=\mathrm{Isom}(N,h)$ acting freely. Write
-$B=M/G$ and $B'=N/H$, and write $q_\alpha^B$ for the sum of squares of a real
-orthonormal basis of the $G$-invariant $\alpha$-eigenspace of $\Delta_M$. Assume
-$(B,g_B)$ and $(B',h_{B'})$ satisfy the hypotheses of Theorem~\ref{thm-3}. Then
-there is a Riemannian isometry $F:(B',h_{B'})\to(B,g_B)$ with
-$q_\alpha^B\circ F=q_\alpha^{B'}$ for every eigenvalue $\alpha$ of the quotients,
-and $|G|=|H|$.
+$G=\mathrm{Isom}(M,g)$ and $H=\mathrm{Isom}(N,h)$. Write $B=M/G$ and $B'=N/H$
+for the orbit spaces, with their quotient metrics. For each eigenvalue
+$\alpha$ of the Laplacian induced on $G$-invariant functions, write $q_\alpha^B$
+for the sum of squares of a real orthonormal basis of that eigenspace,
+descended to $B$, and likewise $q_\alpha^{B'}$. Assume these quotient data
+satisfy the hypotheses of Theorem~\ref{thm-3}. Then there is a distance
+isometry $F:B'\to B$, Riemannian on the regular parts, such that
+\[
+q_\alpha^B\circ F=q_\alpha^{B'}
+\]
+for every such eigenvalue $\alpha$.
 
-Assume in addition that $(M,g)$ and $(N,h)$ are isospectral. Let $\{e^a\}$ be a
-real orthonormal eigenbasis of $B$. The rescaled pullbacks
-$|G|^{-1/2}e^a\circ\pi$ are a real orthonormal basis of the invariant subspace
-of $L^2(M)$. Transport it by $F$ to the corresponding invariant basis of
-$L^2(N)$. Extend each by a real orthonormal basis of eigenfunctions of the
-orthogonal complement, indexed so that eigenvalues agree, and write $\{e^\mu\}$
-and $\{f^\mu\}$ for those collapsing bases. Assume the integrals with at least
-two collapsing factors agree:
-\begin{align*}
-\int_M e^\mu e^\nu e^a\sqrt{g}\,dx
-&=\int_N f^\mu f^\nu f^a\sqrt{h}\,dy,\\
-\int_M e^\mu e^\nu e^\lambda\sqrt{g}\,dx
-&=\int_N f^\mu f^\nu f^\lambda\sqrt{h}\,dy.
-\end{align*}
-Then $(N,h)$ is isometric to $(M,g)$. The isometry of Theorem~\ref{thm}
-intertwines the matched bases and covers $F$.
+Assume in addition that $(M,g)$ and $(N,h)$ are isospectral. Then $|G|=|H|$.
+Let $A_G$ be the orthogonal projection of $L^2(M)$ onto the $G$-invariant
+subspace, and let $P_\alpha$ be the orthogonal projection onto the
+$\alpha$-eigenspace of $\Delta_M$. Set
+\[
+I_\alpha=\operatorname{ran}(P_\alpha A_G),\qquad
+C_\alpha=\operatorname{ran}\bigl(P_\alpha(1-A_G)\bigr),
+\]
+and define $I'_\alpha$ and $C'_\alpha$ on $N$ by the same formulae with $H$.
+Thus $\mathscr{V}_\alpha=I_\alpha\oplus C_\alpha$. For every eigenfunction $e$
+of the quotient Laplacian on $B$,
+\[
+U_\alpha^I\bigl(|G|^{-1/2}\,e\circ\pi_M\bigr)
+=|G|^{-1/2}\,(e\circ F)\circ\pi_N
+\]
+determines a real orthogonal identification $U_\alpha^I:I_\alpha\to I'_\alpha$.
+Assume there is a family of real orthogonal isomorphisms
+$U_\alpha:C_\alpha\to C'_\alpha$ such that the unitary
+\[
+U=\bigoplus_\alpha\bigl(U_\alpha^I\oplus U_\alpha\bigr)
+\]
+of $L^2$ preserves products of eigenfunctions,
+$U(fg)=U(f)U(g)$. Equivalently, writing
+$U_\alpha^{\mathrm{tot}}=U_\alpha^I\oplus U_\alpha$, the multiplication maps
+intertwine:
+\begin{equation}
+\label{eqn:spectral-identifier}
+M'_{\alpha\beta\to\delta}\circ
+\bigl(U_\alpha^{\mathrm{tot}}\otimes U_\beta^{\mathrm{tot}}\bigr)
+=U_\delta^{\mathrm{tot}}\circ M_{\alpha\beta\to\delta}
+\end{equation}
+for every triple of eigenvalues. Every orthogonal family satisfies this
+identity on each block with fewer than two factors in the spaces $C_\alpha$.
+The hypothesis is the identity on
+$C_\alpha\otimes C_\beta\to I_\delta$,
+$C_\alpha\otimes C_\beta\to C_\delta$, and
+$C_\alpha\otimes I_\beta\to C_\delta$.
+Then $(N,h)$ is isometric to $(M,g)$. The isometry
+$\Phi:(N,h)\to(M,g)$ of Theorem~\ref{thm} satisfies
+$\pi_M\circ\Phi=F\circ\pi_N$, and $f\circ\Phi=Uf$ for every eigenfunction $f$.
 \end{corollary}
 
 \begin{remark}
@@ -246,7 +274,6 @@ $\mathbb{C}[G/H]\ominus\mathbf{1}$ when the cover is not regular. Almost-conjuga
 subgroups give the same quotient table and the same collapsing dimensions, and
 are distinguished only by the two families above.
 \end{remark}
-
 
 The motivation for the study of $\set{M^{i,j,k}}$ is loosely derived from the study of the rôle of the bilinear multiplication operator $Y:V\otimes V\rightarrow V((z))$ in the definition of a Vertex Operator Algebra \cite{FBZ04} associated with a Chiral Conformal Field Theory. Here $V$ is the Vector Space of States and $V((z))$ is the space of formal Laurent series in $z$ with coefficients in $V$. Since $V$ often comes equipped as a Hilbert Space with a traditional Fourier series orthonormal basis, indexing $Y$ using the Fourier basis elements of $V$ is only slightly more involved than the $M^{i,j,k}$ case studied here, but quite similar in spirit. However a detailed comparison is out of scope for this article.
 
@@ -870,6 +897,95 @@ e^a\circ\pi_M\circ\Phi=e^a\circ F\circ\pi_N.
 \]
 The eigenfunctions of $B$ separate points, because the heat kernel does, so
 $\pi_M\circ\Phi=F\circ\pi_N$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~5]
+The Laplacian induced on the $G$-invariant functions is the Laplacian of the
+orbit space $B$, and likewise for $H$ and $B'$. Its heat kernel is the descent
+of $\sum_{g\in G}p_t^M(x,gy)$. The fixed set of each non-identity isometry is a
+proper totally geodesic submanifold, so it has measure zero and the regular
+part is a smooth Riemannian manifold on which the quotient map is a local
+isometry. The hypotheses of Theorem~\ref{thm-3} are in force for these
+quotient operators. The proof of that theorem produces the Gelfand
+homeomorphism of the orbit spaces, the identity of the quotient heat kernels,
+and Varadhan's formula. Distances between regular points agree, and by
+continuity $F$ is a distance isometry $B'\to B$ with
+$q_\alpha^B\circ F=q_\alpha^{B'}$. On each regular part the proof of the
+Myers--Steenrod theorem applies in convex balls, so $F$ is a smooth Riemannian
+isometry there. In particular $q_0^B=\mathrm{vol}(B)^{-1}$, hence
+$\mathrm{vol}(B)=\mathrm{vol}(B')$.
+
+Now assume $(M,g)$ and $(N,h)$ are isospectral. The leading term of the heat
+trace is $(4\pi t)^{-d/2}\mathrm{vol}$, so $\mathrm{vol}(M)=\mathrm{vol}(N)$.
+On the complement of the fixed sets, $\pi_M$ is a Riemannian covering with
+$|G|$ sheets, and the fixed sets have measure zero, so
+$\mathrm{vol}(M)=|G|\,\mathrm{vol}(B)$. The same holds for $H$. Therefore
+$|G|=|H|$.
+
+Theorem~\ref{thm-3} matches the quotient spectra with multiplicity, so
+$\dim I_\alpha=\dim I'_\alpha$. Isospectrality of the covers gives
+$\dim\mathscr{V}_\alpha(M)=\dim\mathscr{V}_\alpha(N)$, and the collapsing
+dimensions are the differences.
+
+Let $e$ be an eigenfunction of the quotient Laplacian on $B$, of eigenvalue
+$\alpha$ and of unit $L^2(B)$ norm. Then
+$\Delta_M(e\circ\pi_M)=(\Delta_B e)\circ\pi_M$ on the regular part. Both sides
+are smooth, so the identity holds on $M$, and
+\[
+\int_M(e\circ\pi_M)^2\,d\mathrm{vol}_M
+=|G|\int_B e^2\,d\mathrm{vol}_B=|G|.
+\]
+Thus $|G|^{-1/2}e\circ\pi_M$ is a unit vector in $I_\alpha$, and every vector
+of $I_\alpha$ arises uniquely in this way. The same construction on $N$, using
+$e\circ F$ and $|G|=|H|$, shows that the stated formula is a real orthogonal
+isomorphism $U_\alpha^I:I_\alpha\to I'_\alpha$.
+
+The product of two invariant functions is invariant, so multiplication sends
+$I_\alpha\otimes I_\beta$ into $\bigoplus_\delta I_\delta$. A function in any
+$C_\alpha$ is orthogonal to every invariant function, so a product with exactly
+one factor in some $C_\alpha$ is orthogonal to every invariant function, and
+the product of two invariant eigenfunctions has no component in any $C_\delta$.
+Both sides of \eqref{eqn:spectral-identifier} therefore vanish on every block
+with fewer than two factors in the spaces $C_\alpha$, for any orthogonal
+family $(U_\alpha)$. On the invariant block the identification $U^I$ is enough.
+For $\varphi_j=|G|^{-1/2}a_j\circ\pi_M$,
+\begin{align*}
+\int_M\varphi_1\varphi_2\varphi_3\,d\mathrm{vol}_M
+&=|G|^{-1/2}\int_B a_1a_2a_3\,d\mathrm{vol}_B\\
+&=\int_N(U\varphi_1)(U\varphi_2)(U\varphi_3)\,d\mathrm{vol}_N,
+\end{align*}
+where the last step is the change of variables along $F$ on the regular part.
+Hence
+\[
+M'_{\alpha\beta\to\delta}\circ(U_\alpha^I\otimes U_\beta^I)
+=U_\delta^I\circ M_{\alpha\beta\to\delta}
+\]
+on $I_\alpha\otimes I_\beta$.
+
+By hypothesis there is a family $U_\alpha\in\mathrm{O}(C_\alpha,C'_\alpha)$
+such that $U=\bigoplus_\alpha(U_\alpha^I\oplus U_\alpha)$ satisfies
+$U(fg)=U(f)U(g)$ for eigenfunctions $f,g$. That product identity is
+\eqref{eqn:spectral-identifier} for every triple of eigenvalues. Choose a real
+orthonormal basis of each $I_\alpha$ and of each $C_\alpha$, and let $\{e^i\}$
+be their union, ordered by non-decreasing eigenvalues. Then $\{Ue^i\}$ is a
+real orthonormal eigenbasis of $L^2(N)$ with the same eigenvalues. Since $U$
+is orthogonal and preserves products,
+\[
+\int_N(Ue^i)(Ue^j)(Ue^k)\,d\mathrm{vol}_N
+=\int_M e^ie^je^k\,d\mathrm{vol}_M.
+\]
+The two bases have the same triple products.
+
+Theorem~\ref{thm} supplies a Riemannian isometry
+$\Phi:(N,h)\to(M,g)$. Its proof builds $\Phi$ from the basis map, so
+$e^i\circ\Phi=Ue^i$, and therefore $f\circ\Phi=Uf$ for every eigenfunction
+$f$. Restricting to invariant eigenfunctions gives
+\[
+e\circ\pi_M\circ\Phi=e\circ F\circ\pi_N
+\]
+for every eigenfunction $e$ of the quotient Laplacian. The heat kernel of the
+quotient is the spectral series of these eigenfunctions and separates points
+of $B$, so $\pi_M\circ\Phi=F\circ\pi_N$.
 \end{proof}
 
 \section{Example}
