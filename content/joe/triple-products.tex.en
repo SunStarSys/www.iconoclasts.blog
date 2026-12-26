@@ -206,7 +206,7 @@ q_\alpha\circ F=q'_\alpha
 for every eigenvalue $\alpha$.
 \end{theorem}
 
-\begin{corollary}
+\begin{corollary}[Finite isometry groups]
 \label{coro:finite-isom}
 Let $(M,g)$ and $(N,h)$ be closed and connected, with finite isometry groups
 $G=\mathrm{Isom}(M,g)$ and $H=\mathrm{Isom}(N,h)$. Write $B=M/G$ and $B'=N/H$
@@ -262,18 +262,6 @@ Then $(N,h)$ is isometric to $(M,g)$. The isometry
 $\Phi:(N,h)\to(M,g)$ of Theorem~\ref{thm} satisfies
 $\pi_M\circ\Phi=F\circ\pi_N$, and $f\circ\Phi=Uf$ for every eigenfunction $f$.
 \end{corollary}
-
-\begin{remark}
-An integral with exactly one collapsing factor vanishes on both covers: the
-product of two invariant eigenfunctions is a pullback from the quotient, and a
-collapsing eigenfunction is orthogonal to every pullback. If $H$ is normal and
-the collapsing basis is adapted to the isotypes of $G/H$, a triple integral
-also vanishes unless the trivial representation occurs in the tensor product
-of the three isotypes. The same holds for the permutation bundle
-$\mathbb{C}[G/H]\ominus\mathbf{1}$ when the cover is not regular. Almost-conjugate
-subgroups give the same quotient table and the same collapsing dimensions, and
-are distinguished only by the two families above.
-\end{remark}
 
 The motivation for the study of $\set{M^{i,j,k}}$ is loosely derived from the study of the rôle of the bilinear multiplication operator $Y:V\otimes V\rightarrow V((z))$ in the definition of a Vertex Operator Algebra \cite{FBZ04} associated with a Chiral Conformal Field Theory. Here $V$ is the Vector Space of States and $V((z))$ is the space of formal Laurent series in $z$ with coefficients in $V$. Since $V$ often comes equipped as a Hilbert Space with a traditional Fourier series orthonormal basis, indexing $Y$ using the Fourier basis elements of $V$ is only slightly more involved than the $M^{i,j,k}$ case studied here, but quite similar in spirit. However a detailed comparison is out of scope for this article.
 
