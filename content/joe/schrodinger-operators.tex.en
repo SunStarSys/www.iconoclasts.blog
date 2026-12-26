@@ -70,7 +70,7 @@ For a second-order operator $P_{\alpha,V}=-\Delta_g+\langle\nabla\alpha,\nabla\c
 $$\Phi_\mu(u,v,w)=\int uvw\,d\mu,\qquad d\mu=e^{-\alpha}\,d\mathrm{vol},$$
 is implemented by a diffeomorphism $F$ with $F^*g=h$, $\beta=\alpha\circ F$, and $W=V\circ F$. Schrödinger operators are the case $\alpha=0$; Witten operators are the case $V=0$. The geometric invariant is the multiplication table on the spectral subspaces, not the spectrum alone.
 
-We also prove the conjecture claimed in the first paper: for a closed, connected Riemannian manifold, its Laplace spectrum together with the ordered set singular values (counted with multiplicites) of the multiplication operator (restricted to eigenspaces) completely characterize its isometry class.
+For closed manifolds, ordered singular values of the multiplication maps, the moduli of the carré du champ, and the triple integrals of the canonical densities $q_\alpha$ determine a Riemannian isometry when the span of those densities is dense. When the isometry group is finite, the same comparison on the orbit spaces and a spectral identification on the orthogonal complements of the invariant eigenspaces determine the covers.
 
 A recognition argument from an abstract $G$-package via evaluation in a finite-dimensional subrepresentation of the eigenalgebra applies only when that embedding exists. Homogeneous spaces and the isotropic oscillator admit it; a general radial well need not. The comparison theorem does not use this hypothesis.
 
@@ -127,16 +127,125 @@ Conversely, any spectral identification that intertwines $\Phi_\mu$ and $\Phi_\n
 The spectrum of $P_{\alpha,V}$ does not determine $(g,\alpha,V)$. On $\mathbb{R}$ this is the McKean–Trubowitz class of the oscillator \cite{MT82}. On closed manifolds there are isospectral potentials that are not isometric \cite{GS03}. Theorem 1 is the statement that the missing invariant is the multiplication table $\Phi_\mu$.
 \end{remark}
 
-\begin{theorem}
+\begin{theorem}[conjecture holds for invariance of triple product integrals on dense sums of squares, and moduli]
 \label{thm-3}
-Let $P$ and $P'$ be operators satisfying the hypotheses of Theorem 1. Assume in addition that the Hilbert–Schmidt tails of their multiplication maps $M_{\lambda\mu\to\nu}: \mathscr V_\lambda \otimes \mathscr V_\mu \to \mathscr V_\nu\ \nisd\ v_\lambda \otimes v_\mu \mapsto \Pi_\nu(v_\lambda v_\mu)$ satisfy
-$$\sum_{\max(\lambda,\mu,\nu)>\Lambda}\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2\le C_N\Lambda^{-N}$$
-for every positive integer $N$. Suppose $P$ and $P'$ are isospectral and that all corresponding multiplication maps have identical singular values, ordered and counted with multiplicity. Then the conclusion of Theorem 1 holds.
+Let $(M,g)$ and $(N,h)$ be closed connected Riemannian manifolds, with real orthonormal eigenbases of the non-negative Laplacians whose eigenvalues agree, counted with multiplicity. For each eigenvalue $\alpha$ write $\mathscr V_\alpha$ for the eigenspace and
+\[
+q_\alpha=\sum_{\lambda_i=\alpha}(e^i)^2,
+\]
+and likewise $q'_\alpha$ on $N$. The sum is independent of the orthonormal basis of $\mathscr V_\alpha$. Let
+\[
+M_{\alpha\beta\to\delta}:\mathscr V_\alpha\otimes\mathscr V_\beta\to\mathscr V_\delta
+\]
+be the multiplication map with matrix entries $M^{i,j,k}$, and assume that for every triple of eigenvalues the ordered singular values of $M_{\alpha\beta\to\delta}$ and of its counterpart on $N$ agree. Write $\Delta$ for either Laplacian.
+
+Let $\Gamma$ be the carré du champ,
+\[
+\Gamma(f,g)=\frac12\bigl(f\Delta g+g\Delta f-\Delta(fg)\bigr).
+\]
+Set $\Gamma_0(u,v)=uv$ and
+\[
+\Gamma_{n+1}(u,v)
+=\frac12\Bigl(-\Delta\Gamma_n(u,v)+\Gamma_n(\Delta u,v)+\Gamma_n(u,\Delta v)\Bigr).
+\]
+The moments of a pair of canonical densities are
+\[
+L_n(\alpha,\beta)
+=\bra{q_\alpha}\ket{\Delta^n q_\beta}
+=\int_M\Gamma_n(q_\alpha,q_\beta)\sqrt{g}\,dx.
+\]
+The singular values determine the moments of order $0$ and $1$, through the squared Hilbert--Schmidt norms $\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2=\sum_i\sigma_i(M_{\alpha\beta\to\delta})^2$:
+\begin{align*}
+L_0(\alpha,\beta)
+&=\sum_\delta\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2,\\
+L_1(\alpha,\beta)
+&=2\sum_\delta(\alpha+\beta-\delta)\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+\end{align*}
+Set $\Gamma_\alpha=\sum_{\lambda_i=\alpha}\Gamma(e^i,e^i)$, so that $\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha$. The modulus of the pair $(\alpha,\beta)$ is the sequence, for $m\ge 0$,
+\[
+\mu_m(\alpha,\beta)
+=\int_M\Gamma_\alpha\,\Delta^m\Gamma_\beta\,\sqrt{g}\,dx.
+\]
+It determines every higher moment through
+\[
+L_{m+2}(\alpha,\beta)
+=4\mu_m(\alpha,\beta)-4\alpha\beta\,L_m(\alpha,\beta)+2(\alpha+\beta)\,L_{m+1}(\alpha,\beta).
+\]
+The same formulae on $(N,h)$ define $L_n^N(\alpha,\beta)$ and $\mu_m^N(\alpha,\beta)$. Assume
+\[
+\mu_m(\alpha,\beta)=\mu_m^N(\alpha,\beta)
+\]
+for every $m\ge 0$ and every pair of eigenvalues $\alpha,\beta$. Assume the integrals of products of three canonical densities agree,
+\[
+\int_M q_\alpha q_\beta q_\gamma\sqrt{g}\,dx
+=\int_N q'_\alpha q'_\beta q'_\gamma\sqrt{h}\,dy,
+\]
+for all eigenvalues $\alpha,\beta,\gamma$. Assume the linear span of $\{q_\alpha\}$ is dense in $C(M)$ and the linear span of $\{q'_\alpha\}$ is dense in $C(N)$.
+
+Then there is a Riemannian isometry $F:(N,h)\to(M,g)$ such that
+\[
+q_\alpha\circ F=q'_\alpha
+\]
+for every eigenvalue $\alpha$.
 \end{theorem}
 
-\begin{corollary}
-On a closed connected Riemannian manifold, the ordered set of singular values of the multiplication map (restricted to eigenspaces), together with the spectrum of the Laplacian, form a neccessary and sufficient set of Riemannian invariants to characterize the manifold's isometry class.
+\begin{corollary}[Finite isometry groups]
+\label{coro:finite-isom}
+Let $(M,g)$ and $(N,h)$ be closed and connected, with finite isometry groups
+$G=\mathrm{Isom}(M,g)$ and $H=\mathrm{Isom}(N,h)$. Write $B=M/G$ and $B'=N/H$
+for the orbit spaces, with their quotient metrics. For each eigenvalue
+$\alpha$ of the Laplacian induced on $G$-invariant functions, write $q_\alpha^B$
+for the sum of squares of a real orthonormal basis of that eigenspace,
+descended to $B$, and likewise $q_\alpha^{B'}$. Assume these quotient data
+satisfy the hypotheses of Theorem~\ref{thm-3}. Then there is a distance
+isometry $F:B'\to B$, Riemannian on the regular parts, such that
+\[
+q_\alpha^B\circ F=q_\alpha^{B'}
+\]
+for every such eigenvalue $\alpha$.
+
+Assume in addition that $(M,g)$ and $(N,h)$ are isospectral. Then $|G|=|H|$.
+Let $A_G$ be the orthogonal projection of $L^2(M)$ onto the $G$-invariant
+subspace, and let $P_\alpha$ be the orthogonal projection onto the
+$\alpha$-eigenspace of $\Delta_M$. Set
+\[
+I_\alpha=\operatorname{ran}(P_\alpha A_G),\qquad
+C_\alpha=\operatorname{ran}\bigl(P_\alpha(1-A_G)\bigr),
+\]
+and define $I'_\alpha$ and $C'_\alpha$ on $N$ by the same formulae with $H$.
+Thus $\mathscr{V}_\alpha=I_\alpha\oplus C_\alpha$. For every eigenfunction $e$
+of the quotient Laplacian on $B$,
+\[
+U_\alpha^I\bigl(|G|^{-1/2}\,e\circ\pi_M\bigr)
+=|G|^{-1/2}\,(e\circ F)\circ\pi_N
+\]
+determines a real orthogonal identification $U_\alpha^I:I_\alpha\to I'_\alpha$.
+Assume there is a family of real orthogonal isomorphisms
+$U_\alpha:C_\alpha\to C'_\alpha$ such that the unitary
+\[
+U=\bigoplus_\alpha\bigl(U_\alpha^I\oplus U_\alpha\bigr)
+\]
+of $L^2$ preserves products of eigenfunctions,
+$U(fg)=U(f)U(g)$. Equivalently, writing
+$U_\alpha^{\mathrm{tot}}=U_\alpha^I\oplus U_\alpha$, the multiplication maps
+intertwine:
+\begin{equation}
+\label{eqn:spectral-identifier}
+M'_{\alpha\beta\to\delta}\circ
+\bigl(U_\alpha^{\mathrm{tot}}\otimes U_\beta^{\mathrm{tot}}\bigr)
+=U_\delta^{\mathrm{tot}}\circ M_{\alpha\beta\to\delta}
+\end{equation}
+for every triple of eigenvalues. Every orthogonal family satisfies this
+identity on each block with fewer than two factors in the spaces $C_\alpha$.
+The hypothesis is the identity on
+$C_\alpha\otimes C_\beta\to I_\delta$,
+$C_\alpha\otimes C_\beta\to C_\delta$, and
+$C_\alpha\otimes I_\beta\to C_\delta$.
+Then $(N,h)$ is isometric to $(M,g)$. The isometry
+$\Phi:(N,h)\to(M,g)$ of Theorem~\ref{thm} satisfies
+$\pi_M\circ\Phi=F\circ\pi_N$, and $f\circ\Phi=Uf$ for every eigenfunction $f$.
 \end{corollary}
+
 \begin{corollary}
 \label{coro-g}
 Suppose compact $G$ acts by automorphisms of both operators and of both products, and $U$ is a $G$-equivariant spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$. Then the diffeomorphism $F$ of Theorem 1 is $G$-equivariant.
@@ -269,69 +378,168 @@ An infinite locally finite graph with \(\sigma_{\mathrm{ess}}(P)=\emptyset\) is 
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm-3}]
-For each cutoff \(\Lambda\) let \(G_\Lambda\) be the set of all tuples of unitaries
+The eigenvalue $0$ is simple, and $e^0=\mathrm{vol}(M)^{-1/2}$, so $q_0=\mathrm{vol}(M)^{-1}$. The same holds on $N$.
+
+The squared Hilbert--Schmidt norm is the sum of the squares of the singular values, so
 \[
-(U_\lambda)_{\lambda\le\Lambda}\in\prod_{\lambda\le\Lambda}U(\mathcal{V}_\lambda)
+\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2
+=\sum_{\lambda_i=\alpha}\sum_{\lambda_j=\beta}\sum_{\lambda_k=\delta}|M^{i,j,k}|^2
 \]
-such that, for every triple of eigenvalues \(\lambda,\mu,\nu\le\Lambda\),
+agrees for $(M,g)$ and $(N,h)$. For real eigenfunctions, $(e^i e^j)^2=(e^i)^2(e^j)^2$ and Parseval gives
 \[
-M'_{\lambda\mu\to\nu}=U_\nu^*\,M_{\lambda\mu\to\nu}\,(U_\lambda\otimes U_\mu).
+\bra{(e^i)^2}\ket{(e^j)^2}=\sum_k|M^{i,j,k}|^2.
 \]
-Each \(G_\Lambda\) is non-empty: only finitely many triples appear, the unitary groups are path-connected, and any finite cocycle obstruction can be absorbed by residual freedom inside singular subspaces. The restriction maps \(\pi_{\Lambda',\Lambda}:G_{\Lambda'}\to G_\Lambda\) (\(\Lambda'>\Lambda\)) forget frames above \(\Lambda\).
-
-The representation of $G$ as a system of finite dimensional unitary matrices presumes a starting eigenbasis. Let $G^+$ be the (unique) restriction of $G$ to "positive unitaries" as in the Claim below.
-
-\begin{claim}[positivity convention implies uniqueness of inverse limit]
-Order the singular values of each map non-increasingly and, within each positive singular value of multiplicity $m$, choose orthonormal singular vectors so that the associated $m\times m$ block of triple products is positive-definite (or, equivalently, so that the leading principal minors are positive). For the zero singular value the multiplicity space may be left arbitrary, since it does not contribute to the tensor.
-
-In fact, this ambiguity does not manifest in the inverse limit. Since the positive cone is a fundamental domain for unitary conjugation, the inverse limit $\lim_\leftarrow G^+$ is unique (assuming it exists) as a function of the original eigenbasis outside the kernel of $M_{\bullet\bullet\to\bullet}$, which can only manifest in these finite dimensional projections of the full multiplication operator (integrating  a function's square norm against the positive ground state eigenfunction can only be zero if the function was zero to begin with). The existence of this inverse limit is what remains of the proof of Theorem 5.
-\end{claim}
-
-The assumed Hilbert–Schmidt tails imply that these maps satisfy the Mittag-Leffler condition. Fix a window \(\Lambda_M\) and let \(\delta_M>0\) be the minimal isolation gap among all non-zero singular values of maps whose eigenvalues lie in that window (a positive quantity determined by the given singular-value data). Choose \(N\) large enough that every map with at least one eigenvalue \(>\Lambda_N\) has Hilbert–Schmidt norm less than \(\delta_M/2\). Wedin’s \(\sin\Theta\) theorem \cite{Wedin1972} then asserts that any such high-frequency perturbation moves the singular subspaces inside the window by a canonical angle satisfying
+Summing over the eigenbases of $\mathscr V_\alpha$ and $\mathscr V_\beta$ yields
 \[
-\|\sin\Theta\|_F\le\frac{O(\|E\|_{\mathrm{HS}})}{\delta_M}<1/2.
+L_0(\alpha,\beta)=\bra{q_\alpha}\ket{q_\beta}
+=\sum_\delta\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
 \]
-Consequently every frame that realises the SVD equivalences up to \(\Lambda_N\) restricts to a frame that realises them up to \(\Lambda_M\), up to a unitary adjustment smaller than any prescribed tolerance. The images \(\pi_{N,M}(G^+_N)\) therefore stabilise for all sufficiently large \(N\).
+Thus $L_0$ agrees, and in particular $\mathrm{vol}(M)=\mathrm{vol}(N)$.
 
-The inverse system \((G^+_\Lambda,\pi_{\Lambda',\Lambda})\) thus satisfies the Mittag-Leffler condition \cite{Grothendieck1961}. Its inverse limit is unique given our positivity convention governed by the original eigenbasis, and consists of globally coherent \(\{U_\lambda\}_{\lambda\in\operatorname{Spec}}\). In the eigenbases transformed by any such family every compressed multiplication map is simultaneously in singular-value form. Thus the resulting tables of triple products in this positive SVD eigenbasis are explicit and in perfect agreement:
-$$M^{i,j,k}
-=
-\begin{cases}
-\sigma_r & \text{if }i,j,k\text{ index the }r\text{-th singular vector of a positive singular value},\\
-0 & \text{otherwise}.
-\end{cases}$$
+The carré du champ is bilinear and satisfies $\int\Gamma(u,v)=\bra{u}\ket{\Delta v}$. For an eigenfunction, $\Gamma(e^i,e^i)=\lambda_i(e^i)^2-\frac12\Delta(e^i)^2$, so
+\[
+\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha.
+\]
+The product rule gives $\nabla(e^i)^2=2e^i\nabla e^i$, hence
+\[
+\Gamma\bigl((e^i)^2,(e^j)^2\bigr)=4e^ie^j\Gamma(e^i,e^j).
+\]
+The Fourier expansion $\Gamma(e^i,e^j)=\frac12\sum_k(\lambda_i+\lambda_j-\lambda_k)M^{i,j,k}e^k$ therefore implies
+\[
+\bra{(e^i)^2}\ket{\Delta(e^j)^2}
+=2\sum_k(\lambda_i+\lambda_j-\lambda_k)|M^{i,j,k}|^2.
+\]
+Summing over the two eigenbases, with $\lambda_i=\alpha$ and $\lambda_j=\beta$, gives
+\[
+L_1(\alpha,\beta)=2\sum_\delta(\alpha+\beta-\delta)\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+\]
+Thus $L_1$ agrees.
 
-More precisely: the matrix elements of each multiplication map with respect to the positive SVD eigenbasis $\set{e^i}$ satisfy
-$$M_{\lambda\mu\to\nu}(e^a\otimes e^b)
-=
-\sum_c\sigma_c\,\delta_{a,\,i_c}\delta_{b,\,j_c}\,e^{k_c},$$
-where $\sigma_c$ runs over the singular values (repeated according to multiplicity) and $(i_c,j_c,k_c)$ are the indices of the corresponding positively oriented singular vectors. All other triple products vanish.
+Self-adjointness of $\Delta$ expands the modulus. Substitute $\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha$ and $\Gamma_\beta=\beta q_\beta-\frac12\Delta q_\beta$:
+\begin{align*}
+\mu_m(\alpha,\beta)
+&=\bra{\Gamma_\alpha}\ket{\Delta^m\Gamma_\beta}\\
+&=\alpha\beta\,L_m(\alpha,\beta)-\frac{\alpha+\beta}{2}L_{m+1}(\alpha,\beta)+\frac14 L_{m+2}(\alpha,\beta).
+\end{align*}
+Solving for the top moment produces the stated recurrence. Starting from $L_0$ and $L_1$, the common values of $\mu_m$ give $L_n(\alpha,\beta)=L_n^N(\alpha,\beta)$ for every $n$. The exponential series is the heat pairing,
+\[
+\bra{q_\alpha}\ket{e^{-t\Delta}q_\beta}
+=\sum_{n\ge 0}\frac{(-t)^n}{n!}L_n(\alpha,\beta),
+\]
+so these pairings agree for every $t>0$.
 
-Corollary~2 yields the claimed diffeomorphism.
+Let $A_0$ be the linear span of $\{q_\alpha\}$ and let $A$ be the unital algebra it generates. Agreement of $L_0$ is agreement of the Gram matrix, so the assignment $q_\alpha\mapsto q'_\alpha$ extends to a linear $L^2$-isometry $\Phi:A_0\to A_0'$. The integrals of three canonical densities are the trilinear form $\tau(\varphi,\psi,\chi)=\int\varphi\psi\chi$ on $A_0$. Both volumes are finite, so $\tau$ is continuous for the uniform norm. By density it extends to $C(M)$, and the same construction on $N$ produces the same extension of $\tau$ under $\Phi$. Since $1=\mathrm{vol}(M)\,q_0$ lies in $A_0$, every uniform moment $\int\varphi^n$ agrees. In particular, for $\varphi\in A$,
+\[
+\lVert\varphi\rVert_\infty=\lim_{n\to\infty}\lVert\varphi^n\rVert_2^{1/n}
+\]
+is preserved by $\Phi$. Thus $\Phi$ is a unital isometric $*$-isomorphism of $A$ onto the corresponding algebra on $N$. Density of $A_0$ makes $A$ uniformly dense, so $\Phi$ extends to a $C^*$-isomorphism $C(M)\cong C(N)$. Gelfand--Naimark supplies a homeomorphism $F:N\to M$ with $\Phi\varphi=\varphi\circ F$. Every $q_\alpha$ lies in $A_0$, so $q_\alpha\circ F=q'_\alpha$.
+
+The extended trilinear form gives $\int_N(\psi\circ F)\,d\mathrm{vol}_N=\int_M\psi\,d\mathrm{vol}_M$ for every $\psi\in C(M)$. Thus $F$ pushes $\mathrm{vol}_N$ forward to $\mathrm{vol}_M$, and composition is a unitary $C:L^2(M)\to L^2(N)$. On the canonical densities the heat pairings become
+\[
+\bra{q_\alpha}\ket{e^{-t\Delta_M}q_\beta}_M
+=\bra{q_\alpha\circ F}\ket{e^{-t\Delta_N}(q_\beta\circ F)}_N.
+\]
+Density of $A_0$ in $L^2$ and boundedness of the heat operators extend this identity to all of $L^2$, so
+\[
+e^{-t\Delta_N}(u\circ F)=(e^{-t\Delta_M}u)\circ F.
+\]
+The integral kernels of the two sides are the heat kernels. After the change of variables $z=F(y)$,
+\[
+p_t^N(x,y)=p_t^M\bigl(F(x),F(y)\bigr).
+\]
+The spectral expansion of the kernel on $M$ is $\sum_\alpha e^{-t\alpha}K_\alpha(x,y)$, and evaluating on the diagonal recovers $q_\alpha(x)=K_\alpha(x,x)$.
+
+Varadhan's formula, $\lim_{t\downarrow 0}4t\log p_t(x,y)=-d(x,y)^2$, converts the kernel identity into $d_N(x,y)=d_M(F(x),F(y))$. By the Myers--Steenrod theorem, a distance-preserving bijection of closed Riemannian manifolds is a smooth Riemannian isometry.
 \end{proof}
-\begin{subproof}[Proof of Corollary 6]
-Let $(M,g)$ be a closed connected Riemannian manifold and let $\Delta_g$ be its Laplace–Beltrami operator. Write $\lambda_i$ for the eigenvalues (non-decreasing) and $e_i$ for a corresponding orthonormal basis of eigenfunctions. The squared Hilbert–Schmidt norm of each multiplication map is the spectral mass
-$$\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
-=\sum|\langle e_i e_j,e_k\rangle|^2,$$
-the sum running over orthonormal bases of the three eigenspaces.
-Wyman’s Theorem 1.3 \cite{Wyman} states that if $\Gamma\subset\mathbb{R}^3\setminus\{0\}$ is any triangle-bad cone, then for every integer $N\ge0$ there is a constant $C_{\Gamma,N}$ such that
-$$\sum_{(\sqrt{\lambda},\sqrt{\mu},\sqrt{\nu})\in\tau+[0,1]^3}
-\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
-\le C_{\Gamma,N}\,|\tau|^{-N}$$
-for all $\tau\in\Gamma$. Corollary 1.4 specialises this to the cone $\tau_3\ge(1+\varepsilon)(\tau_1+\tau_2)$:
-$$\sum_{\sqrt{\nu}\ge(1+\varepsilon)(\sqrt{\lambda}+\sqrt{\mu})}
-\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
-\le C_{\varepsilon,N}(\lambda+\mu)^{-N/2}.$$
-To control the full tail, split the sum over all triples with $\max(\lambda,\mu,\nu)>\Lambda$ into the triangle-bad region and the triangle-good region.
 
-In the bad region the corollary supplies an arbitrary negative power of $\Lambda$.
-In the good region the three frequencies are comparable. The number of eigenvalues up to $X$ is $O(X^{n/2})$ by the Weyl law, while Wyman’s Theorem 1.5 bounds each individual mass by $O(X^{n-3/2})$. The resulting sum is therefore $O(\Lambda^{C})$ for an explicit $C=C(n)$. Absorbing the polynomial growth into a slightly smaller negative power (or simply taking $N$ large enough) yields
+\begin{proof}[Proof of Corollary~\ref{coro:finite-isom}]
+The Laplacian induced on the $G$-invariant functions is the Laplacian of the
+orbit space $B$, and likewise for $H$ and $B'$. Its heat kernel is the descent
+of $\sum_{g\in G}p_t^M(x,gy)$. The fixed set of each non-identity isometry is a
+proper totally geodesic submanifold, so it has measure zero and the regular
+part is a smooth Riemannian manifold on which the quotient map is a local
+isometry. The hypotheses of Theorem~\ref{thm-3} are in force for these
+quotient operators. The proof of that theorem produces the Gelfand
+homeomorphism of the orbit spaces, the identity of the quotient heat kernels,
+and Varadhan's formula. Distances between regular points agree, and by
+continuity $F$ is a distance isometry $B'\to B$ with
+$q_\alpha^B\circ F=q_\alpha^{B'}$. On each regular part the proof of the
+Myers--Steenrod theorem applies in convex balls, so $F$ is a smooth Riemannian
+isometry there. In particular $q_0^B=\mathrm{vol}(B)^{-1}$, hence
+$\mathrm{vol}(B)=\mathrm{vol}(B')$.
 
-$$\sum_{\max(\lambda,\mu,\nu)>\Lambda}\|M_{\lambda\mu\to\nu}\|_{\mathrm{HS}}^2
-\le C_N\Lambda^{-N}$$
-for every $N$, with $C_N$ depending only on dimension, volume and injectivity radius.
-This is the required Hilbert–Schmidt bound. It is a direct consequence of Wyman’s triangle estimates together with the Weyl law, and it holds for every closed connected Riemannian manifold. Applying Theorem~\ref{thm-3} yields the claimed result.
-\end{subproof}
+Now assume $(M,g)$ and $(N,h)$ are isospectral. The leading term of the heat
+trace is $(4\pi t)^{-d/2}\mathrm{vol}$, so $\mathrm{vol}(M)=\mathrm{vol}(N)$.
+On the complement of the fixed sets, $\pi_M$ is a Riemannian covering with
+$|G|$ sheets, and the fixed sets have measure zero, so
+$\mathrm{vol}(M)=|G|\,\mathrm{vol}(B)$. The same holds for $H$. Therefore
+$|G|=|H|$.
+
+Theorem~\ref{thm-3} matches the quotient spectra with multiplicity, so
+$\dim I_\alpha=\dim I'_\alpha$. Isospectrality of the covers gives
+$\dim\mathscr{V}_\alpha(M)=\dim\mathscr{V}_\alpha(N)$, and the collapsing
+dimensions are the differences.
+
+Let $e$ be an eigenfunction of the quotient Laplacian on $B$, of eigenvalue
+$\alpha$ and of unit $L^2(B)$ norm. Then
+$\Delta_M(e\circ\pi_M)=(\Delta_B e)\circ\pi_M$ on the regular part. Both sides
+are smooth, so the identity holds on $M$, and
+\[
+\int_M(e\circ\pi_M)^2\,d\mathrm{vol}_M
+=|G|\int_B e^2\,d\mathrm{vol}_B=|G|.
+\]
+Thus $|G|^{-1/2}e\circ\pi_M$ is a unit vector in $I_\alpha$, and every vector
+of $I_\alpha$ arises uniquely in this way. The same construction on $N$, using
+$e\circ F$ and $|G|=|H|$, shows that the stated formula is a real orthogonal
+isomorphism $U_\alpha^I:I_\alpha\to I'_\alpha$.
+
+The product of two invariant functions is invariant, so multiplication sends
+$I_\alpha\otimes I_\beta$ into $\bigoplus_\delta I_\delta$. A function in any
+$C_\alpha$ is orthogonal to every invariant function, so a product with exactly
+one factor in some $C_\alpha$ is orthogonal to every invariant function, and
+the product of two invariant eigenfunctions has no component in any $C_\delta$.
+Both sides of \eqref{eqn:spectral-identifier} therefore vanish on every block
+with fewer than two factors in the spaces $C_\alpha$, for any orthogonal
+family $(U_\alpha)$. On the invariant block the identification $U^I$ is enough.
+For $\varphi_j=|G|^{-1/2}a_j\circ\pi_M$,
+\begin{align*}
+\int_M\varphi_1\varphi_2\varphi_3\,d\mathrm{vol}_M
+&=|G|^{-1/2}\int_B a_1a_2a_3\,d\mathrm{vol}_B\\
+&=\int_N(U\varphi_1)(U\varphi_2)(U\varphi_3)\,d\mathrm{vol}_N,
+\end{align*}
+where the last step is the change of variables along $F$ on the regular part.
+Hence
+\[
+M'_{\alpha\beta\to\delta}\circ(U_\alpha^I\otimes U_\beta^I)
+=U_\delta^I\circ M_{\alpha\beta\to\delta}
+\]
+on $I_\alpha\otimes I_\beta$.
+
+By hypothesis there is a family $U_\alpha\in\mathrm{O}(C_\alpha,C'_\alpha)$
+such that $U=\bigoplus_\alpha(U_\alpha^I\oplus U_\alpha)$ satisfies
+$U(fg)=U(f)U(g)$ for eigenfunctions $f,g$. That product identity is
+\eqref{eqn:spectral-identifier} for every triple of eigenvalues. Choose a real
+orthonormal basis of each $I_\alpha$ and of each $C_\alpha$, and let $\{e^i\}$
+be their union, ordered by non-decreasing eigenvalues. Then $\{Ue^i\}$ is a
+real orthonormal eigenbasis of $L^2(N)$ with the same eigenvalues. Since $U$
+is orthogonal and preserves products,
+\[
+\int_N(Ue^i)(Ue^j)(Ue^k)\,d\mathrm{vol}_N
+=\int_M e^ie^je^k\,d\mathrm{vol}_M.
+\]
+The two bases have the same triple products.
+
+Theorem~\ref{thm} supplies a Riemannian isometry
+$\Phi:(N,h)\to(M,g)$. Its proof builds $\Phi$ from the basis map, so
+$e^i\circ\Phi=Ue^i$, and therefore $f\circ\Phi=Uf$ for every eigenfunction
+$f$. Restricting to invariant eigenfunctions gives
+\[
+e\circ\pi_M\circ\Phi=e\circ F\circ\pi_N
+\]
+for every eigenfunction $e$ of the quotient Laplacian. The heat kernel of the
+quotient is the spectral series of these eigenfunctions and separates points
+of $B$, so $\pi_M\circ\Phi=F\circ\pi_N$.
+\end{proof}
 
 \section{Example}
 
