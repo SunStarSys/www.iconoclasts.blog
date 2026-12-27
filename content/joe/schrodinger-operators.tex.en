@@ -70,7 +70,7 @@ For a second-order operator $P_{\alpha,V}=-\Delta_g+\langle\nabla\alpha,\nabla\c
 $$\Phi_\mu(u,v,w)=\int uvw\,d\mu,\qquad d\mu=e^{-\alpha}\,d\mathrm{vol},$$
 is implemented by a diffeomorphism $F$ with $F^*g=h$, $\beta=\alpha\circ F$, and $W=V\circ F$. Schrödinger operators are the case $\alpha=0$; Witten operators are the case $V=0$. The geometric invariant is the multiplication table on the spectral subspaces, not the spectrum alone.
 
-For closed manifolds, ordered singular values of the multiplication maps, the moduli of the carré du champ, and the triple integrals of the canonical densities $q_\alpha$ determine a Riemannian isometry when the span of those densities is dense. When the isometry group is finite, the same comparison on the orbit spaces and a spectral identification on the orthogonal complements of the invariant eigenspaces determine the covers.
+For operators $P$ and $Q$ as in the introduction, the reduction to a Witten operator puts the comparison in the Witten frame. Ordered singular values, the moduli of the carré du champ, and the triple integrals of the canonical densities determine the heat kernels. Invariance of those kernels is a spectral identification preserving $\Phi$, so Theorem 1 applies. The same comparison on orbit spaces, together with a spectral identification on the orthogonal complements of the invariant eigenspaces, treats finite automorphism groups.
 
 A recognition argument from an abstract $G$-package via evaluation in a finite-dimensional subrepresentation of the eigenalgebra applies only when that embedding exists. Homogeneous spaces and the isotropic oscillator admit it; a general radial well need not. The comparison theorem does not use this hypothesis.
 
@@ -127,123 +127,116 @@ Conversely, any spectral identification that intertwines $\Phi_\mu$ and $\Phi_\n
 The spectrum of $P_{\alpha,V}$ does not determine $(g,\alpha,V)$. On $\mathbb{R}$ this is the McKean–Trubowitz class of the oscillator \cite{MT82}. On closed manifolds there are isospectral potentials that are not isometric \cite{GS03}. Theorem 1 is the statement that the missing invariant is the multiplication table $\Phi_\mu$.
 \end{remark}
 
-\begin{theorem}[conjecture holds for invariance of triple product integrals on dense sums of squares, and moduli]
+\begin{theorem}[Canonical densities for \(P\) and \(Q\)]
 \label{thm-3}
-Let $(M,g)$ and $(N,h)$ be closed connected Riemannian manifolds, with real orthonormal eigenbases of the non-negative Laplacians whose eigenvalues agree, counted with multiplicity. For each eigenvalue $\alpha$ write $\mathscr V_\alpha$ for the eigenspace and
+Let \(P=P_{\alpha,V}\) and \(Q=P_{\beta,W}\) be operators as in the introduction, on complete connected Riemannian manifolds. Let \(\widetilde{P}\) and \(\widetilde{Q}\) be the Witten operators of Lemma~\ref{lem:witten-reduction}, with measures \(d\widetilde\mu\) and \(d\widetilde\nu\). For each eigenvalue \(\lambda\) of \(\widetilde{P}\) write
 \[
-q_\alpha=\sum_{\lambda_i=\alpha}(e^i)^2,
+\tilde{q}_\lambda=\sum_{\lambda_i=\lambda}(\tilde{e}^i)^2,
 \]
-and likewise $q'_\alpha$ on $N$. The sum is independent of the orthonormal basis of $\mathscr V_\alpha$. Let
+and likewise \(\tilde{q}'_\lambda\) on \(N\), where \(\{\tilde{e}^i\}\) is a real orthonormal eigenbasis of the reduced operator. The sum is independent of that basis. Let
 \[
-M_{\alpha\beta\to\delta}:\mathscr V_\alpha\otimes\mathscr V_\beta\to\mathscr V_\delta
+M_{\lambda\rho\to\sigma}
 \]
-be the multiplication map with matrix entries $M^{i,j,k}$, and assume that for every triple of eigenvalues the ordered singular values of $M_{\alpha\beta\to\delta}$ and of its counterpart on $N$ agree. Write $\Delta$ for either Laplacian.
+be the multiplication map between the corresponding eigenspaces of \(\widetilde{P}\). Assume \(\widetilde{P}\) and \(\widetilde{Q}\) are isospectral, counted with multiplicity, and assume that for every triple of eigenvalues the ordered singular values of \(M_{\lambda\rho\to\sigma}\) and of its counterpart on \(N\) agree.
 
-Let $\Gamma$ be the carré du champ,
+Let \(\Gamma\) be the carré du champ of \(\widetilde{P}\),
 \[
-\Gamma(f,g)=\frac12\bigl(f\Delta g+g\Delta f-\Delta(fg)\bigr).
+\Gamma(f,g)=\frac12\bigl(f\widetilde{P}g+g\widetilde{P}f-\widetilde{P}(fg)\bigr).
 \]
-Set $\Gamma_0(u,v)=uv$ and
+The potential of \(\widetilde{P}\) vanishes, so the drift cancels and \(\Gamma(f,g)=\langle\nabla f,\nabla g\rangle\). Set \(\Gamma_0(u,v)=uv\) and
 \[
 \Gamma_{n+1}(u,v)
-=\frac12\Bigl(-\Delta\Gamma_n(u,v)+\Gamma_n(\Delta u,v)+\Gamma_n(u,\Delta v)\Bigr).
+=\frac12\Bigl(-\widetilde{P}\Gamma_n(u,v)+\Gamma_n(\widetilde{P}u,v)+\Gamma_n(u,\widetilde{P}v)\Bigr).
 \]
 The moments of a pair of canonical densities are
 \[
-L_n(\alpha,\beta)
-=\bra{q_\alpha}\ket{\Delta^n q_\beta}
-=\int_M\Gamma_n(q_\alpha,q_\beta)\sqrt{g}\,dx.
+L_n(\lambda,\rho)
+=\bra{\tilde{q}_\lambda}\ket{\widetilde{P}^n\tilde{q}_\rho}
+=\int_M\Gamma_n(\tilde{q}_\lambda,\tilde{q}_\rho)\,d\widetilde\mu.
 \]
-The singular values determine the moments of order $0$ and $1$, through the squared Hilbert--Schmidt norms $\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2=\sum_i\sigma_i(M_{\alpha\beta\to\delta})^2$:
+The singular values determine the moments of order \(0\) and \(1\), through the squared Hilbert--Schmidt norms:
 \begin{align*}
-L_0(\alpha,\beta)
-&=\sum_\delta\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2,\\
-L_1(\alpha,\beta)
-&=2\sum_\delta(\alpha+\beta-\delta)\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+L_0(\lambda,\rho)
+&=\sum_\sigma\lVert M_{\lambda\rho\to\sigma}\rVert_{\mathrm{HS}}^2,\\
+L_1(\lambda,\rho)
+&=2\sum_\sigma(\lambda+\rho-\sigma)\lVert M_{\lambda\rho\to\sigma}\rVert_{\mathrm{HS}}^2.
 \end{align*}
-Set $\Gamma_\alpha=\sum_{\lambda_i=\alpha}\Gamma(e^i,e^i)$, so that $\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha$. The modulus of the pair $(\alpha,\beta)$ is the sequence, for $m\ge 0$,
+Set \(\Gamma_\lambda=\lambda\tilde{q}_\lambda-\frac12\widetilde{P}\tilde{q}_\lambda\). The modulus of the pair \((\lambda,\rho)\) is
 \[
-\mu_m(\alpha,\beta)
-=\int_M\Gamma_\alpha\,\Delta^m\Gamma_\beta\,\sqrt{g}\,dx.
+\mu_m(\lambda,\rho)
+=\int_M\Gamma_\lambda\,\widetilde{P}^m\Gamma_\rho\,d\widetilde\mu,
+\qquad m\ge 0.
 \]
 It determines every higher moment through
 \[
-L_{m+2}(\alpha,\beta)
-=4\mu_m(\alpha,\beta)-4\alpha\beta\,L_m(\alpha,\beta)+2(\alpha+\beta)\,L_{m+1}(\alpha,\beta).
+L_{m+2}(\lambda,\rho)
+=4\mu_m(\lambda,\rho)-4\lambda\rho\,L_m(\lambda,\rho)+2(\lambda+\rho)\,L_{m+1}(\lambda,\rho).
 \]
-The same formulae on $(N,h)$ define $L_n^N(\alpha,\beta)$ and $\mu_m^N(\alpha,\beta)$. Assume
+The same formulae on \(N\) define \(L_n^N\) and \(\mu_m^N\). Assume \(\mu_m(\lambda,\rho)=\mu_m^N(\lambda,\rho)\) for every \(m\ge 0\) and every pair of eigenvalues, and assume
 \[
-\mu_m(\alpha,\beta)=\mu_m^N(\alpha,\beta)
+\int_M\tilde{q}_\lambda\tilde{q}_\rho\tilde{q}_\sigma\,d\widetilde\mu
+=\int_N\tilde{q}'_\lambda\tilde{q}'_\rho\tilde{q}'_\sigma\,d\widetilde\nu
 \]
-for every $m\ge 0$ and every pair of eigenvalues $\alpha,\beta$. Assume the integrals of products of three canonical densities agree,
-\[
-\int_M q_\alpha q_\beta q_\gamma\sqrt{g}\,dx
-=\int_N q'_\alpha q'_\beta q'_\gamma\sqrt{h}\,dy,
-\]
-for all eigenvalues $\alpha,\beta,\gamma$. Assume the linear span of $\{q_\alpha\}$ is dense in $C(M)$ and the linear span of $\{q'_\alpha\}$ is dense in $C(N)$.
+for all eigenvalues \(\lambda,\rho,\sigma\).
 
-Then there is a Riemannian isometry $F:(N,h)\to(M,g)$ such that
+Assume each canonical density is bounded and continuous. If \(M\) is compact, assume the linear span of \(\{\tilde{q}_\lambda\}\) is dense in \(C(M)\). If \(M\) is not compact, assume \(\tilde{q}_\lambda\) vanishes at infinity for every \(\lambda>0\), and assume the span is dense in \(C(M_\infty)\), the continuous functions on the one-point compactification. Impose the same hypothesis on \(N\).
+
+Then there is a diffeomorphism \(F:N\to M\) with
 \[
-q_\alpha\circ F=q'_\alpha
+F^*g=h,
+\qquad
+\tilde\beta=\tilde\alpha\circ F,
+\qquad
+\tilde{q}_\lambda\circ F=\tilde{q}'_\lambda
 \]
-for every eigenvalue $\alpha$.
+for every eigenvalue \(\lambda\). The weights \(\tilde\alpha\) and \(\tilde\beta\) are those of Lemma~\ref{lem:witten-reduction}, and both reduced potentials vanish. If \(M\) is not compact, \(F\) fixes the point at infinity.
 \end{theorem}
 
-\begin{corollary}[Finite isometry groups]
+\begin{corollary}[Finite automorphism groups]
 \label{coro:finite-isom}
-Let $(M,g)$ and $(N,h)$ be closed and connected, with finite isometry groups
-$G=\mathrm{Isom}(M,g)$ and $H=\mathrm{Isom}(N,h)$. Write $B=M/G$ and $B'=N/H$
-for the orbit spaces, with their quotient metrics. For each eigenvalue
-$\alpha$ of the Laplacian induced on $G$-invariant functions, write $q_\alpha^B$
-for the sum of squares of a real orthonormal basis of that eigenspace,
-descended to $B$, and likewise $q_\alpha^{B'}$. Assume these quotient data
-satisfy the hypotheses of Theorem~\ref{thm-3}. Then there is a distance
-isometry $F:B'\to B$, Riemannian on the regular parts, such that
-\[
-q_\alpha^B\circ F=q_\alpha^{B'}
-\]
-for every such eigenvalue $\alpha$.
+Let \(P=P_{\alpha,V}\) and \(Q=P_{\beta,W}\) be as in the introduction. Let \(G\) be a finite group of diffeomorphisms of \(M\) such that \(\gamma^*g=g\), \(\alpha\circ\gamma=\alpha\), and \(V\circ\gamma=V\) for every \(\gamma\in G\), and let \(H\) be a finite group of diffeomorphisms of \(N\) with the corresponding identities for \(h\), \(\beta\), and \(W\). Write \(B=M/G\) and \(B'=N/H\). Fixed-point sets of non-identity elements have measure zero, so \(B\) may be an orbifold. A reflection contributes a Neumann boundary on the quotient.
 
-Assume in addition that $(M,g)$ and $(N,h)$ are isospectral. Then $|G|=|H|$.
-Let $A_G$ be the orthogonal projection of $L^2(M)$ onto the $G$-invariant
-subspace, and let $P_\alpha$ be the orthogonal projection onto the
-$\alpha$-eigenspace of $\Delta_M$. Set
+Let \(\widetilde{P}\) and \(\widetilde{Q}\) be the Witten reductions of Lemma~\ref{lem:witten-reduction} on the covers. The positive ground state is unique, hence invariant, so the reduction commutes with \(G\) and with \(H\). Descend the reduced measure by
 \[
-I_\alpha=\operatorname{ran}(P_\alpha A_G),\qquad
-C_\alpha=\operatorname{ran}\bigl(P_\alpha(1-A_G)\bigr),
+\int_M(f\circ\pi_M)\,d\widetilde\mu
+=|G|\int_B f\,d\mu_B
 \]
-and define $I'_\alpha$ and $C'_\alpha$ on $N$ by the same formulae with $H$.
-Thus $\mathscr{V}_\alpha=I_\alpha\oplus C_\alpha$. For every eigenfunction $e$
-of the quotient Laplacian on $B$,
+for integrable \(f\) on \(B\), and likewise for \(H\). The quotient measure is this descent: the constant ground state on \(B\) keeps the factor \(|G|\). The descended operators satisfy the identity on constants with vanishing potential, so Lemma~\ref{lem:witten-reduction} leaves their measures unchanged. Assume they satisfy the hypotheses of Theorem~\ref{thm-3}. Then that theorem supplies a diffeomorphism \(F:B'\to B\) of the regular parts, carrying canonical densities to canonical densities and fixing the point at infinity when the orbit spaces are noncompact.
+
+The descended ground state is the constant \(\mu_B(B)^{-1/2}\). Sheet counting gives \(\mu_B(B)=\widetilde\mu(M)/|G|\), so
 \[
-U_\alpha^I\bigl(|G|^{-1/2}\,e\circ\pi_M\bigr)
+q_0^B=\frac{|G|}{\widetilde\mu(M)}
+\qquad\text{and}\qquad
+L_0(0,0)=\frac{|G|}{\widetilde\mu(M)}.
+\]
+The ordered singular values fix \(L_0(0,0)\). When Lemma~\ref{lem:witten-reduction} normalizes the covers to probability measures, \(q_0^B=|G|\) and \(|G|=|H|=L_0(0,0)\). When \(P1=0\) and \(V=0\), and likewise for \(Q\), the given masses remain in this identity, and \(|G|=|H|\) whenever those masses agree.
+
+Assume in addition that the Witten covers are isospectral. Whenever \(|G|=|H|\), as in the probability normalization above, let \(A_G\) be the orthogonal projection of \(L^2(\widetilde\mu)\) onto the \(G\)-invariant subspace, and let \(P_\lambda\) be the orthogonal projection onto the \(\lambda\)-eigenspace of \(\widetilde{P}\). Set
+\[
+I_\lambda=\operatorname{ran}(P_\lambda A_G),\qquad
+C_\lambda=\operatorname{ran}\bigl(P_\lambda(1-A_G)\bigr),
+\]
+and define \(I'_\lambda\) and \(C'_\lambda\) on \(N\) by the same formulae with \(H\). Thus the \(\lambda\)-eigenspace splits as \(I_\lambda\oplus C_\lambda\). For every eigenfunction \(e\) of the quotient operator on \(B\),
+\[
+U_\lambda^I\bigl(|G|^{-1/2}\,e\circ\pi_M\bigr)
 =|G|^{-1/2}\,(e\circ F)\circ\pi_N
 \]
-determines a real orthogonal identification $U_\alpha^I:I_\alpha\to I'_\alpha$.
-Assume there is a family of real orthogonal isomorphisms
-$U_\alpha:C_\alpha\to C'_\alpha$ such that the unitary
+determines a real orthogonal identification \(U_\lambda^I:I_\lambda\to I'_\lambda\). Assume there is a family \(U_\lambda\in\mathrm{O}(C_\lambda,C'_\lambda)\) such that
 \[
-U=\bigoplus_\alpha\bigl(U_\alpha^I\oplus U_\alpha\bigr)
+U=\bigoplus_\lambda\bigl(U_\lambda^I\oplus U_\lambda\bigr)
 \]
-of $L^2$ preserves products of eigenfunctions,
-$U(fg)=U(f)U(g)$. Equivalently, writing
-$U_\alpha^{\mathrm{tot}}=U_\alpha^I\oplus U_\alpha$, the multiplication maps
-intertwine:
+preserves products of eigenfunctions, \(U(fg)=U(f)U(g)\). Equivalently, with \(U_\lambda^{\mathrm{tot}}=U_\lambda^I\oplus U_\lambda\), the multiplication maps intertwine:
 \begin{equation}
 \label{eqn:spectral-identifier}
-M'_{\alpha\beta\to\delta}\circ
-\bigl(U_\alpha^{\mathrm{tot}}\otimes U_\beta^{\mathrm{tot}}\bigr)
-=U_\delta^{\mathrm{tot}}\circ M_{\alpha\beta\to\delta}
+M'_{\lambda\rho\to\sigma}\circ
+\bigl(U_\lambda^{\mathrm{tot}}\otimes U_\rho^{\mathrm{tot}}\bigr)
+=U_\sigma^{\mathrm{tot}}\circ M_{\lambda\rho\to\sigma}
 \end{equation}
-for every triple of eigenvalues. Every orthogonal family satisfies this
-identity on each block with fewer than two factors in the spaces $C_\alpha$.
-The hypothesis is the identity on
-$C_\alpha\otimes C_\beta\to I_\delta$,
-$C_\alpha\otimes C_\beta\to C_\delta$, and
-$C_\alpha\otimes I_\beta\to C_\delta$.
-Then $(N,h)$ is isometric to $(M,g)$. The isometry
-$\Phi:(N,h)\to(M,g)$ of Theorem~\ref{thm} satisfies
-$\pi_M\circ\Phi=F\circ\pi_N$, and $f\circ\Phi=Uf$ for every eigenfunction $f$.
+for every triple of eigenvalues. Every orthogonal family satisfies this identity on each block with fewer than two factors in the spaces \(C_\lambda\). The hypothesis is the identity on
+\(C_\lambda\otimes C_\rho\to I_\sigma\),
+\(C_\lambda\otimes C_\rho\to C_\sigma\), and
+\(C_\lambda\otimes I_\rho\to C_\sigma\).
+Then \(U\) is a spectral identification of the Witten covers and preserves the trilinear form of Theorem~\ref{thm}. That theorem supplies a diffeomorphism \(\Phi:N\to M\) with \(\pi_M\circ\Phi=F\circ\pi_N\) and \(f\circ\Phi=Uf\) for every eigenfunction \(f\). The metrics and the Witten weights correspond as in Theorem~\ref{thm-3}.
 \end{corollary}
 
 \begin{corollary}
@@ -310,8 +303,34 @@ The two pairings therefore agree.
 \label{rem:schrodinger-reduction}
 The Radon--Nikodym derivative of \(d\mu=e^{-\alpha}\,d\mathrm{vol}\) against Riemannian volume is \(e^{-\alpha}\). Finite weighted volume places its square root in the unweighted space: \(e^{-\alpha/2}\in L^2(d\mathrm{vol})\). Multiplication by \(e^{-\alpha/2}\) is the unitary identification of \(L^2(\mu)\) with \(L^2(d\mathrm{vol})\), and it carries \(e^i\) to the Schrödinger portrait \(e^{-\alpha/2}e^i\). Lemma~\ref{lem:fourth-factor} uses this factor as one Hilbert-space vector. The two half-densities are not required to agree pointwise.
 
-Division by the positive ground state implements the same unitary equivalence and replaces \(P_{\alpha,V}\) by a Schrödinger operator \(-\Delta+V_{\mathrm{eff}}\) whose potential satisfies the Agmon condition. The lemma identifies polynomial moments in that portrait with moments already determined by the original triple products and by the \(L^2(d\mathrm{vol})\) class of \(e^{-\alpha/2}\). The remainder of the proof is given for that Schrödinger operator, Agmon supplies the decay of its eigenfunctions at infinity. The stored eigenfunctions of \(P_{\alpha,V}\) are those portrait functions divided by \(e^{-\alpha/2}\), and the decay is not claimed for them.
+Division by the positive ground state is the Witten reduction of Lemma~\ref{lem:witten-reduction}. The half-density of the first paragraph, applied to that Witten operator, replaces it by a Schrödinger operator \(-\Delta+V_{\mathrm{eff}}\) whose potential satisfies the Agmon condition. The two steps produce the same portrait \(e^{-\alpha/2}e^i\). Lemma~\ref{lem:fourth-factor} identifies polynomial moments in that portrait with moments already determined by the original triple products and by the \(L^2(d\mathrm{vol})\) class of \(e^{-\alpha/2}\). The remainder of the proof is given for that Schrödinger operator, Agmon supplies the decay of its eigenfunctions at infinity. The stored eigenfunctions of \(P_{\alpha,V}\) are those portrait functions divided by \(e^{-\alpha/2}\), and the decay is not claimed for them.
 \end{remark}
+
+\begin{lemma}[Reduction to a Witten operator]
+\label{lem:witten-reduction}
+Let \(P=P_{\alpha,V}\) be an operator as in the introduction, and let \(\varphi>0\) be its ground state, normalized by \(\int_M\varphi^2\,d\mu=1\). If \(P1=0\) and \(V=0\), then \(P\) is a Witten operator on its given finite measure: the lemma leaves that operator and that measure unchanged. Otherwise
+\[
+\widetilde{P}f=\varphi^{-1}(P-\lambda_0)(\varphi f)
+\]
+is a Witten operator on \(L^2(\widetilde\mu)\), where \(d\widetilde\mu=\varphi^2\,d\mu\). The potential term vanishes and \(\widetilde{P}1=0\). The eigenvalues are \(\lambda_i-\lambda_0\), and \(\tilde{e}^i=e^i/\varphi\) is a real \(\widetilde\mu\)-orthonormal eigenbasis. The weight is \(\tilde\alpha=\alpha-2\log\varphi\), so \(d\widetilde\mu=e^{-\tilde\alpha}\,d\mathrm{vol}\).
+
+The same alternative applies to \(Q=P_{\beta,W}\), with ground state \(\psi\) and weight \(\tilde\beta=\beta-2\log\psi\). In either case Remark~\ref{rem:schrodinger-reduction} applies to the resulting operator. Its half-density sends a reduced eigenfunction to the Schrödinger portrait \(e^{-\alpha/2}e^i\).
+\end{lemma}
+\begin{subproof}
+If \(P1=0\) and \(V=0\), the constant function is a ground state and the weighted volume is finite. The normalization \(\varphi=\mu(M)^{-1/2}\) is that constant, and retaining \(d\mu\) keeps the mass. Otherwise the product rule for \(\Delta_g\) and \(P=-\Delta_g+\langle\nabla\alpha,\nabla\rangle+V\) give
+\[
+\varphi^{-1}P(\varphi f)
+=-\Delta f+\langle\nabla(\alpha-2\log\varphi),\nabla f\rangle
++\varphi^{-1}(P\varphi)\,f.
+\]
+Since \(P\varphi=\lambda_0\varphi\), subtracting \(\lambda_0\) cancels the zeroth-order term, and
+\[
+\widetilde{P}f=-\Delta f+\langle\nabla(\alpha-2\log\varphi),\nabla f\rangle.
+\]
+Thus \(\widetilde{P}=P_{\tilde\alpha,0}\). Orthonormality is the cancellation of \(\varphi^2\) against the two factors of \(\varphi^{-1}\). The eigenvalue identity is \(\widetilde{P}(e^i/\varphi)=(\lambda_i-\lambda_0)e^i/\varphi\).
+
+If \(P1=0\) and \(V=0\), the unitary of Remark~\ref{rem:schrodinger-reduction} is multiplication by \(e^{-\alpha/2}\), and the portrait of \(e^i\) is \(e^{-\alpha/2}e^i\). The effective potential is the original \(V_{\mathrm{eff}}\). Otherwise the half-density of the reduced weight is \(e^{-\tilde\alpha/2}=\varphi\,e^{-\alpha/2}\). This is the unitary of the remark for \(\widetilde{P}\), and it sends \(e^i/\varphi\) to \(e^{-\alpha/2}e^i\). Those functions are eigenfunctions of \(-\Delta_g+V_{\mathrm{eff}}\) with eigenvalues lowered by \(\lambda_0\), so the effective potential of \(\widetilde{P}\) is \(V_{\mathrm{eff}}-\lambda_0\). In both cases the effective potential remains confining in the sense of the introduction.
+\end{subproof}
 
 \begin{proof}[Proof of Theorem 1 for Schr\"odinger Operators]
 Let $U:\mathcal{V}_M\to\mathcal{V}_N$ be a spectral identification intertwining $\Phi_\mu$ and $\Phi_\nu$ (of course, $U$ naturally extends to a unitary isometry on $L^2$). Choose $\mu$-orthonormal and $\nu$-orthonormal real-valued eigenbases $\{e^i\}$ and $\{f^i\}$ with $Ue^i=f^i$, ordered by nondecreasing eigenvalues. Hölder and $\mathcal{V}_M\subset L^3(\mu)$ make
@@ -377,168 +396,164 @@ A compact quantum graph is a one-dimensional Riemannian space with singularities
 An infinite locally finite graph with \(\sigma_{\mathrm{ess}}(P)=\emptyset\) is formally in the same class. Compact-open Stone--Weierstrass on the discrete space \(V\) produces a bijection of vertices once the generated algebra separates points and the ground state vanishes nowhere (Perron--Frobenius on a connected graph). The same quadratic identity recovers weights. Two hypotheses are not free: eigenfunctions must lie in \(\ell^3(\mu)\), which is an Agmon-type decay statement, and they must separate vertices, which fails if a nontrivial automorphism commutes with \(P\). An infinite quantum graph with discrete spectrum \cite{BK13} is the hybrid of the last two paragraphs.
 \end{remark}
 
+\begin{lemma}
+\label{lem:witten-product-l2}
+Let \(P=P_{\alpha,V}\) be an operator as in the introduction. Lemma~\ref{lem:witten-reduction} replaces \(P\) by a Witten operator on a finite measure whose effective potential remains confining, and the estimate is for the reduced eigenfunctions. Let \(\{e^i\}\) be a real orthonormal eigenbasis of that Witten operator, for its reduced measure \(d\mu\). Then \(e^ie^j\in L^2(\mu)\) for every pair \(i,j\), and each canonical density \(q_\lambda=\sum_{\lambda_i=\lambda}(e^i)^2\) lies in \(L^2(\mu)\).
+\end{lemma}
+\begin{subproof}
+Lemma~\ref{lem:witten-reduction} puts \(P\) in Witten form, so the constant function is the ground state and the measure is finite. Write \(\alpha\) for the reduced weight and \(d\mu\) for the reduced measure. Multiplication by \(e^{-\alpha/2}\) is the unitary of Remark~\ref{rem:schrodinger-reduction} from \(L^2(\mu)\) onto \(L^2(d\mathrm{vol})\), and it carries the reduced operator to \(-\Delta+V_{\mathrm{eff}}\). Set \(\psi^i=e^{-\alpha/2}e^i\). Then \(\psi^i\) is an \(L^2(d\mathrm{vol})\)-normalized eigenfunction of that operator, for the same eigenvalue. Agmon's estimates \cite{SA82} bound \(\psi^i\). Two factors of \(e^{\alpha/2}\) against \(d\mu=e^{-\alpha}\,d\mathrm{vol}\) leave one factor of \(e^{\alpha}\):
+\begin{align*}
+\int_M|e^ie^j|^2\,d\mu
+&=\int_M\bigl|e^{\alpha/2}\psi^i\cdot e^{\alpha/2}\psi^j\bigr|^2 e^{-\alpha}\,d\mathrm{vol}\\
+&=\int_M e^{\alpha}|\psi^i\psi^j|^2\,d\mathrm{vol}.
+\end{align*}
+The ground-state portrait satisfies \(\psi^0=\mu(M)^{-1/2}e^{-\alpha/2}\), so the integrand is a constant multiple of \(|\psi^i\psi^j/\psi^0|^2\). On a compact manifold \(e^{\alpha}\) is bounded and
+\[
+\int_M e^{\alpha}|\psi^i\psi^j|^2\,d\mathrm{vol}
+\le\|e^{\alpha}\|_\infty\|\psi^i\|_\infty^2\|\psi^j\|_2^2.
+\]
+On a noncompact manifold Agmon's bounds on \(\psi^i\), \(\psi^j\), and \(\psi^0\) place \(\psi^i\psi^j/\psi^0\) in \(L^2(d\mathrm{vol})\). The diagonal case keeps the same factor,
+\[
+\int_M(e^i)^4\,d\mu=\int_M e^{\alpha}|\psi^i|^4\,d\mathrm{vol}.
+\]
+An eigenspace is finite-dimensional, so
+\[
+\|q_\lambda\|_{L^2(\mu)}^2
+=\sum_{\lambda_i=\lambda_j=\lambda}\|e^ie^j\|_{L^2(\mu)}^2
+<\infty.
+\]
+\end{subproof}
+
 \begin{proof}[Proof of Theorem~\ref{thm-3}]
-The eigenvalue $0$ is simple, and $e^0=\mathrm{vol}(M)^{-1/2}$, so $q_0=\mathrm{vol}(M)^{-1}$. The same holds on $N$.
+Lemma~\ref{lem:witten-reduction} replaces \(P\) and \(Q\) by Witten operators. When \(P1=0\) and \(V=0\), the given finite measure is the reduced measure; otherwise the reduced measure is the probability measure \(\varphi^2\,d\mu\). The hypotheses are those of the reduced operators. For the rest of the proof, \(P\), \(d\mu\), \(q_\lambda\), and \(m=\mu(M)\) denote this reduced picture, and \(Q\), \(d\nu\) denote its counterpart.
+
+The ground eigenvalue is simple and the ground state is the constant \(e^0=m^{-1/2}\), so \(q_0=m^{-1}\). The same holds on \(N\). Lemma~\ref{lem:witten-product-l2} puts every product \(e^ie^j\) in \(L^2(\mu)\) and every canonical density in \(L^2(\mu)\).
 
 The squared Hilbert--Schmidt norm is the sum of the squares of the singular values, so
 \[
-\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2
-=\sum_{\lambda_i=\alpha}\sum_{\lambda_j=\beta}\sum_{\lambda_k=\delta}|M^{i,j,k}|^2
+\lVert M_{\lambda\rho\to\sigma}\rVert_{\mathrm{HS}}^2
+=\sum_{\lambda_i=\lambda}\sum_{\lambda_j=\rho}\sum_{\lambda_k=\sigma}|M^{i,j,k}|^2
 \]
-agrees for $(M,g)$ and $(N,h)$. For real eigenfunctions, $(e^i e^j)^2=(e^i)^2(e^j)^2$ and Parseval gives
+agrees for the two Witten operators. For real eigenfunctions, Parseval gives
 \[
 \bra{(e^i)^2}\ket{(e^j)^2}=\sum_k|M^{i,j,k}|^2.
 \]
-Summing over the eigenbases of $\mathscr V_\alpha$ and $\mathscr V_\beta$ yields
+Summing over the eigenbases of the two eigenspaces yields
 \[
-L_0(\alpha,\beta)=\bra{q_\alpha}\ket{q_\beta}
-=\sum_\delta\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+L_0(\lambda,\rho)=\bra{q_\lambda}\ket{q_\rho}
+=\sum_\sigma\lVert M_{\lambda\rho\to\sigma}\rVert_{\mathrm{HS}}^2.
 \]
-Thus $L_0$ agrees, and in particular $\mathrm{vol}(M)=\mathrm{vol}(N)$.
+Thus \(L_0\) agrees. In particular \(L_0(0,0)=\int_M q_0^2\,d\mu=m^{-1}\), so the two Witten measures have the same total mass.
 
-The carré du champ is bilinear and satisfies $\int\Gamma(u,v)=\bra{u}\ket{\Delta v}$. For an eigenfunction, $\Gamma(e^i,e^i)=\lambda_i(e^i)^2-\frac12\Delta(e^i)^2$, so
+The carré du champ is bilinear and satisfies \(\int\Gamma(u,v)\,d\mu=\bra{u}\ket{Pv}\). For an eigenfunction, \(\Gamma(e^i,e^i)=\lambda_i(e^i)^2-\frac12 P(e^i)^2\), so
 \[
-\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha.
+\Gamma_\lambda=\lambda q_\lambda-\frac12 P q_\lambda.
 \]
-The product rule gives $\nabla(e^i)^2=2e^i\nabla e^i$, hence
+The product rule gives \(\nabla(e^i)^2=2e^i\nabla e^i\), hence
 \[
 \Gamma\bigl((e^i)^2,(e^j)^2\bigr)=4e^ie^j\Gamma(e^i,e^j).
 \]
-The Fourier expansion $\Gamma(e^i,e^j)=\frac12\sum_k(\lambda_i+\lambda_j-\lambda_k)M^{i,j,k}e^k$ therefore implies
+The Fourier expansion \(\Gamma(e^i,e^j)=\frac12\sum_k(\lambda_i+\lambda_j-\lambda_k)M^{i,j,k}e^k\) therefore implies
 \[
-\bra{(e^i)^2}\ket{\Delta(e^j)^2}
+\bra{(e^i)^2}\ket{P(e^j)^2}
 =2\sum_k(\lambda_i+\lambda_j-\lambda_k)|M^{i,j,k}|^2.
 \]
-Summing over the two eigenbases, with $\lambda_i=\alpha$ and $\lambda_j=\beta$, gives
+Summing over the two eigenbases gives
 \[
-L_1(\alpha,\beta)=2\sum_\delta(\alpha+\beta-\delta)\lVert M_{\alpha\beta\to\delta}\rVert_{\mathrm{HS}}^2.
+L_1(\lambda,\rho)=2\sum_\sigma(\lambda+\rho-\sigma)\lVert M_{\lambda\rho\to\sigma}\rVert_{\mathrm{HS}}^2.
 \]
-Thus $L_1$ agrees.
+Thus \(L_1\) agrees.
 
-Self-adjointness of $\Delta$ expands the modulus. Substitute $\Gamma_\alpha=\alpha q_\alpha-\frac12\Delta q_\alpha$ and $\Gamma_\beta=\beta q_\beta-\frac12\Delta q_\beta$:
+Self-adjointness of \(P\) expands the modulus. Substitute \(\Gamma_\lambda=\lambda q_\lambda-\frac12 P q_\lambda\) and \(\Gamma_\rho=\rho q_\rho-\frac12 P q_\rho\):
 \begin{align*}
-\mu_m(\alpha,\beta)
-&=\bra{\Gamma_\alpha}\ket{\Delta^m\Gamma_\beta}\\
-&=\alpha\beta\,L_m(\alpha,\beta)-\frac{\alpha+\beta}{2}L_{m+1}(\alpha,\beta)+\frac14 L_{m+2}(\alpha,\beta).
+\mu_m(\lambda,\rho)
+&=\bra{\Gamma_\lambda}\ket{P^m\Gamma_\rho}\\
+&=\lambda\rho\,L_m(\lambda,\rho)-\frac{\lambda+\rho}{2}L_{m+1}(\lambda,\rho)+\frac14 L_{m+2}(\lambda,\rho).
 \end{align*}
-Solving for the top moment produces the stated recurrence. Starting from $L_0$ and $L_1$, the common values of $\mu_m$ give $L_n(\alpha,\beta)=L_n^N(\alpha,\beta)$ for every $n$. The exponential series is the heat pairing,
+Solving for the top moment produces the stated recurrence. Starting from \(L_0\) and \(L_1\), the common values of \(\mu_m\) give \(L_n(\lambda,\rho)=L_n^N(\lambda,\rho)\) for every \(n\). The exponential series is the heat pairing,
 \[
-\bra{q_\alpha}\ket{e^{-t\Delta}q_\beta}
-=\sum_{n\ge 0}\frac{(-t)^n}{n!}L_n(\alpha,\beta),
+\bra{q_\lambda}\ket{e^{-tP}q_\rho}
+=\sum_{n\ge 0}\frac{(-t)^n}{n!}L_n(\lambda,\rho),
 \]
-so these pairings agree for every $t>0$.
+so these pairings agree for every \(t>0\).
 
-Let $A_0$ be the linear span of $\{q_\alpha\}$ and let $A$ be the unital algebra it generates. Agreement of $L_0$ is agreement of the Gram matrix, so the assignment $q_\alpha\mapsto q'_\alpha$ extends to a linear $L^2$-isometry $\Phi:A_0\to A_0'$. The integrals of three canonical densities are the trilinear form $\tau(\varphi,\psi,\chi)=\int\varphi\psi\chi$ on $A_0$. Both volumes are finite, so $\tau$ is continuous for the uniform norm. By density it extends to $C(M)$, and the same construction on $N$ produces the same extension of $\tau$ under $\Phi$. Since $1=\mathrm{vol}(M)\,q_0$ lies in $A_0$, every uniform moment $\int\varphi^n$ agrees. In particular, for $\varphi\in A$,
+Let \(A_0\) be the linear span of \(\{q_\lambda\}\) and let \(A\) be the unital algebra it generates. Agreement of \(L_0\) is agreement of the Gram matrix, so the assignment \(q_\lambda\mapsto q'_\lambda\) extends to a linear \(L^2\)-isometry \(T:A_0\to A_0'\). The integrals of three canonical densities are the trilinear form \(\tau(u,v,w)=\int uvw\) on \(A_0\). Both measures are finite, so \(\tau\) is continuous for the uniform norm and extends to the uniform closure of \(A\). The same construction on \(N\) produces the same extension under \(T\). Since \(1=m\,q_0\) lies in \(A_0\), every uniform moment \(\int u^n\) agrees. In particular, for \(u\in A\),
 \[
-\lVert\varphi\rVert_\infty=\lim_{n\to\infty}\lVert\varphi^n\rVert_2^{1/n}
+\lVert u\rVert_\infty=\lim_{n\to\infty}\lVert u^n\rVert_2^{1/n}
 \]
-is preserved by $\Phi$. Thus $\Phi$ is a unital isometric $*$-isomorphism of $A$ onto the corresponding algebra on $N$. Density of $A_0$ makes $A$ uniformly dense, so $\Phi$ extends to a $C^*$-isomorphism $C(M)\cong C(N)$. Gelfand--Naimark supplies a homeomorphism $F:N\to M$ with $\Phi\varphi=\varphi\circ F$. Every $q_\alpha$ lies in $A_0$, so $q_\alpha\circ F=q'_\alpha$.
+is preserved by \(T\). Thus \(T\) is a unital isometric \(*\)-isomorphism of \(A\) onto the corresponding algebra on \(N\).
 
-The extended trilinear form gives $\int_N(\psi\circ F)\,d\mathrm{vol}_N=\int_M\psi\,d\mathrm{vol}_M$ for every $\psi\in C(M)$. Thus $F$ pushes $\mathrm{vol}_N$ forward to $\mathrm{vol}_M$, and composition is a unitary $C:L^2(M)\to L^2(N)$. On the canonical densities the heat pairings become
+If \(M\) is compact, density of \(A_0\) in \(C(M)\) makes \(A\) uniformly dense, so \(T\) extends to a \(C^*\)-isomorphism \(C(M)\cong C(N)\). Gelfand--Naimark supplies a homeomorphism \(F:N\to M\) with \(Tu=u\circ F\). If \(M\) is not compact, \(q_0\) is constant and \(q_\lambda\) vanishes at infinity for every \(\lambda>0\), so the uniform closure of \(A\) is taken in \(C(M_\infty)\). Density extends \(T\) to a \(C^*\)-isomorphism \(C(M_\infty)\cong C(N_\infty)\). Gelfand--Naimark supplies \(F\), and \(T\) preserves the ideal of functions vanishing at infinity, so \(F\) fixes the point at infinity. In both cases \(q_\lambda\circ F=q'_\lambda\).
+
+The extended trilinear form gives \(\int_N(u\circ F)\,d\nu=\int_M u\,d\mu\) for every \(u\) in the uniform closure. Thus \(F\) pushes \(\nu\) forward to \(\mu\), and composition is a unitary \(L^2(M)\to L^2(N)\). On the canonical densities the heat pairings become
 \[
-\bra{q_\alpha}\ket{e^{-t\Delta_M}q_\beta}_M
-=\bra{q_\alpha\circ F}\ket{e^{-t\Delta_N}(q_\beta\circ F)}_N.
+\bra{q_\lambda}\ket{e^{-tP}q_\rho}_M
+=\bra{q_\lambda\circ F}\ket{e^{-tQ}(q_\rho\circ F)}_N.
 \]
-Density of $A_0$ in $L^2$ and boundedness of the heat operators extend this identity to all of $L^2$, so
+Finite measure and uniform density in \(C(M)\), or in \(C(M_\infty)\), put \(A_0\) dense in \(L^2\). Boundedness of the heat operators extends the identity to all of \(L^2\), so
 \[
-e^{-t\Delta_N}(u\circ F)=(e^{-t\Delta_M}u)\circ F.
+e^{-tQ}(u\circ F)=(e^{-tP}u)\circ F.
 \]
-The integral kernels of the two sides are the heat kernels. After the change of variables $z=F(y)$,
+The integral kernels of the two sides are the heat kernels. After the change of variables along \(F\),
 \[
 p_t^N(x,y)=p_t^M\bigl(F(x),F(y)\bigr).
 \]
-The spectral expansion of the kernel on $M$ is $\sum_\alpha e^{-t\alpha}K_\alpha(x,y)$, and evaluating on the diagonal recovers $q_\alpha(x)=K_\alpha(x,x)$.
 
-Varadhan's formula, $\lim_{t\downarrow 0}4t\log p_t(x,y)=-d(x,y)^2$, converts the kernel identity into $d_N(x,y)=d_M(F(x),F(y))$. By the Myers--Steenrod theorem, a distance-preserving bijection of closed Riemannian manifolds is a smooth Riemannian isometry.
+Under the standing discreteness and confinement hypotheses the heat operator is trace class, and it has the same eigenprojections as \(P\). Its kernel is \(\sum_\lambda e^{-t\lambda}K_\lambda(x,y)\), where \(K_\lambda\) is the kernel of the orthogonal projection onto the \(\lambda\)-eigenspace. Distinct eigenvalues produce distinct functions \(t\mapsto e^{-t\lambda}\), so equality of heat kernels is equality of spectral kernels,
+\[
+K_\lambda^N(x,y)=K_\lambda^M\bigl(F(x),F(y)\bigr).
+\]
+Together with the pushforward of the measures, pullback by \(F\) sends each eigenspace of \(P\) onto the eigenspace of \(Q\) with the same eigenvalue: if \(Pe=\lambda e\), then \(e\circ F\) is an eigenfunction of \(Q\). The resulting map \(U\) on the eigenalgebra, \(Ue=e\circ F\), is unitary for the weighted measures because \(F\) pushes \(\nu\) forward to \(\mu\), and
+\[
+\int_N(u\circ F)(v\circ F)(w\circ F)\,d\nu
+=\int_M uvw\,d\mu
+\]
+for eigenfunctions \(u,v,w\). Thus \(U\) is a spectral identification of the Witten operators and preserves the trilinear form. Theorem~\ref{thm} applies as stated. The diffeomorphism it supplies pulls every eigenfunction back by the same rule as \(F\), so the two maps agree. The identities \(F^*g=h\) and \(\tilde\beta=\tilde\alpha\circ F\) are the conclusion of Theorem~\ref{thm} for these Witten operators.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{coro:finite-isom}]
-The Laplacian induced on the $G$-invariant functions is the Laplacian of the
-orbit space $B$, and likewise for $H$ and $B'$. Its heat kernel is the descent
-of $\sum_{g\in G}p_t^M(x,gy)$. The fixed set of each non-identity isometry is a
-proper totally geodesic submanifold, so it has measure zero and the regular
-part is a smooth Riemannian manifold on which the quotient map is a local
-isometry. The hypotheses of Theorem~\ref{thm-3} are in force for these
-quotient operators. The proof of that theorem produces the Gelfand
-homeomorphism of the orbit spaces, the identity of the quotient heat kernels,
-and Varadhan's formula. Distances between regular points agree, and by
-continuity $F$ is a distance isometry $B'\to B$ with
-$q_\alpha^B\circ F=q_\alpha^{B'}$. On each regular part the proof of the
-Myers--Steenrod theorem applies in convex balls, so $F$ is a smooth Riemannian
-isometry there. In particular $q_0^B=\mathrm{vol}(B)^{-1}$, hence
-$\mathrm{vol}(B)=\mathrm{vol}(B')$.
+Lemma~\ref{lem:witten-reduction} supplies the Witten operators on the covers. The positive ground state is unique, hence fixed by \(G\), and the reduction commutes with the group. When the lemma normalizes by the ground state, the cover measure is a probability measure. When \(P1=0\) and \(V=0\), the given finite measure is retained. Descend it by the sheet-count formula in the statement. The fixed set of each non-identity automorphism is a proper submanifold, hence has measure zero, and the formula holds for every integrable function on \(B\). The descended operator satisfies the identity on constants with vanishing potential, so Lemma~\ref{lem:witten-reduction} leaves the descended measure unchanged.
 
-Now assume $(M,g)$ and $(N,h)$ are isospectral. The leading term of the heat
-trace is $(4\pi t)^{-d/2}\mathrm{vol}$, so $\mathrm{vol}(M)=\mathrm{vol}(N)$.
-On the complement of the fixed sets, $\pi_M$ is a Riemannian covering with
-$|G|$ sheets, and the fixed sets have measure zero, so
-$\mathrm{vol}(M)=|G|\,\mathrm{vol}(B)$. The same holds for $H$. Therefore
-$|G|=|H|$.
-
-Theorem~\ref{thm-3} matches the quotient spectra with multiplicity, so
-$\dim I_\alpha=\dim I'_\alpha$. Isospectrality of the covers gives
-$\dim\mathscr{V}_\alpha(M)=\dim\mathscr{V}_\alpha(N)$, and the collapsing
-dimensions are the differences.
-
-Let $e$ be an eigenfunction of the quotient Laplacian on $B$, of eigenvalue
-$\alpha$ and of unit $L^2(B)$ norm. Then
-$\Delta_M(e\circ\pi_M)=(\Delta_B e)\circ\pi_M$ on the regular part. Both sides
-are smooth, so the identity holds on $M$, and
+The hypotheses of Theorem~\ref{thm-3} apply to these quotient operators. The ground state on \(B\) is \(\mu_B(B)^{-1/2}\). Sheet counting gives \(\mu_B(B)=\widetilde\mu(M)/|G|\), so \(q_0^B=|G|/\widetilde\mu(M)\) and
 \[
-\int_M(e\circ\pi_M)^2\,d\mathrm{vol}_M
-=|G|\int_B e^2\,d\mathrm{vol}_B=|G|.
+L_0(0,0)=\int_B(q_0^B)^2\,d\mu_B=\frac{|G|}{\widetilde\mu(M)}.
 \]
-Thus $|G|^{-1/2}e\circ\pi_M$ is a unit vector in $I_\alpha$, and every vector
-of $I_\alpha$ arises uniquely in this way. The same construction on $N$, using
-$e\circ F$ and $|G|=|H|$, shows that the stated formula is a real orthogonal
-isomorphism $U_\alpha^I:I_\alpha\to I'_\alpha$.
+The proof of Theorem~\ref{thm-3} reads \(L_0(0,0)\) from the ordered singular values. The two quotients therefore satisfy \(|G|/\widetilde\mu(M)=|H|/\widetilde\nu(N)\). When Lemma~\ref{lem:witten-reduction} normalizes the covers to probability measures, both masses equal \(1\), so \(|G|=|H|=L_0(0,0)\) and \(q_0^B=|G|\). When \(P1=0\) and \(V=0\), and likewise for \(Q\), the given masses remain in the identity, and equal masses yield the same equality of orders. The theorem supplies the diffeomorphism \(F:B'\to B\) of the regular parts, together with \(q_\lambda^B\circ F=q_\lambda^{B'}\). On an orbifold, or on a Neumann quotient arising from a reflection, the same comparison is the one recorded after the proof of Theorem~\ref{thm}.
 
-The product of two invariant functions is invariant, so multiplication sends
-$I_\alpha\otimes I_\beta$ into $\bigoplus_\delta I_\delta$. A function in any
-$C_\alpha$ is orthogonal to every invariant function, so a product with exactly
-one factor in some $C_\alpha$ is orthogonal to every invariant function, and
-the product of two invariant eigenfunctions has no component in any $C_\delta$.
-Both sides of \eqref{eqn:spectral-identifier} therefore vanish on every block
-with fewer than two factors in the spaces $C_\alpha$, for any orthogonal
-family $(U_\alpha)$. On the invariant block the identification $U^I$ is enough.
-For $\varphi_j=|G|^{-1/2}a_j\circ\pi_M$,
+Now assume the Witten covers are isospectral and \(|G|=|H|\). Theorem~\ref{thm-3} matches the quotient spectra with multiplicity, so \(\dim I_\lambda=\dim I'_\lambda\). Isospectrality of the covers gives equal dimensions of the full eigenspaces, and the collapsing dimensions are the differences.
+
+Let \(e\) be an eigenfunction of the quotient operator on \(B\), of eigenvalue \(\lambda\) and of unit \(L^2(B)\) norm. Then \(\widetilde{P}(e\circ\pi_M)=(\widetilde{P}_B e)\circ\pi_M\) on the regular part. Both sides are smooth, so the identity holds on \(M\), and
+\[
+\int_M(e\circ\pi_M)^2\,d\widetilde\mu
+=|G|\int_B e^2\,d\mu_B=|G|.
+\]
+Thus \(|G|^{-1/2}e\circ\pi_M\) is a unit vector in \(I_\lambda\), and every vector of \(I_\lambda\) arises uniquely in this way. The same construction on \(N\), using \(e\circ F\) and \(|G|=|H|\), shows that the stated formula is a real orthogonal isomorphism \(U_\lambda^I:I_\lambda\to I'_\lambda\).
+
+The product of two invariant functions is invariant, so multiplication sends \(I_\lambda\otimes I_\rho\) into \(\bigoplus_\sigma I_\sigma\). A function in any \(C_\lambda\) is orthogonal to every invariant function, so a product with exactly one factor in some \(C_\lambda\) is orthogonal to every invariant function, and the product of two invariant eigenfunctions has no component in any \(C_\sigma\). Both sides of \eqref{eqn:spectral-identifier} therefore vanish on every block with fewer than two factors in the spaces \(C_\lambda\), for any orthogonal family \((U_\lambda)\). On the invariant block the identification \(U^I\) is enough. For \(\varphi_j=|G|^{-1/2}a_j\circ\pi_M\),
 \begin{align*}
-\int_M\varphi_1\varphi_2\varphi_3\,d\mathrm{vol}_M
-&=|G|^{-1/2}\int_B a_1a_2a_3\,d\mathrm{vol}_B\\
-&=\int_N(U\varphi_1)(U\varphi_2)(U\varphi_3)\,d\mathrm{vol}_N,
+\int_M\varphi_1\varphi_2\varphi_3\,d\widetilde\mu
+&=|G|^{-1/2}\int_B a_1a_2a_3\,d\mu_B\\
+&=\int_N(U\varphi_1)(U\varphi_2)(U\varphi_3)\,d\widetilde\nu,
 \end{align*}
-where the last step is the change of variables along $F$ on the regular part.
-Hence
+where the last step is the change of variables along \(F\) on the regular part, using \(|G|=|H|\). Hence
 \[
-M'_{\alpha\beta\to\delta}\circ(U_\alpha^I\otimes U_\beta^I)
-=U_\delta^I\circ M_{\alpha\beta\to\delta}
+M'_{\lambda\rho\to\sigma}\circ(U_\lambda^I\otimes U_\rho^I)
+=U_\sigma^I\circ M_{\lambda\rho\to\sigma}
 \]
-on $I_\alpha\otimes I_\beta$.
+on \(I_\lambda\otimes I_\rho\).
 
-By hypothesis there is a family $U_\alpha\in\mathrm{O}(C_\alpha,C'_\alpha)$
-such that $U=\bigoplus_\alpha(U_\alpha^I\oplus U_\alpha)$ satisfies
-$U(fg)=U(f)U(g)$ for eigenfunctions $f,g$. That product identity is
-\eqref{eqn:spectral-identifier} for every triple of eigenvalues. Choose a real
-orthonormal basis of each $I_\alpha$ and of each $C_\alpha$, and let $\{e^i\}$
-be their union, ordered by non-decreasing eigenvalues. Then $\{Ue^i\}$ is a
-real orthonormal eigenbasis of $L^2(N)$ with the same eigenvalues. Since $U$
-is orthogonal and preserves products,
+By hypothesis there is a family \(U_\lambda\in\mathrm{O}(C_\lambda,C'_\lambda)\) such that \(U=\bigoplus_\lambda(U_\lambda^I\oplus U_\lambda)\) satisfies \(U(fg)=U(f)U(g)\) for eigenfunctions \(f,g\). That product identity is \eqref{eqn:spectral-identifier} for every triple of eigenvalues. Choose a real orthonormal basis of each \(I_\lambda\) and of each \(C_\lambda\), and let \(\{e^i\}\) be their union, ordered by non-decreasing eigenvalues. Then \(\{Ue^i\}\) is a real orthonormal eigenbasis of \(L^2(N)\) with the same eigenvalues. Since \(U\) is orthogonal and preserves products,
 \[
-\int_N(Ue^i)(Ue^j)(Ue^k)\,d\mathrm{vol}_N
-=\int_M e^ie^je^k\,d\mathrm{vol}_M.
+\int_N(Ue^i)(Ue^j)(Ue^k)\,d\widetilde\nu
+=\int_M e^ie^je^k\,d\widetilde\mu.
 \]
-The two bases have the same triple products.
+The two bases have the same triple products. Thus \(U\) is a spectral identification of the Witten covers and preserves the trilinear form. Theorem~\ref{thm} applies as stated and supplies a diffeomorphism \(\Phi:N\to M\). Its proof builds \(\Phi\) from the basis map, so \(e^i\circ\Phi=Ue^i\), and therefore \(f\circ\Phi=Uf\) for every eigenfunction \(f\). The metrics and the Witten weights correspond as in Theorem~\ref{thm-3}.
 
-Theorem~\ref{thm} supplies a Riemannian isometry
-$\Phi:(N,h)\to(M,g)$. Its proof builds $\Phi$ from the basis map, so
-$e^i\circ\Phi=Ue^i$, and therefore $f\circ\Phi=Uf$ for every eigenfunction
-$f$. Restricting to invariant eigenfunctions gives
+Restricting to invariant eigenfunctions gives
 \[
 e\circ\pi_M\circ\Phi=e\circ F\circ\pi_N
 \]
-for every eigenfunction $e$ of the quotient Laplacian. The heat kernel of the
-quotient is the spectral series of these eigenfunctions and separates points
-of $B$, so $\pi_M\circ\Phi=F\circ\pi_N$.
+for every eigenfunction \(e\) of the quotient operator. The heat kernel of the quotient is the spectral series of these eigenfunctions and separates points of \(B\), so \(\pi_M\circ\Phi=F\circ\pi_N\).
 \end{proof}
 
 \section{Example}
