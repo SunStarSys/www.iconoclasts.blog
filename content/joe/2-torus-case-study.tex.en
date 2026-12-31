@@ -87,7 +87,7 @@ On every flat torus \(\mathbb{R}^d/(2\pi A\mathbb{Z}^d)\) with \(A\in\mathrm{GL}
 
 Theorem~1 of \cite{Sch24} compares closed manifolds by the eigenvalues and triple products of an eigenbasis. Squares of eigenfunctions are the diagonal of that table. On a metric with a nontrivial isometry group, every square is constant on orbits, so the algebra those squares generate consists of functions on the quotient. The series \(\varphi(\varepsilon)\) is a conformal factor built to break that symmetry: each successive eigenfunction enters at its own power of one parameter. The same circle of ideas for Schrödinger operators and for spheres is developed in \cite{Sch26,Sch26sph}.
 
-Theorem~\ref{thm:series} builds the series on a closed connected Riemannian manifold. It is positive for \(\lvert\varepsilon\rvert<1/2\), the positive Laplacian of \(\varphi(\varepsilon)\,g_0\) is written out in every dimension, and the ground state is the constants. A simple conformal branch returns to the eigenfunction that defines the series, up to sign (Theorem~\ref{thm:flat-limit}). Theorem~\ref{thm:veff} writes the Schrödinger operator of this conformal metric. For two such series, an isometry of the background metrics intertwining the chosen bases exists if and only if, for every sufficiently small \(\varepsilon>0\), an isometry of the conformal metrics intertwining the branches exists (Theorem~\ref{thm:triples}). The jets of the conformal eigenvalues and of the triple products are functions of the order-zero table.
+Theorem~\ref{thm:series} builds the series on a closed connected Riemannian manifold. It is positive for \(\lvert\varepsilon\rvert<1/2\), the positive Laplacian of \(\varphi(\varepsilon)\,g_0\) is written out in every dimension, and the ground state is the constants. A simple conformal branch returns to the eigenfunction that defines the series, and the gauge fixes the section (Theorem~\ref{thm:flat-limit}). On a flat torus the triple products are computed in the character basis, and a unitary on each eigenspace intertwines them with that table (Lemma~\ref{lem:characters}). The sign changes that preserve the table are the \(2^d\) homomorphisms of the dual lattice (Proposition~\ref{prop:signs}). The branches themselves remember the signs of their limits; the table stops at these half-period translations (Remark~\ref{rem:signs}). Theorem~\ref{thm:veff} writes the Schrödinger operator of this conformal metric. For two such series, an isometry of the background metrics intertwining the chosen bases exists if and only if, for every sufficiently small \(\varepsilon>0\), an isometry of the conformal metrics intertwining the branches exists (Theorem~\ref{thm:triples}). The jets of the conformal eigenvalues and of the triple products are functions of the order-zero table.
 
 Finitely many of the squares define a map \(\Psi(\varepsilon)\). Proposition~\ref{prop:jet} is the Maclaurin test for its rank. Under the hypotheses of Proposition~\ref{prop:collisions}, its collision set has empty interior and measure zero, and Corollary~\ref{cor:l2} is the resulting \(L^2\) density.
 
@@ -118,11 +118,7 @@ Its ground state is simple: the constants, at eigenvalue \(0\).
 
 \begin{theorem}[Return to the defining eigenbasis]
 \label{thm:flat-limit}
-Let \((u_k)_{k\ge 0}\) be a real \(L^2(g_0)\)-orthonormal eigenbasis of \(L_0\), ordered by nondecreasing eigenvalue, with \(u_0\) the positive constant, and let \(\varphi(\varepsilon)\) be the conformal series of Theorem~\ref{thm:series} built from this basis. For each \(k\) let \((\lambda_k(\varepsilon),U_k(\varepsilon))\) be the real-analytic eigenpair of \(L_{\varphi(\varepsilon)g_0}\) whose Maclaurin series is the mode recursion with leading term \(u_k\). Whenever \(\lambda_k(\varepsilon)\) is simple for every sufficiently small \(\varepsilon\neq 0\),
-\[
-U_k(\varepsilon)\longrightarrow \pm u_k
-\]
-in \(C^\infty\). The sign is constant in \(\varepsilon\), and \(U_k(\varepsilon)^2\to u_k^2\). Every \(L^2(g_0)\)-normalised analytic eigenfunction for that simple eigenvalue converges to one of these two limits. The ground state converges to \(+u_0\).
+Let \((u_k)_{k\ge 0}\) be a real \(L^2(g_0)\)-orthonormal eigenbasis of \(L_0\), ordered by nondecreasing eigenvalue, with \(u_0\) the positive constant, and let \(\varphi(\varepsilon)\) be the conformal series of Theorem~\ref{thm:series} built from this basis. For each \(k\) let \((\lambda_k(\varepsilon),U_k(\varepsilon))\) be the real-analytic eigenpair of \(L_{\varphi(\varepsilon)g_0}\) whose Maclaurin series is the mode recursion with leading term \(u_k\). Whenever \(\lambda_k(\varepsilon)\) is simple for every sufficiently small \(\varepsilon\neq 0\), the gauge \(\langle U_k(\varepsilon),u_k\rangle_{L^2(g_0)}=1\) selects the branch with \(U_k(\varepsilon)\to u_k\) in \(C^\infty\). The opposite section \(-U_k\) returns to \(-u_k\). The sign along either section is constant in \(\varepsilon\), and both squares return to \(u_k^2\). Every \(L^2(g_0)\)-normalised analytic eigenfunction for that simple eigenvalue converges to one of these two limits. The ground state converges to \(+u_0\).
 \end{theorem}
 
 \begin{theorem}[Effective potential]
@@ -156,13 +152,13 @@ and \(L_g u=\lambda u\),
 
 \begin{theorem}[Isometries at zero and for small \(\varepsilon\)]
 \label{thm:triples}
-Let \((M,g_0)\) and \((N,h_0)\) be closed connected Riemannian manifolds of dimension \(d\ge 2\). Let each carry a real orthonormal eigenbasis of its Laplacian, ordered by nondecreasing eigenvalue, with positive constant ground state, and let \(\varphi(\varepsilon)\) and \(\psi(\varepsilon)\) be the conformal series of Theorem~\ref{thm:series} built from those bases. Assume that every branch of Theorem~\ref{thm:flat-limit} is simple for every sufficiently small \(\varepsilon\neq 0\). Write \(e_k(\varepsilon)\) and \(f_k(\varepsilon)\) for the positive \(L^2\)-normalizations of those branches on the conformal metrics, and set
+Let \((M,g_0)\) and \((N,h_0)\) be closed connected Riemannian manifolds of dimension \(d\ge 2\). Let \((u_k)\) and \((v_k)\) be real orthonormal eigenbases of the two Laplacians, ordered by nondecreasing eigenvalue, with positive constant ground states, and let \(\varphi(\varepsilon)\) and \(\psi(\varepsilon)\) be the conformal series of Theorem~\ref{thm:series} built from these bases. Assume that every branch of Theorem~\ref{thm:flat-limit} is simple for every sufficiently small \(\varepsilon\neq 0\). Write \(e_k(\varepsilon)\) and \(f_k(\varepsilon)\) for the positive \(L^2\)-normalizations of those branches on the conformal metrics, and set
 \begin{equation}
 \label{eqn:triples}
 M^{i,j,k}(\varepsilon)
 =\int_M e_i(\varepsilon)\,e_j(\varepsilon)\,e_k(\varepsilon)\,d\mathrm{vol}_{\varphi(\varepsilon)g_0},
 \end{equation}
-and likewise \(N^{i,j,k}(\varepsilon)\) on \(N\). The conformal eigenvalues \(\lambda_k(\varepsilon)\) and the arrays \(M^{i,j,k}(\varepsilon)\), \(N^{i,j,k}(\varepsilon)\) are real-analytic for every sufficiently small \(\varepsilon\). For \(n\ge 1\) the coefficient of \(\varepsilon^n\) is a function of the background eigenvalues and of the order-zero array, computed by iterating the product rule in the chosen basis. Associativity of pointwise multiplication fixes the iteration. For every sufficiently small \(\varepsilon\), the ordered list of the branches \(\lambda_k(\varepsilon)\) is the spectrum of the conformal Laplacian.
+and likewise \(N^{i,j,k}(\varepsilon)\) on \(N\). By Theorem~\ref{thm:flat-limit}, \(e_k(0)=u_k\) and \(f_k(0)=v_k\), so the order-zero arrays are the signed tables of the two returning bases. The conformal eigenvalues \(\lambda_k(\varepsilon)\) and the arrays \(M^{i,j,k}(\varepsilon)\), \(N^{i,j,k}(\varepsilon)\) are real-analytic for every sufficiently small \(\varepsilon\). For \(n\ge 1\) the coefficient of \(\varepsilon^n\) is a function of the background eigenvalues and of the order-zero array, computed by iterating the product rule in the chosen basis. Associativity of pointwise multiplication fixes the iteration. For every sufficiently small \(\varepsilon\), the ordered list of the branches \(\lambda_k(\varepsilon)\) is the spectrum of the conformal Laplacian.
 
 The background metrics admit an isometry intertwining the chosen bases if and only if, for every sufficiently small \(\varepsilon>0\), the conformal metrics admit an isometry intertwining the normalized branches. Each assertion is the criterion of Theorem~1 of \cite{Sch24} for the eigenvalues and triple products at that value of \(\varepsilon\).
 \end{theorem}
@@ -192,6 +188,40 @@ has empty interior and measure zero.
 \label{cor:l2}
 Under the hypotheses of Proposition~\ref{prop:collisions}, the unital algebra generated by the squares \((u^{(\alpha)})^2\) is dense in \(L^2(M,d\mathrm{vol})\) and in \(L^2(M,\varphi\,d\mathrm{vol})\) for every sufficiently small \(\varepsilon\neq 0\).
 \end{corollary}
+
+\begin{lemma}[Character triple products]
+\label{lem:characters}
+Let \(T=\mathbb{R}^d/(2\pi A\mathbb{Z}^d)\) carry the Euclidean metric, of volume \(V\), and let \(\Lambda^*=A^{-T}\mathbb{Z}^d\). The characters
+\[
+\chi_\xi=V^{-1/2}e^{i\xi\cdot x},\qquad\xi\in\Lambda^*,
+\]
+are an orthonormal eigenbasis of \(L_0\), with \(L_0\chi_\xi=\langle\xi,\xi\rangle\chi_\xi\). Their triple products are
+\begin{equation}
+\label{eqn:character-m}
+\int_T\chi_\xi\chi_\eta\chi_\zeta\,d\mathrm{vol}=V^{-1/2}\delta_{\xi+\eta+\zeta,0}.
+\end{equation}
+Every orthonormal eigenbasis \((\psi_\alpha)\) is the image of \((\chi_\xi)\) under a unitary that preserves each eigenspace. If \(\psi_\alpha=\sum_\xi U_{\alpha\xi}\chi_\xi\), that unitary intertwines the triple products with \eqref{eqn:character-m}:
+\[
+\int_T\psi_\alpha\psi_\beta\psi_\gamma\,d\mathrm{vol}
+=\sum_{\xi,\eta,\zeta}U_{\alpha\xi}U_{\beta\eta}U_{\gamma\zeta}\int_T\chi_\xi\chi_\eta\chi_\zeta\,d\mathrm{vol}.
+\]
+\end{lemma}
+
+\begin{proposition}[Sign changes preserving the table]
+\label{prop:signs}
+Let \((\psi_\alpha)\) be an orthonormal eigenbasis of \(L_0\) on \(T\), with unitary \(U\) as in Lemma~\ref{lem:characters}, and let \(\sigma_\alpha=\pm 1\). The signed basis \((\sigma_\alpha\psi_\alpha)\) has the same triple products as \((\psi_\alpha)\) if and only if \(W=U^{-1}\operatorname{diag}(\sigma)U\) preserves \eqref{eqn:character-m}. For the character basis, with \(\sigma_0=+1\), this holds if and only if
+\[
+\sigma_{\xi+\eta}=\sigma_\xi\sigma_\eta\qquad\text{for all }\xi,\eta\in\Lambda^*.
+\]
+These solutions are the \(2^d\) homomorphisms \(\Lambda^*\to\{\pm 1\}\).
+\end{proposition}
+
+\begin{remark}[Signs of the returning basis]
+\label{rem:signs}
+The branches determine the signs of their limits. The gauge of Theorem~\ref{thm:flat-limit} fixes an analytic section with \(\langle U_i(\varepsilon),u_i\rangle_{L^2(g_0)}=1\), the sign is constant in \(\varepsilon\), and \(U_i(\varepsilon)\to u_i\). The opposite section \(-U_i\) is a different family and returns to \(-u_i\). Given the functions for small \(\varepsilon\neq 0\), the limit is that function, sign included.
+
+The array \(M^{i,j,k}\) does not see every one of these signs. By Proposition~\ref{prop:signs}, a sign change leaves every triple product fixed precisely for the \(2^d\) homomorphisms \(\Lambda^*\to\{\pm 1\}\). These are the translations by the points of order dividing \(2\). Each is an isometry, so it preserves every integral while sending the character of frequency \(\xi\) to \(\sigma_\xi\) times itself. The functions change and the table does not. A sign change outside that list moves the table. Thus the returning eigenfunctions remember the signs of \(u_i(0)\), while reading those signs from \(M^{i,j,k}\) stops at this half-period ambiguity.
+\end{remark}
 
 \begin{theorem}[Separation by the full family]
 \label{thm:separate}
@@ -371,7 +401,21 @@ For \(\lvert\varepsilon\rvert<1/2\), Theorem~\ref{thm:series} bounds \(\varphi\)
 \section{Separation}
 \label{sec:separate}
 
-On a flat torus the signed system for a pair of analytic curves has no off-diagonal solution, so the full family separates points.
+On a flat torus the signed system for a pair of analytic curves has no off-diagonal solution, so the full family separates points. The triple products of any eigenbasis are the character table of Lemma~\ref{lem:characters}, transported by a unitary on each eigenspace.
+
+\begin{proof}[Proof of Lemma~\ref{lem:characters}]
+The stated characters are the Fourier basis of \(L^2(T)\). The product rule \(\chi_\xi\chi_\eta=V^{-1/2}\chi_{\xi+\eta}\) integrates to \eqref{eqn:character-m}. Eigenfunctions of equal eigenvalue are the characters on one sphere \(\langle\xi,\xi\rangle=\mu\), so a unitary taking \((\chi_\xi)\) to another orthonormal eigenbasis is block diagonal on those spheres. The integral is trilinear, which is the intertwining identity.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:signs}]
+The signed basis is \(\operatorname{diag}(\sigma)\) applied to \((\psi_\alpha)\). Lemma~\ref{lem:characters} expands both triple products by the same character table. They agree for every triple if and only if
+\[
+\bigl(U^{-1}\operatorname{diag}(\sigma)U\bigr)^{\otimes 3}
+\]
+fixes \eqref{eqn:character-m}.
+
+For the character basis one has \(U=I\). The support of \eqref{eqn:character-m} is \(\xi+\eta+\zeta=0\), so the signed table agrees with the original if and only if \(\sigma_\xi\sigma_\eta\sigma_\zeta=1\) on that support. The triple \((\xi,-\xi,0)\) and \(\sigma_0=+1\) give \(\sigma_{-\xi}=\sigma_\xi\). The triple \((\xi,\eta,-\xi-\eta)\) then becomes \(\sigma_{\xi+\eta}=\sigma_\xi\sigma_\eta\). Conversely, a homomorphism \(\Lambda^*\to\{\pm 1\}\) satisfies \(\sigma_\xi\sigma_\eta\sigma_{-\xi-\eta}=\sigma_\xi\sigma_\eta\sigma_{\xi+\eta}=1\). A homomorphism is determined by its values on a \(\mathbb{Z}\)-basis of \(\Lambda^*\cong\mathbb{Z}^d\), each freely \(\pm 1\), so there are \(2^d\) of them. A sign change that flips a single frequency and fixes the others is not among them, and it changes the triple \((\xi,\eta,-\xi-\eta)\).
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:separate}]
 Let \((u_k)_{k\ge 0}\) be the eigenbasis of Theorem~\ref{thm:series}, and write \(\varphi_k=u_k/\lVert u_k\rVert_C\), so that \(\varphi=\sum_{k\ge 0}\varepsilon^k\varphi_k\). Let \((\lambda_k(\varepsilon),U_k(\varepsilon))\) be the conformal branch of Theorem~\ref{thm:flat-limit} through \(u_k\). Suppose real-analytic curves \(a(\varepsilon)\), \(b(\varepsilon)\) in \(T\) satisfy \(U_k(\varepsilon,a(\varepsilon))^2=U_k(\varepsilon,b(\varepsilon))^2\) for every \(k\) and every small \(\varepsilon\). Set

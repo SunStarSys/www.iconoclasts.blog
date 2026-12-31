@@ -1,0 +1,587 @@
+\documentclass{article}
+\usepackage[hidelinks]{hyperref}
+\usepackage[type={CC},modifier={by-nc-nd},version={4.0}]{doclicense}
+\usepackage{fontspec}
+\usepackage[scr=rsfs]{mathalpha}
+\usepackage[margin=1in]{geometry}
+
+\newenvironment{subproof}[1][\proofname]{%
+  \renewcommand{\qedsymbol}{$\blacksquare$}%
+  \begin{proof}[#1]%
+}{%
+  \end{proof}%
+}
+
+% AMS Packages
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+% modern, utf8 friendly
+\PassOptionsToPackage{partial=upright}{unicode-math}
+\usepackage{fontsetup}
+\usepackage{tikz-cd}
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  maxnames=99,
+  giveninits=true,
+  uniquename=false,
+  doi=true,
+  url=false
+]{biblatex}
+\addbibresource{content/joe/2-sphere-case-study.bib.en}
+
+% useful math-physics macros
+\usepackage{braket}
+\usepackage{physics}
+
+% Metadata
+\title{A Symmetry-Breaking Conformal Series on the 2-Sphere\footnote{Dedicated to Autumn.}}
+\date{2026\\December}
+\author{Joe Schaefer\\President, SunStar Systems\\ \href{mailto://Joe\%20Schaefer,\%20Ph.D.\%20<joe@sunstarsys.com>}{joe@sunstarsys.com}\footnote{with assistance from Grok.}}
+
+% Theorem, Lemma, etc
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}{Claim}[theorem]
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{criterion}[theorem]{Criterion}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{principle}[theorem]{Principle}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+On the round unit \(2\)-sphere, the conformal series of \cite{Sch26tor} built from a real eigenbasis is, through order \(\varepsilon^3\) and after a rotation, the factor \(1+\varepsilon z+\varepsilon^2 y+\varepsilon^3 x\). The degree-one resolvent is half the negative spherical gradient pairing. Multiplication by the first coordinate splits each shell at order \(\varepsilon^2\), and distinct values of \(m^2\) are separated by the explicit gap of Theorem~\ref{thm:split}. The series leaves the round conformal class at order \(\varepsilon^2\). For every real eigenbasis the diagonal sign pattern forces the two base points of a collision to coincide, and their jets to agree. A zonal factor \(1+\varepsilon z\) retains the reflections through its axis, so an adapted eigenbasis has squares constant on those pairs; its antipodal pattern still has no analytic germ based at a point with \(z\neq 0\). For the series itself, the zonal branches of degrees \(1\), \(2\), and \(3\) admit no antipodal germ based at a point with \(z\neq 0\). The degree-\(2\) weight-\(1\) branches close the equator of that pattern, axial points included. A reflection whose curves remain on its mirror is supported only at the corresponding axial points, and confinement to the mirror dies there at order \(\varepsilon^4\). Half-turns about the \(x\)-axis and the \(y\)-axis die at their fixed points at order \(\varepsilon^3\). On the parity branches, an off-mirror germ based at an axial point keeps a free azimuthal difference through the cubic jet. The degree-\(2\) harmonic \(3(x^2-y^2)+6xy\), placed after the zonal summand of order \(\varepsilon^4\), forces that difference to vanish through order \(\varepsilon^3\).
+
+\noindent\textbf{Keywords:} conformal metric, spherical harmonics, eigenfunction squares, \(2\)-sphere
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+The note treats the round unit \(2\)-sphere. The comparison of closed manifolds by triple products of eigenfunctions is the subject of \cite{Sch26,Sch26sph}. Squares of eigenfunctions are the diagonal of that table. On a round sphere every square is constant on the orbits of an antipodal involution, so the algebra those squares generate consists of functions on the quotient. The series \(\varphi(\varepsilon)\) of \cite{Sch26tor} is a conformal factor built to break that symmetry: each successive eigenfunction enters at its own power of one parameter. In dimension \(2\) the conformal eigenvalue equation is \(L_0 u=\lambda\varphi u\).
+
+The same source treats the flat torus, where the squares of the full conformal eigenbasis separate points for every sufficiently small \(\varepsilon\). On the sphere the analogous separation is a jet computation in spherical harmonics. The diagonal sign pattern contributes only the coincidence set (Theorem~\ref{thm:diagonal}). The antipodal pattern, which is present for every real eigenbasis, has no analytic germ based off the equator (Theorem~\ref{thm:antipode}), poles included, and none on the equator once the degree-\(2\) weight-\(1\) branches are read (Theorem~\ref{thm:equator}). Reflections confined to a coordinate mirror, and half-turns at the axial fixed points, close by Theorems~\ref{thm:mirror} and~\ref{thm:half}. On the parity branches, an off-mirror pair based at an axial point keeps a free azimuthal difference through order \(\varepsilon^4\) (Theorem~\ref{thm:modulus}). The degree-\(2\) harmonic \(3(x^2-y^2)+6xy\) lies in the plane \(m^2=4\), which Theorem~\ref{thm:split} separates from the zonal line and from weight \(1\). Placed after the zonal summand of order \(\varepsilon^4\), it leaves that summand even under the reflection, and its signed jet forces the azimuthal difference to vanish through order \(\varepsilon^3\) (Theorem~\ref{thm:mixed}). Once the squares separate points, Stone--Weierstrass \cite{Sto48} makes the unital algebra they generate uniformly dense in \(C(S^2)\), as on the torus.
+
+A round conformal metric is invariant under a conjugate of the antipodal map, so its squares collide. Theorem~\ref{thm:round} shows that the series leaves that class at order \(\varepsilon^2\). The pure zonal truncation \(1+\varepsilon z\) leaves the antipodal collisions off the equator and still retains the reflections through its axis (Theorem~\ref{thm:zonal}).
+
+\subsection{Results}
+\label{subsec:res}
+
+The background is the unit sphere \(S^2\subset\mathbb{R}^3\) with its round metric \(g_0\) of scalar curvature \(2\). The positive Laplacian is \(L_0=-\Delta_0\), the negative of the geometric Laplacian. Coordinate functions \(x,y,z\) are the restrictions of the ambient coordinates, each of supremum norm \(1\). Spherical harmonics of degree \(\ell\) have eigenvalue \(\mu=\ell(\ell+1)\). The area measure has total mass \(4\pi\).
+
+\begin{theorem}[Series on the sphere]
+\label{thm:series}
+Let \((u_k)_{k\ge 0}\) be a real \(L^2(g_0)\)-orthonormal eigenbasis of \(L_0\), ordered by nondecreasing eigenvalue, with \(u_0\) the positive constant, and let \(\varphi(\varepsilon)\) be the conformal series of \cite{Sch26tor} built from this basis. After an orthogonal transformation of \(\mathbb{R}^3\),
+\begin{equation}
+\label{eqn:phi}
+\varphi(\varepsilon)=1+\varepsilon z+\varepsilon^2 y+\varepsilon^3 x+O(\varepsilon^4).
+\end{equation}
+In dimension \(2\),
+\begin{equation}
+\label{eqn:conformal}
+L_0 u=\lambda\,\varphi\, u.
+\end{equation}
+The ground state is the constants, at eigenvalue \(0\).
+\end{theorem}
+
+\begin{theorem}[Degree-one resolvent]
+\label{thm:resolvent}
+Let \(\psi\) be a coordinate function and let \(e=P|_{S^2}\) be the restriction of a harmonic homogeneous polynomial \(P\) of degree \(\ell\ge 1\). Let \(Q\) be the Euclidean derivative of \(P\) in the direction of \(\psi\). Then
+\begin{equation}
+\label{eqn:resolvent}
+(L_0-\mu)^{-1}(\mu\,\psi\, e)=-\frac12\langle\nabla\psi,\nabla e\rangle=-\frac12\bigl(Q-\ell\,\psi\, e\bigr),
+\end{equation}
+and the right-hand side has no component of degree \(\ell\).
+\end{theorem}
+
+\begin{theorem}[Splitting of a shell]
+\label{thm:split}
+Let \(e\) be an \(L^2\)-normalized spherical harmonic of degree \(\ell\ge 1\) and order \(m\), and let the conformal factor begin \(1+\varepsilon z+\varepsilon^2\psi+O(\varepsilon^3)\) with \(\psi\) of degree one or \(\psi=0\). The mode recursion through \(e\) has \(\lambda_1=0\) and
+\begin{equation}
+\label{eqn:lambda2}
+\lambda_2=\frac{\ell(\ell+1)}{2(2\ell-1)(2\ell+3)}\bigl(\ell(\ell+1)-3m^2\bigr).
+\end{equation}
+The coefficient of \(m^2\) is negative. For \(m_1^2\neq m_2^2\),
+\begin{equation}
+\label{eqn:gap}
+\bigl|\lambda_2(m_1)-\lambda_2(m_2)\bigr|
+=\frac{3\,|m_1^2-m_2^2|}{8}\cdot\frac{4\ell(\ell+1)}{4\ell(\ell+1)-3}.
+\end{equation}
+The second factor is strictly greater than \(1\). Inside the shell, the line \(m=0\) is a simple eigenvalue of this reduced operator. For each fixed degree, the zonal branch through \(P_\ell(z)\) is simple for every sufficiently small \(\varepsilon\neq 0\).
+\end{theorem}
+
+\begin{theorem}[Exit from the round class]
+\label{thm:round}
+Write \(\varphi=e^{2u}\) for the series \eqref{eqn:phi}. Constant curvature \(1\) would require \(L_0 u=\varphi-1\). The coefficient of \(\varepsilon^2\) in \(L_0 u-(\varphi-1)\) is \(\tfrac12-\tfrac32 z^2\), which is not the zero function. The conformal class of \(\varphi(\varepsilon)\,g_0\) is therefore not the round class, for every sufficiently small \(\varepsilon\neq 0\).
+\end{theorem}
+
+The signed test is the one in the separation argument of \cite{Sch26tor}. Real-analytic curves \(a(\varepsilon)\), \(b(\varepsilon)\) on \(S^2\) with
+\[
+U_k\bigl(\varepsilon,a(\varepsilon)\bigr)=\sigma_k\, U_k\bigl(\varepsilon,b(\varepsilon)\bigr),\qquad\sigma_k=\pm 1,
+\]
+for every branch under consideration, have signs independent of \(\varepsilon\). Order zero reads \(u_k(a(0))=\sigma_k u_k(b(0))\). The constant mode forces \(\sigma_0=+1\).
+
+\begin{theorem}[Diagonal pattern]
+\label{thm:diagonal}
+If \(\sigma_k=+1\) for every \(k\), then \(a(0)=b(0)\). The first non-zero coefficient of \(a-b\) vanishes, so \(a\equiv b\).
+\end{theorem}
+
+\begin{theorem}[Zonal factor]
+\label{thm:zonal}
+Let \(\varphi=1+\varepsilon z\). Every reflection in a plane through the \(z\)-axis preserves \(\varphi\). If the background eigenbasis consists of eigenfunctions of one such reflection, each conformal branch keeps that sign, and the squares of the branches agree on every reflection pair.
+
+The antipodal pattern \(\sigma=(-1)^\ell\) has no real-analytic germ based at a point with \(z\neq 0\). On the equator, the order-\(3\) conditions of degrees \(1\), \(2\), and \(3\) are compatible.
+\end{theorem}
+
+\begin{theorem}[Antipodal jet of the series]
+\label{thm:antipode}
+Let \(\varphi\) be the series \eqref{eqn:phi}, and let \(U_\ell(\varepsilon)\) be the zonal branch of degree \(\ell\in\{1,2,3\}\) produced by the mode recursion, with the shell term of order \(\varepsilon\) fixed as in \S\ref{sec:jet}. There is no real-analytic germ of curves with \(b(0)=-a(0)\) along which these three branches obey the antipodal sign pattern. Every base point with \(z\neq 0\) is excluded. On the equator the order-\(3\) conditions of the same three branches are compatible.
+\end{theorem}
+
+\begin{theorem}[Antipodal equator]
+\label{thm:equator}
+Let \(X_2=-3xz\) and \(Y_2=-3yz\). On the equator, after the speed relations imposed by the zonal branches of degrees \(1\), \(2\), and \(3\), the order-\(3\) signed jets \(E_c\) and \(E_s\) of the conformal branches through \(X_2\) and \(Y_2\) satisfy
+\[
+\cos\varphi\, E_c+\sin\varphi\, E_s=-\frac12
+\]
+identically in every speed those relations leave free. The antipodal pattern has no real-analytic germ based on the equator. Both axial pairs are included: \(E_c=-\tfrac12\) at \(\varphi=0\), and \(E_s=-\tfrac12\) at \(\varphi=\pi/2\).
+\end{theorem}
+
+\begin{theorem}[Mirror confinement]
+\label{thm:mirror}
+Let \(\rho\) be the reflection \((x,y,z)\mapsto(x,-y,z)\), and let both curves of a \(\rho\)-signed germ lie on the fixed meridian \(y=0\). The base point lies on the \(x\)-axis. At \((1,0,0)\) the degree-\(2\) sine branch has order-\(4\) signed value \(3\), and at \((-1,0,0)\) the value is \(-3\), once the colatitude speeds have been set by the lower orders. Both values are unchanged by any summand of order \(\varepsilon^4\) that is even under \(\rho\). The symmetric statement, with the cosine branch and the constants \(\pm 3\), holds for the reflection through \(x=0\) and curves confined to that meridian.
+\end{theorem}
+
+\begin{theorem}[Half-turns at the axes]
+\label{thm:half}
+The half-turn about the \(x\)-axis has order-\(3\) eliminant \(\tfrac12\) at \((1,0,0)\) and \(-\tfrac12\) at \((-1,0,0)\). The half-turn about the \(y\)-axis has order-\(3\) eliminant \(-\tfrac{11}{2}\) at \((0,1,0)\) and \(-\tfrac{13}{2}\) at \((0,-1,0)\). Each constant is read from the coordinate branches of degrees \(1\) and \(2\), and neither depends on the coefficient of \(\varepsilon^4\) in \(\varphi\).
+\end{theorem}
+
+\begin{theorem}[Axial modulus]
+\label{thm:modulus}
+Let both curves of a \(\rho\)-signed germ be based at \((1,0,0)\), with \(\rho\) as in Theorem~\ref{thm:mirror}, and write \(\nu_a,\nu_b\) for their azimuthal displacements. Through order \(\varepsilon^4\), and for every degree-\(4\) summand even under \(\rho\), the coordinate branches of degrees \(1\) and \(2\) force
+\[
+t_{p1}=t_{q1}=-\tfrac12,\qquad p_{p1}=p_{q1}=0,\qquad p_{p2}+p_{q2}=1,
+\]
+and do not constrain \(p_{p2}-p_{q2}\). An odd branch sees that difference only through a cubic term in the transverse displacement. The transverse displacement starts at order \(\varepsilon^2\), so the cubic starts at order \(\varepsilon^6\).
+\end{theorem}
+
+\begin{theorem}[Mixed degree-two branch]
+\label{thm:mixed}
+Let \(M_2=3(x^2-y^2)+6xy\), included in the eigenbasis after the zonal summand of order \(\varepsilon^4\). At both \((\pm 1,0,0)\) the corresponding branch has value \(3\), so its sign is \(+\). On the jet of Theorem~\ref{thm:modulus}, and at \((-1,0,0)\) with order-\(2\) azimuthal sum \(-1\), the signed difference is \(6(p_{p2}-p_{q2})\) at order \(\varepsilon^2\) and \(6(p_{p3}-p_{q3})\) at order \(\varepsilon^3\). Both differences vanish. The two curves agree through order \(\varepsilon^3\). These orders do not use the coefficient of \(\varepsilon^4\).
+\end{theorem}
+
+The smallness of \(\varepsilon\) in Theorem~\ref{thm:split} depends on the degree. Theorems~\ref{thm:zonal} and~\ref{thm:antipode} use only degrees \(1\), \(2\), and \(3\), each of which is simple for every sufficiently small \(\varepsilon\neq 0\). Theorems~\ref{thm:equator} and~\ref{thm:half} use the same degrees. The order-\(4\) constants of Theorem~\ref{thm:mirror} use the degree-\(2\) sine and cosine and an even summand of order \(\varepsilon^4\), the place left for that summand by Theorem~\ref{thm:mixed}. Theorem~\ref{thm:mixed} itself uses only orders \(2\) and \(3\).
+
+\section{The series}
+\label{sec:series}
+
+\begin{proof}[Proof of Theorem~\ref{thm:series}]
+The constant eigenfunction of unit \(L^2\) norm is \((4\pi)^{-1/2}\), and dividing by its supremum norm returns \(1\). The first eigenspace is the space of coordinate functions. The identity \(\int_{S^2}x_i x_j\,d\mathrm{vol}=(4\pi/3)\,\delta_{ij}\) makes \(\sqrt{3/(4\pi)}\,x_i\) orthonormal. Each has supremum norm \(\sqrt{3/(4\pi)}\), so dividing by that norm returns the coordinate of supremum norm \(1\). Any ordered orthonormal basis of this space is an orthogonal frame. An element of \(O(3)\) carries the frame to \((z,y,x)\), and the pulled-back metric is the round metric. Replacing \(\varepsilon\) by \(-\varepsilon\) absorbs a global sign on the first frame vector; the remaining signs lie in \(O(3)\).
+
+The general conformal Laplacian of \cite{Sch26tor} has drift coefficient \((d-2)/2\). In dimension \(2\) the drift vanishes, and clearing the positive factor \(\varphi\) gives \eqref{eqn:conformal}. The ground state is unchanged.
+\end{proof}
+
+\section{Resolvent and splitting}
+\label{sec:shell}
+
+\begin{proof}[Proof of Theorem~\ref{thm:resolvent}]
+On the sphere, the tangential gradients of the restrictions satisfy
+\[
+\langle\nabla\psi,\nabla e\rangle=\langle\nabla_{\mathbb{R}^3}\psi,\nabla_{\mathbb{R}^3}P\rangle-(\partial_r\psi)(\partial_r P)=Q-\ell\,\psi\, e,
+\]
+because \(\partial_r P=\ell P\) and \(\partial_r\psi=\psi\). The product rule for \(L_0=-\Delta\) is
+\[
+L_0(fg)=f\,L_0 g+g\,L_0 f-2\langle\nabla f,\nabla g\rangle.
+\]
+Thus \(L_0\psi=2\psi\), \(L_0 e=\mu e\), and
+\begin{align*}
+L_0(\psi e)
+&=\psi\,\mu e+e\cdot 2\psi-2(Q-\ell\,\psi e)\\
+&=(\ell+1)(\ell+2)\,\psi e-2Q.
+\end{align*}
+The function \(Q\) is harmonic and homogeneous of degree \(\ell-1\), so \(L_0 Q=\ell(\ell-1)Q\). Therefore
+\begin{align*}
+L_0(Q-\ell\,\psi e)
+&=\ell(\ell-1)Q-\ell(\ell+1)(\ell+2)\,\psi e+2\ell Q\\
+&=\mu\bigl(Q-(\ell+2)\,\psi e\bigr),
+\end{align*}
+and
+\[
+(L_0-\mu)(Q-\ell\,\psi e)=-2\mu\,\psi e.
+\]
+Hence \((L_0-\mu)^{-1}(\mu\,\psi e)=-\tfrac12(Q-\ell\,\psi e)\). The function \(\psi e\) has parity opposite the parity of \(e\), so this solution has no component in the degree-\(\ell\) harmonics.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+Insert \(u=e+\varepsilon u_1+\varepsilon^2 u_2+\cdots\) and \(\lambda=\mu+\varepsilon\lambda_1+\varepsilon^2\lambda_2+\cdots\) into \eqref{eqn:conformal} with \(\varphi=1+\varepsilon z+\varepsilon^2\psi+O(\varepsilon^3)\) and \(\psi\) of degree one or \(\psi=0\). Order \(\varepsilon\) is
+\[
+(L_0-\mu)u_1=\lambda_1 e+\mu\, z\, e.
+\]
+Multiplication by \(z\) changes degree by \(\pm 1\), so the shell projection of \(z e\) vanishes, \(\lambda_1=0\), and \(u_1=(L_0-\mu)^{-1}(\mu\, z\, e)\) up to a shell vector. Order \(\varepsilon^2\) projects to
+\[
+\lambda_2 e+\mu\, P_\ell(z u_1)+\mu\, P_\ell(\psi\, e)=0.
+\]
+A function of degree one is odd, so its shell matrix element vanishes by parity and \(P_\ell(\psi e)=0\). The case \(\psi=0\) is immediate. Multiplication by \(z\) preserves the order \(m\), and the gauge along \(e\) is zero, so a shell summand of \(u_1\) in any other order does not return to this order. The shell equation is therefore
+\[
+\lambda_2 e+\mu\, P_\ell(z u_1)=0.
+\]
+The normalized couplings are
+\[
+z\, Y_\ell^m=c_+ Y_{\ell+1}^m+c_- Y_{\ell-1}^m,
+\]
+\[
+c_+=\sqrt{\frac{(\ell+1)^2-m^2}{(2\ell+1)(2\ell+3)}},\qquad
+c_-=\sqrt{\frac{\ell^2-m^2}{(2\ell-1)(2\ell+1)}},
+\]
+with the lower coefficient interpreted as zero when \(\ell-1<|m|\). The gaps are \(\lambda_{\ell+1}-\mu=2(\ell+1)\) and \(\mu-\lambda_{\ell-1}=2\ell\). Therefore
+\[
+P_\ell(z u_1)=\mu\Biggl(\frac{c_+^2}{2(\ell+1)}-\frac{c_-^2}{2\ell}\Biggr)e,
+\]
+and \(\lambda_2=-\mu^2 q(m)\) with
+\[
+q(m)=\frac{(\ell+1)^2-m^2}{2(\ell+1)(2\ell+1)(2\ell+3)}-\frac{\ell^2-m^2}{2\ell(2\ell-1)(2\ell+1)}.
+\]
+The constant term is
+\begin{align*}
+q(0)
+&=\frac{1}{2(2\ell+1)}\Biggl(\frac{\ell+1}{2\ell+3}-\frac{\ell}{2\ell-1}\Biggr)
+=\frac{1}{2(2\ell+1)}\cdot\frac{-(2\ell+1)}{(2\ell-1)(2\ell+3)}
+=-\frac{1}{2(2\ell-1)(2\ell+3)}.
+\end{align*}
+The difference is
+\begin{align*}
+q(m)-q(0)
+&=\frac{m^2}{2(2\ell+1)}\Biggl(\frac{1}{\ell(2\ell-1)}-\frac{1}{(\ell+1)(2\ell+3)}\Biggr)
+=\frac{3m^2}{2\ell(\ell+1)(2\ell-1)(2\ell+3)},
+\end{align*}
+the numerator of the difference of fractions being \(3(2\ell+1)\). Hence
+\[
+\lambda_2=-\mu^2 q(0)-\mu^2\bigl(q(m)-q(0)\bigr)
+\]
+is \eqref{eqn:lambda2}. Subtracting values at \(m_1\) and \(m_2\) gives
+\[
+\bigl|\lambda_2(m_1)-\lambda_2(m_2)\bigr|
+=\frac{3\,|m_1^2-m_2^2|\,\ell(\ell+1)}{2(2\ell-1)(2\ell+3)}.
+\]
+The identity \(4\ell(\ell+1)-(2\ell-1)(2\ell+3)=3\) rewrites the coefficient as \eqref{eqn:gap}.
+
+The value at \(m=0\) differs from the value at every \(m\neq 0\). For a fixed degree the unperturbed gap to the neighbouring degrees is positive, while the motion of a shell eigenvalue is of order \(\varepsilon^2\) inside the shell and of order \(\varepsilon\) relative to the neighbouring shells. For every sufficiently small \(\varepsilon\neq 0\) the zonal line is a simple eigenvalue of \(L_{\varphi g_0}\).
+\end{proof}
+
+\section{The round class}
+\label{sec:round}
+
+\begin{proof}[Proof of Theorem~\ref{thm:round}]
+For a conformal metric \(e^{2u}g_0\) on a surface, the Gaussian curvature is \(e^{-2u}(K_0-\Delta u)\) with \(\Delta\) the geometric Laplacian. On the unit sphere \(K_0=1\) and \(\Delta=-L_0\). Curvature \(1\) for every small \(\varepsilon\) forces \(1-\Delta u=e^{2u}\), that is \(L_0 u=\varphi-1\).
+
+The expansion \(\varphi=1+\varepsilon z+\varepsilon^2 y+O(\varepsilon^3)\) gives \(u=\varepsilon z/2+\varepsilon^2(y/2-z^2/4)+O(\varepsilon^3)\). The product rule yields
+\[
+L_0(z^2)=2z\, L_0 z-2|\nabla z|^2=4z^2-2(1-z^2)=6z^2-2,
+\]
+so
+\[
+L_0\bigl(y/2-z^2/4\bigr)=y-\tfrac32 z^2+\tfrac12.
+\]
+The coefficient of \(\varepsilon^2\) in \(L_0 u-(\varphi-1)\) is \(\tfrac12-\tfrac32 z^2\).
+\end{proof}
+
+\section{Signed jets}
+\label{sec:jet}
+
+Throughout this section a germ is a pair of real-analytic curves defined for small \(\varepsilon\), based at a pair of points of \(S^2\). The antipodal pattern assigns to a spherical harmonic of degree \(\ell\) the sign \((-1)^\ell\). It solves the order-zero equations for every real eigenbasis, because \(Y(-p)=(-1)^{\deg Y} Y(p)\).
+
+The zonal branch of degree \(\ell\) is the analytic branch through \(P_\ell(z)\) selected by the splitting of Theorem~\ref{thm:split}. Its mode recursion is normalized so that the coefficient of \(P_\ell\) is \(1\) at order \(0\) and \(0\) at every positive order. Multiplication by \(y\) and by the lower jet produces, at order \(\varepsilon^3\), a shell component in the associated line of order \(m=1\) and sine type. For degrees \(1\), \(2\), and \(3\) that component is cancelled by adding, at order \(\varepsilon\), the shell vector
+\begin{equation}
+\label{eqn:sigma}
+\sigma_\ell=-P_\ell^1(\cos\theta)\,\sin\varphi,
+\end{equation}
+in the Condon--Shortley normalization, and by carrying the correction through orders \(\varepsilon^2\) and \(\varepsilon^3\). With this term, \(\lambda_3=0\) and the eigenvalue equation holds through order \(\varepsilon^3\). The Condon--Shortley convention is \(P_\ell^1(\cos\theta)=-\sin\theta\,\partial_c P_\ell(\cos\theta)\), and \(\partial_\theta=-\sin\theta\,\partial_c\), so
+\begin{equation}
+\label{eqn:shell-derivative}
+\sigma_\ell=-\sin\varphi\,\partial_\theta P_\ell(\cos\theta).
+\end{equation}
+In particular \(\sigma_1=y\). The pure zonal jets, with factor \(1+\varepsilon z\) and with shell vector \(0\), are the normalized solutions of the same recursion. The speed coefficients in their antipodal transport are independent of the degree; only the speed-free remainder depends on it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:diagonal}]
+Order zero and \(\sigma_k=+1\) for every \(k\) give \(u_k(a(0))=u_k(b(0))\). The eigenbasis separates points, so \(a(0)=b(0)\). Let \(\delta\) be the first non-zero coefficient of \(a-b\). The two curves agree below that order, and the inhomogeneous terms of the mode recursion agree at the common base point, so \(\nabla u_k\cdot\delta=0\) for every \(k\). The differentials of \(x\), \(y\), and \(z\) span the cotangent space at every point, including the poles, where \(dz=0\) and \(dx,dy\) span. Thus \(\delta=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zonal}]
+The reflection \((x,y,z)\mapsto(x,-y,z)\) preserves \(z\), hence preserves \(\varphi=1+\varepsilon z\) and the conformal metric. It is an involutive isometry, and it commutes with \(L_{\varphi g_0}\). An eigenbasis of eigenfunctions of the reflection may be continued mode by mode: each branch keeps its sign. The square of a signed eigenfunction agrees at \(p\) and at its reflection.
+
+For the antipodal pattern, work first off the poles, in the coordinate \((\theta,\varphi)\), and write \(c=\cos\theta\), \(s=\sin\theta\). Let the curves have colatitude displacements
+\[
+\varepsilon a_1+\varepsilon^2 a_2+\varepsilon^3 a_3,\qquad\varepsilon b_1+\varepsilon^2 b_2+\varepsilon^3 b_3,
+\]
+and set \(S_j=a_j+b_j\), \(d_1=a_1-b_1\), \(d_2=a_2-b_2\). The branches are zonal, so the azimuthal speeds are absent.
+
+Order \(1\). Theorem~\ref{thm:resolvent} gives \(u_1=\tfrac12 s\,\partial_\theta e\) for a zonal harmonic \(e\). This correction has parity opposite the parity \(\sigma=(-1)^\ell\) of \(e\), so its signed values contribute \(2u_1=s\,\partial_\theta e\). At the antipode, \(\partial_\theta e\) is multiplied by \(-\sigma\), and the signed first derivative of \(e\) contributes \(\partial_\theta e\cdot(a_1+b_1)\). The sum is
+\[
+\partial_\theta e\cdot(a_1+b_1+s)=0.
+\]
+Wherever \(\partial_\theta e\neq 0\) one gets \(S_1=-s\). Both sides vanish where the derivative vanishes, so the same sum solves order \(1\) for every degree.
+
+Order \(2\). The correction \(u_2\) has the parity of \(e\), so its values cancel. With \(S_1=-s\), one has \(a_1^2-b_1^2=-s\, d_1\). The signed second derivative of \(e\) therefore contributes \(-\tfrac12 s\, d_1\,\partial_\theta^2 e\), and the first derivative of \(u_1\) contributes \(d_1\,\partial_\theta u_1\). Differentiating \(u_1=\tfrac12 s\,\partial_\theta e\) gives
+\[
+\partial_\theta u_1-\tfrac12 s\,\partial_\theta^2 e=\tfrac12 c\,\partial_\theta e,
+\]
+so the second-derivative terms cancel and the order-\(2\) identity is
+\[
+\partial_\theta e\cdot S_2+\tfrac12 c\, d_1\,\partial_\theta e=0.
+\]
+Wherever \(\partial_\theta e\neq 0\), \(S_2=-\tfrac12 c\, d_1\). The difference \(d_1\) stays free.
+
+Order \(3\), off the poles and off the equator. Let \(\alpha=\varepsilon a_1+\varepsilon^2 a_2+\varepsilon^3 a_3\) and \(\beta=\varepsilon b_1+\varepsilon^2 b_2+\varepsilon^3 b_3\) be the colatitude displacements, the second curve being based at colatitude \(\pi-\theta\). A jet coefficient of parity \(\sigma\) enters the signed evaluation only through its derivatives: odd-order derivatives add and even-order derivatives subtract. A coefficient of parity \(-\sigma\) contributes twice its undifferentiated value. Impose \(S_1=-s\) and \(S_2=-\tfrac12 c\, d_1\). Differentiating \(u_1=\tfrac12 s\,\partial_\theta e\) gives
+\[
+\partial_\theta u_1=\tfrac12 c\,\partial_\theta e+\tfrac12 s\,\partial_\theta^2 e
+\]
+and
+\[
+\partial_\theta^2 u_1=-\tfrac12 s\,\partial_\theta e+c\,\partial_\theta^2 e+\tfrac12 s\,\partial_\theta^3 e.
+\]
+The coefficient of \(d_2\) therefore collapses to \(\tfrac12 c\,\partial_\theta e\), and the coefficient of \(d_1^2\) collapses to \(-\tfrac18 s\,\partial_\theta e\). In both reductions the derivatives of \(e\) of order greater than one cancel, and the cancellations use only the formula for \(u_1\). The identity that remains is
+\begin{equation}
+\label{eqn:transport}
+\partial_\theta e\Bigl(S_3+\tfrac12 c\, d_2-\tfrac18 s\, d_1^2\Bigr)+\Phi(e)=0,
+\end{equation}
+with speed-free remainder
+\[
+\Phi(e)=-\frac{s^3}{24}\partial_\theta^3 e+\frac{s^2}{4}\partial_\theta^2 u_1-s\,\partial_\theta u_2+2u_3.
+\]
+The coefficients of \(d_2\) and of \(d_1^2\) are the same for every degree. Wherever \(\partial_\theta e\neq 0\), two degrees impose incompatible conditions on \((d_1,d_2,S_3)\) exactly when their remainders \(\Phi\) differ.
+
+For the branch through \(e=\cos\theta\), Theorem~\ref{thm:split} gives \(\lambda_2=\tfrac25\), and \(u_1=\tfrac12(c^2-1)\). The order-\(\varepsilon^2\) source is \(c^3-\tfrac35 c\). Since \((L_0-2)(c^3/10)\) equals that source, removing the shell \(\tfrac{3}{50}c\) gives \(u_2=c(5c^2-3)/50\). The order-\(\varepsilon^3\) source is \(\tfrac15 c^4+\tfrac{12}{25}c^2-\tfrac15\). For \(u_3=Ac^4+Bc^2+D\),
+\[
+(L_0-2)(c^4)=18c^4-12c^2,\qquad
+(L_0-2)(c^2)=4c^2-2,\qquad
+(L_0-2)(1)=-2,
+\]
+so \(18A=\tfrac15\), \(-12A+4B=\tfrac{12}{25}\), and \(-2B-2D=-\tfrac15\). Thus \(A=\tfrac1{90}\), \(B=\tfrac{23}{150}\), \(D=-\tfrac4{75}\), and
+\[
+u_3=\frac{5c^4+69c^2-24}{450}.
+\]
+In particular \(u_3(1)=(5+69-24)/450=\tfrac19\). Since \(u_3\) is even, \(u_3(-1)=\tfrac19\) as well. Substitution into the formula for \(\Phi\) produces \(\Phi=(13c^4+3)/72\). With \(\partial_\theta e=-s\), the speed-free sum is \((13c^4+3)/(72s)\).
+
+For the branch through \(P_2=(3c^2-1)/2\), Theorem~\ref{thm:split} gives \(\lambda_2=\tfrac67\), and \(u_1=\tfrac32 c(c^2-1)\). Then \(6c\,u_1=9c^4-9c^2\), and adding \(\lambda_2 P_2\) to the source produces \(9c^4-\tfrac{54}{7}c^2-\tfrac37\). The identities
+\[
+(L_0-6)(c^4)=14c^4-12c^2,\qquad
+(L_0-6)(c^2)=-2,\qquad
+(L_0-6)(1)=-6
+\]
+give, for \(u_2=Ac^4+Bc^2+D\), the coefficient \(A=\tfrac9{14}\). With that value, \((L_0-6)(Ac^4)\) reproduces the degree-\(4\) and degree-\(2\) parts of the source, and the constant term forces \(B+3D=\tfrac3{14}\). The combination \(c^4-\tfrac67 c^2+\tfrac{3}{35}\) is orthogonal to \(P_2\), and \(c^2=\tfrac13(2P_2+1)\), so the coefficient of \(P_2\) in \(u_2\) is \(\tfrac23\bigl(\tfrac67 A+B\bigr)\). Vanishing of that coefficient forces \(B=-\tfrac67 A=-\tfrac{27}{49}\) and \(D=\tfrac{25}{98}\), so
+\[
+u_2=\frac{63c^4-54c^2+25}{98}.
+\]
+The normalized solution of the next order is
+\[
+u_3=\frac{9c(c^2-1)(7c^2+25)}{392}.
+\]
+The factor \(c^2-1\) gives \(u_3(\pm 1)=0\). Substitution produces \(\Phi=c(c^2-1)(5c^2+1)/8\). With \(\partial_\theta P_2=-3sc\), the speed-free sum is \((c^2-1)(5c^2+1)/(24s)\). The two sums differ by
+\begin{align*}
+S_3^{(1)}-S_3^{(2)}
+&=\frac{13c^4+3-3(c^2-1)(5c^2+1)}{72s}\\
+&=\frac{-2c^4+12c^2+6}{72s}
+=\frac{-c^4+6c^2+3}{36s}.
+\end{align*}
+For \(u=c^2\in[0,1]\) the numerator \(-u^2+6u+3\) has derivative \(-2u+6>0\) and minimum \(3\) at \(u=0\). No choice of \(d_1,d_2,S_3\) meets both degrees.
+
+On the equator, \(\partial_\theta P_2=0\) and the degree-\(2\) identity is vacuous. Degrees \(1\) and \(3\) both reduce to \(S_3=(3 d_1^2+1)/24\).
+
+At a pole the coordinate \(\theta\) is singular, so the same jets are read in the ambient graph. A curve based at the north pole has horizontal jet \(A+\varepsilon B+O(\varepsilon^2)\) in \(\mathbb{R}^3\), and
+\[
+z_N=1-\tfrac12\alpha_N\varepsilon^2-\beta_N\varepsilon^3+O(\varepsilon^4),
+\]
+with \(\alpha_N=|A|^2\) and \(\beta_N=A\cdot B\). At the south pole,
+\[
+z_S=-1+\tfrac12\alpha_S\varepsilon^2+\beta_S\varepsilon^3+O(\varepsilon^4).
+\]
+For degree \(1\), \(\sigma=-1\), \(u_1=\tfrac12(z^2-1)\), \(u_2\) is odd, and \(u_3(1)=u_3(-1)=\tfrac19\). The coefficient of \(\varepsilon^2\) in the signed evaluation is \((\alpha_S-\alpha_N)/2\), so \(\alpha_N=\alpha_S=\alpha\). The coefficient of \(\varepsilon^3\) is \(\tfrac29-\alpha-(\beta_N-\beta_S)\). Vanishing forces
+\[
+\alpha+(\beta_N-\beta_S)=\tfrac29.
+\]
+For degree \(2\), \(\sigma=+1\), \(u_1=\tfrac32 z(z^2-1)\), \(u_2\) is even, and \(u_3(\pm 1)=0\). The coefficient of \(\varepsilon^2\) is \(-\tfrac32(\alpha_N-\alpha_S)\), and the coefficient of \(\varepsilon^3\) is \(-3\bigl(\alpha+(\beta_N-\beta_S)\bigr)\). Vanishing forces \(\alpha+(\beta_N-\beta_S)=0\). The two conditions disagree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:antipode}]
+The shell vector \eqref{eqn:sigma} has the parity of the zonal seed, so its value cancels in the antipodal signed evaluation. Order \(1\) therefore reduces to the pure zonal identity of Theorem~\ref{thm:zonal}: if
+\[
+\theta_a=\theta+\varepsilon\, t_{p1}+\varepsilon^2 t_{p2}+\varepsilon^3 t_{p3}+\cdots,\qquad
+\varphi_a=\varphi+\varepsilon\, p_{p1}+\varepsilon^2 p_{p2}+\cdots
+\]
+and \((t_{q j}, p_{q j})\) are the speeds of the curve based at the antipode, then
+\begin{equation}
+\label{eqn:ord1}
+t_{p1}+t_{q1}=-\sin\theta
+\end{equation}
+everywhere \(\partial_\theta P_\ell\neq 0\). Degree \(1\) enforces \eqref{eqn:ord1} at every point with \(\sin\theta\neq 0\). Degrees \(2\) and \(3\) reproduce a multiple of the same factor, the multiple for degree \(3\) containing \(5\cos^2\theta-1\).
+
+Order \(2\), for each of the three degrees, is a single linear condition on the second colatitude sum. The three conditions agree on the sphere, and they are solved by
+\begin{equation}
+\label{eqn:ord2}
+\begin{aligned}
+t_{p2}+t_{q2}
+&=-\tfrac12\sin\theta\cos\theta-\cos\theta\, t_{p1}\\
+&\qquad+\cos\theta\sin\varphi+\cos\varphi\,(p_{p1}-p_{q1}).
+\end{aligned}
+\end{equation}
+The quantities \(t_{p1}\), \(p_{p1}\), \(p_{q1}\), and \(t_{q2}\) otherwise remain free. The second azimuthal speeds do not appear.
+
+Order \(3\) is linear in \((t_{p3}, t_{q3}, p_{p2}, p_{q2})\). By \eqref{eqn:shell-derivative} the shell vector is \(-\sin\varphi\,\partial_\theta P_\ell\), a trigonometric factor independent of the degree times the same derivative that already governs the zonal transport. The coefficient row of degree \(\ell\) is therefore \(\partial_c P_\ell\) times one universal row. The derivatives are \(\partial_c P_1=1\), \(\partial_c P_2=3c\), and \(\partial_c P_3=\tfrac32(5c^2-1)\). Dividing by \(\partial_c P_\ell\) removes the degree from every term built from the seed, the resolvent, or the shell, and the normalized inhomogeneous terms of two degrees differ by the speed-free remainder of \eqref{eqn:transport}. Off the parallels \(5c^2=1\), and off the poles, the three rows are parallel and non-zero. Eliminating the third-order velocities between degrees \(1\) and \(2\) fixes the azimuthal separation, wherever \(\sin 2\varphi\neq 0\):
+\begin{equation}
+\label{eqn:delta12}
+p_{p1}-p_{q1}
+=-\frac{c\,(c^4-6c^2-3)}{18(c^2-1)\sin 2\varphi}.
+\end{equation}
+The same elimination between degrees \(1\) and \(3\) fixes
+\begin{equation}
+\label{eqn:delta13}
+p_{p1}-p_{q1}
+=-\frac{2c^3(c^2-5)}{45(c^2-1)\sin 2\varphi}.
+\end{equation}
+Their difference is
+\[
+\frac{c\,(c^4-10c^2-15)}{90\sin^2\theta\,\sin 2\varphi}.
+\]
+For \(u=c^2\in[0,1]\) one has \(u^2-10u-15\le -15\). The two values disagree at every point with \(\sin\theta\neq 0\), \(\cos\theta\neq 0\), and \(\sin 2\varphi\neq 0\), including the parallels \(5\cos^2\theta=1\), where \eqref{eqn:delta13} remains the condition imposed by degree \(3\) after its third-order row has dropped out.
+
+On a meridian \(\sin 2\varphi=0\), the coefficient of the azimuthal separation vanishes and the degree-\((1,2)\) eliminant reduces to the transport numerator of Theorem~\ref{thm:zonal},
+\[
+\frac{c\,(c^4-6c^2-3)}{12}.
+\]
+For \(u\in[0,1]\) one has \(u^2-6u-3\le -3\). At every point with \(\cos\theta\neq 0\) the eliminant is non-zero.
+
+It remains to treat the poles. In the graph coordinates used for Theorem~\ref{thm:zonal}, let the first horizontal jets be \((A_x,A_y)\) at the north pole and \((B_x,B_y)\) at the south pole, and write
+\[
+P=A_x^2+(A_y-1)^2-1,\qquad Q=B_x^2+(B_y+1)^2-1.
+\]
+At order \(\varepsilon^2\) both degrees impose the condition \(P=Q\). At order \(\varepsilon^3\) the second jets enter through one common contraction of those jets against the first. The shell vector has the parity of the seed, so it shifts the two degree conditions by the same amount. The remaining discrepancy is the pure zonal one: the degree-\(1\) value of the contraction and the degree-\(2\) value differ by \(\tfrac29=2u_3(1)\), the degree-\(2\) jet of order \(3\) vanishing at both poles. When \(P=-1\) both vectors in the contraction vanish, and degree \(1\) reduces to the non-zero constant \(\tfrac29\).
+
+On the equator the degree-\(2\) order-\(3\) equation reduces to a multiple of \((p_{p1}-p_{q1})\sin\varphi\cos\varphi\), and the equations of degrees \(1\) and \(3\) become one equation. The coefficient of \(t_{p3}+t_{q3}\) in that equation is non-zero, so the third-order colatitude sum solves it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equator}]
+The degree-\(1\) zonal branch, with the shell vector \(\sigma_1=y\), forces the equatorial speeds
+\[
+t_{p1}=\sin\varphi-\tfrac12,\qquad t_{q1}=-\tfrac12-\sin\varphi.
+\]
+Degrees \(2\) and \(3\) fix the higher colatitude speeds of one curve in terms of the speeds they leave free, namely \(p_{p1}\), \(p_{q1}\), and \(t_{p2}\). Write \(\delta=p_{p1}-p_{q1}\) and
+\[
+W=\delta\bigl(\cos\varphi\,(p_{p1}+1)-t_{p2}\bigr).
+\]
+At a fixed equatorial point the combination \(\cos\varphi\, X_2+\sin\varphi\, Y_2\) is \(-3z\) times the degree-one harmonic pointing along that meridian. The two branches have the same value of \(m^2\), so Theorem~\ref{thm:split} gives them the same eigenvalue through order \(\varepsilon^2\), and the combination of the branches is the branch through that harmonic. A rotation about the \(z\)-axis carries every equatorial base point to \(\varphi=0\). After the zonal speed relations the order-\(3\) signed jets are affine in the single free quantity \(W\),
+\begin{align*}
+E_c&=3\sin\varphi\, W-\tfrac12\cos\varphi,\\
+E_s&=-3\cos\varphi\, W-\tfrac12\sin\varphi.
+\end{align*}
+The coefficient of \(W\) is orthogonal to \((\cos\varphi,\sin\varphi)\), and
+\[
+\cos\varphi\, E_c+\sin\varphi\, E_s=-\tfrac12.
+\]
+A zonal summand at order \(\varepsilon^4\) does not change these order-\(3\) jets. At \(\varphi=0\) one has \(E_c=-\tfrac12\), and at \(\varphi=\pi/2\) one has \(E_s=-\tfrac12\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mirror}]
+The degree-\(1\) sine has seed \(-y\). Theorem~\ref{thm:resolvent} contributes \(-\tfrac12 yz\) at order \(\varepsilon\). The order-\(3\) shell of this jet, before a further shell correction, lies along \(z\): multiplication by \(z\) preserves the order \(m\), and the seed has \(m^2=1\). Adding a multiple \(\kappa z\) to the order-\(\varepsilon\) correction changes that shell coefficient by \(\kappa\bigl(\lambda_2(-y)-\lambda_2(z)\bigr)\). Both eigenvalues are given by Theorem~\ref{thm:split}, and \(m^2=1\) is distinct from \(m^2=0\), so the difference is not zero. The uncorrected shell equals \(\tfrac35 z\), hence is not zero, and \(\kappa\) is uniquely determined. The corrected order-\(\varepsilon\) term restricts to a non-zero multiple of \(z\) on the meridian \(y=0\).
+
+On that meridian the seed \(-y\) has vanishing derivative along \(\partial_\theta\). An order-\(\varepsilon\) displacement within the meridian therefore drops out of the signed sum, and the order-\(\varepsilon\) equation at a common base point \(p\) is a non-zero multiple of \(z(p)\). Thus \(p=(\pm 1,0,0)\).
+
+At either axial point the same branches force the azimuthal speeds to vanish and the colatitude speeds through order \(\varepsilon^3\) to vanish, so both curves are stationary through that order. The degree-\(2\) sine is odd under the reflection, and its differential along the meridian vanishes on \(y=0\), so no order-\(\varepsilon^4\) speed remains in the signed sum. The sum equals twice the value of the branch. That value is \(\tfrac32\) at \((1,0,0)\) and \(-\tfrac32\) at \((-1,0,0)\). An even summand \(\psi\) at order \(\varepsilon^4\) contributes the source \(\mu\psi e\) with \(e\) odd, whose resolvent is odd and vanishes on \(y=0\). The constants \(3\) and \(-3\) are unchanged. The reflection through \(x=0\) is the same argument with the coordinates exchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+The half-turn about the \(x\)-axis is \((x,y,z)\mapsto(x,-y,-z)\). It fixes \((\pm 1,0,0)\) and acts as \(-\mathrm{Id}\) on the tangent plane. The odd branches are \(z\) and \(y\) in degree \(1\), and \(-3xz\) and \(xy\) in degree \(2\). The order-\(3\) obstruction is the pair \(z\) with \(-3xz\). After the speed relations below, the signed sums of \(y\) and of \(xy\) agree, and the common condition determines the third transverse speeds.
+
+Both curves are graphs in the tangent coordinates, with the radial coordinate restored by the sphere equation. Let \((a_j)\) and \((b_j)\) be the \(z\)-speeds of the two curves, and let \((c_j)\) and \((d_j)\) be the transverse speeds. The branch through \(z\) has order-\(\varepsilon\) correction \(u_1=y+(z^2-1)/2\). At either point of the \(x\)-axis this equals \(-\tfrac12\), so the signed sum at order \(\varepsilon\) is \(a_1+b_1-1\). The branch through \(y\) has correction \(\tfrac12 yz-z\), which vanishes at both points, so \(c_1+d_1=0\). At order \(\varepsilon^2\) that correction contributes \(-(a_1+b_1)\), and the relation already obtained forces \(c_2+d_2=1\). The branch through \(z\) then forces \(a_2+b_2=0\).
+
+The differential of the seed \(-3xz\) equals \(-3\,dz\) at \((1,0,0)\) and \(+3\,dz\) at \((-1,0,0)\). Through order \(\varepsilon^2\) the signed sums of the corrected branch are the same multiples of the sums for \(z\), so they add no condition.
+
+Order \(3\) at \((1,0,0)\). The constant \(C\) in the order-\(\varepsilon^3\) term, beyond the zonal constant \(D=-\tfrac{4}{75}\), is fixed by the degree-zero balance. The product of the order-\(\varepsilon^2\) factor \(y\) with the shell term \(y\) in \(u_1\) contributes \(2y^2\), of mean \(\tfrac23\). The remaining source terms are odd, or reproduce the zonal source of Theorem~\ref{thm:zonal}, whose mean is zero. The identity \((L_0-2)(y^2/2)=2y^2-1\) has mean \(-\tfrac13\), and \((L_0-2)\) of the zonal solution has mean zero. Thus \(-2C-\tfrac13=\tfrac23\), so \(C=-\tfrac12\).
+
+Set \(L=a_3+b_3+b_1^2-b_1\). The coordinate \(z\) contributes the third speeds. The correction \(u_1\) contributes
+\[
+c_2+d_2+\tfrac12(a_1^2+b_1^2)=1+\tfrac12(a_1^2+b_1^2),
+\]
+and \(a_1+b_1=1\) rewrites the quadratic piece as \(b_1^2-b_1+\tfrac12\). The order-\(\varepsilon^2\) term is the zonal jet \(z^3/10-\tfrac{3}{50}z\) plus \(yz\), and its linear part contributes \(-\tfrac{3}{50}\). At the point the order-\(\varepsilon^3\) term equals \(D+C\), so its contribution to the signed sum is \(-\tfrac{8}{75}-1\). The constants \(+1\) and \(-1\) cancel, and
+\[
+\tfrac12-\tfrac{3}{50}-\tfrac{8}{75}=\tfrac13.
+\]
+The signed sum of the branch through \(z\) is \(L+\tfrac13\).
+
+Every derivative which strikes a speed in the branch through \(-3xz\) carries the seed factor \(-3\), and the undifferentiated terms leave the additive constant \(\tfrac12\). The signed sum is \(-3\bigl(L+\tfrac12\bigr)\). The two branches require \(L=-\tfrac13\) and \(L=-\tfrac12\). In the form \(L-r_1\) and \(\beta(L-r_2)\), with \(\beta=-3\), the eliminant is
+\[
+-\beta(r_1-r_2)=\tfrac12.
+\]
+At \((-1,0,0)\) the degree-\(1\) sum is the same \(L+\tfrac13\), while the seed derivative flips to \(\beta=+3\). The degree-\(2\) sum is \(+3\bigl(L+\tfrac12\bigr)\), and the eliminant is \(-\tfrac12\).
+
+The half-turn about the \(y\)-axis is \((x,y,z)\mapsto(-x,y,-z)\). The obstructing pair is \(z\) with \(-3yz\). The derivative of \(-3yz\) along \(z\) equals \(-3y\), so \(\beta=-3\) at \((0,1,0)\) and \(\beta=+3\) at \((0,-1,0)\). The companion pair \(x\) with \(xy\) determines the third transverse speeds.
+
+At \((0,1,0)\) the correction \(u_1\) equals \(\tfrac12\), so \(a_1+b_1=-1\). The branch through \(x\) has correction \(\tfrac12 xz\), which vanishes at the point, and the transverse speeds sum to zero. The order-\(2\) sums vanish. Along the sphere, \(y+z^2/2=1-x^2/2\), so the order-\(\varepsilon^3\) contribution of \(u_1\) reduces to minus the transverse square. The term \(yz\) contributes \(a_1+b_1=-1\), and the zonal shell \(-\tfrac{3}{50}z\) contributes \(+\tfrac{3}{50}\). At the point, \(y^2/2\) cancels \(C=-\tfrac12\), and the remaining value of the order-\(\varepsilon^3\) term is \(-\tfrac{3}{50}+D=-\tfrac{17}{150}\). Twice that value is \(-\tfrac{17}{75}\). The constant which remains is
+\[
+-1+\tfrac{3}{50}-\tfrac{17}{75}=-\tfrac76.
+\]
+The signed sum of the branch through \(z\) is \(M-\tfrac76\), where \(M\) collects the third \(z\)-speeds and minus the transverse square. The branch through \(-3yz\) has the same speed polynomial scaled by \(\beta=-3\), with additive constant \(3\), so its signed sum is \(-3(M-3)\). Then
+\[
+-\beta\bigl(\tfrac76-3\bigr)=-\tfrac{11}{2}.
+\]
+
+At \((0,-1,0)\) one has \(u_1=-\tfrac32\), so \(a_1+b_1=3\). Along the sphere, \(y+z^2/2=-1+x^2/2+z^2\). After \(a_1+b_1=3\), the quadratic terms in the \(z\)-speeds contribute the constant \(9\) together with \(2b_1^2-6b_1\). The term \(yz\) and the zonal shell contribute \(-3-\tfrac{9}{50}\). Twice the value of the order-\(\varepsilon^3\) term is \(\tfrac{1}{75}\), the contributions \(y^2/2\) and \(C\) having cancelled and \(-\tfrac{3}{50}y+D\) equalling \(\tfrac{1}{150}\). The constants sum to
+\[
+9-3-\tfrac{9}{50}+\tfrac{1}{75}=\tfrac{35}{6}.
+\]
+The degree-\(1\) identity is \(N+\tfrac{35}{6}\), with \(N\) the remaining linear form, and the degree-\(2\) identity is \(3(N+8)\). With \(\beta=+3\),
+\[
+-\beta\bigl(-\tfrac{35}{6}-(-8)\bigr)=-\tfrac{13}{2}.
+\]
+Each identity is an order-\(3\) evaluation. A summand of order \(\varepsilon^4\) in \(\varphi\) first enters the eigenfunction at order \(\varepsilon^4\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:modulus}]
+Even branches have differentials along the meridian, and odd branches have transverse differentials. At \((1,0,0)\) one has \(\partial_\theta z=-1\) and \(\nabla x=0\). Orders \(1\) through \(4\) of \(z\), \(x\), the zonal degree \(2\), and the degree-\(2\) cosine therefore match the colatitude jets and force \(p_{p1}=0\). The degree-\(1\) sine forces the azimuthal sums, and the degree-\(2\) sine forces \(t_{q1}=-\tfrac12\). The order-\(2\) azimuthal sum is then \(1\). The order-\(4\) jets of the four even branches contain no factor of \(p_{p2}-p_{q2}\).
+
+The transverse displacement of each curve starts at order \(\varepsilon^2\). An odd function of the transverse coordinate contains only odd powers. The signed sum of the two curves depends on the azimuthal difference through those powers of degree at least \(3\), and a cubic in a displacement of order \(\varepsilon^2\) starts at order \(\varepsilon^6\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+The summands \(3(x^2-y^2)\) and \(6xy\) are the Condon--Shortley harmonics of degree \(2\) and order \(2\). In spherical coordinates,
+\[
+M_2=3\sin^2\theta\,(\cos 2\varphi+\sin 2\varphi).
+\]
+At both axial points \(\theta=\pi/2\), with \(\varphi=0\) or \(\varphi=\pi\), so the value is \(3\) and the sign in the squared collision is \(+\). The derivatives are
+\[
+\partial_\varphi M_2=6\sin^2\theta\,(\cos 2\varphi-\sin 2\varphi),\qquad
+\partial_\theta M_2=6\sin\theta\cos\theta\,(\cos 2\varphi+\sin 2\varphi).
+\]
+Thus \(\partial_\varphi M_2=6\) and \(\partial_\theta M_2=0\) at both axes, and a first-order colatitude separation drops out of \(M_2\).
+
+The two harmonics share the eigenvalue \(\lambda_2\) of Theorem~\ref{thm:split}. The gauge along \(M_2\) is the same normalization used for the zonal branches. An order-\(\varepsilon\) correction may still be altered by a degree-\(2\) harmonic with a different square \(m^2\), and the response along that harmonic is the gap \eqref{eqn:gap}. The gap is present whenever the two squares differ, so the corrected branch is unique. The orders below are independent of \(\lambda_3\) and of the coefficient of \(\varepsilon^4\).
+
+On the jet of Theorem~\ref{thm:modulus} the colatitude speeds agree and the first azimuthal speeds vanish, so the azimuthal displacements \(\nu\) begin at order \(\varepsilon^2\). At \((-1,0,0)\) the same jet, with order-\(2\) azimuthal sum \(-1\), has those two properties. Near either axis, with colatitude displacement \(t\),
+\[
+M_2=3\bigl(1+2\nu-t^2+O(\nu^2,t^2\nu,t^4)\bigr).
+\]
+The signed difference of sign \(+\) receives \(6(\nu_a-\nu_b)\) from the linear term. The azimuthal sum first appears in the quadratic terms, at order \(\varepsilon^4\). Agreement of the colatitude speeds pushes \(t_a^2-t_b^2\) past order \(\varepsilon^3\) as well. The order-\(\varepsilon\) correction takes the same value at the common base point, and its first contribution to the difference is proportional to the order-\(\varepsilon^2\) azimuthal separation. The order-\(\varepsilon^2\) identity sets that separation to zero, and the correction drops out of order \(\varepsilon^3\). The signed difference therefore reduces to \(6(p_{p2}-p_{q2})\) at order \(\varepsilon^2\) and to \(6(p_{p3}-p_{q3})\) at order \(\varepsilon^3\). Both coefficients are the azimuthal derivative \(6\), so both separations vanish and the two curves agree through order \(\varepsilon^3\).
+\end{proof}
+
+\doclicenseThis
+\printbibliography
+\end{document}
