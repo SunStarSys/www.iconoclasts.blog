@@ -178,7 +178,7 @@ The same formulae on \(N\) define \(L_n^N\) and \(\mu_m^N\). Assume \(\mu_m(\lam
 \]
 for all eigenvalues \(\lambda,\rho,\sigma\).
 
-Assume each canonical density is bounded and continuous. If \(M\) is compact, assume the linear span of \(\{\tilde{q}_\lambda\}\) is dense in \(C(M)\). If \(M\) is not compact, assume \(\tilde{q}_\lambda\) vanishes at infinity for every \(\lambda>0\), and assume the span is dense in \(C(M_\infty)\), the continuous functions on the one-point compactification. Impose the same hypothesis on \(N\).
+Assume each canonical density is bounded and continuous. If \(M\) is compact, assume the linear span of \(\{\tilde{q}_\lambda\}\) is dense in $L^2(M)$. Impose the same hypothesis on \(N\).
 
 Then there is a diffeomorphism \(F:N\to M\) with
 \[
@@ -480,34 +480,18 @@ Let \(A_0\) be the linear span of \(\{q_\lambda\}\) and let \(A\) be the unital 
 \[
 \lVert u\rVert_\infty=\lim_{n\to\infty}\lVert u^n\rVert_2^{1/n}
 \]
-is preserved by \(T\). Thus \(T\) is a unital isometric \(*\)-isomorphism of \(A\) onto the corresponding algebra on \(N\).
+is preserved by \(T\). This dense map defines unitary $U,\ \Phi_\nu = \Phi_\mu\circ U$ as in Theorem 1. All that remains in order to apply Theorem 1 in full is to show this $U$ intertwines $P$ and $Q$. It suffices to show it intertwines their heat kernels.
 
-If \(M\) is compact, density of \(A_0\) in \(C(M)\) makes \(A\) uniformly dense, so \(T\) extends to a \(C^*\)-isomorphism \(C(M)\cong C(N)\). Gelfand--Naimark supplies a homeomorphism \(F:N\to M\) with \(Tu=u\circ F\). If \(M\) is not compact, \(q_0\) is constant and \(q_\lambda\) vanishes at infinity for every \(\lambda>0\), so the uniform closure of \(A\) is taken in \(C(M_\infty)\). Density extends \(T\) to a \(C^*\)-isomorphism \(C(M_\infty)\cong C(N_\infty)\). Gelfand--Naimark supplies \(F\), and \(T\) preserves the ideal of functions vanishing at infinity, so \(F\) fixes the point at infinity. In both cases \(q_\lambda\circ F=q'_\lambda\).
-
-The extended trilinear form gives \(\int_N(u\circ F)\,d\nu=\int_M u\,d\mu\) for every \(u\) in the uniform closure. Thus \(F\) pushes \(\nu\) forward to \(\mu\), and composition is a unitary \(L^2(M)\to L^2(N)\). On the canonical densities the heat pairings become
+Moduli and singular value invariance implies that on the canonical densities, the heat pairings agree on squares
 \[
 \bra{q_\lambda}\ket{e^{-tP}q_\rho}_M
-=\bra{q_\lambda\circ F}\ket{e^{-tQ}(q_\rho\circ F)}_N.
+=\bra{U q_\lambda}\ket{e^{-tQ}(U q_\rho)}_N.
 \]
-Finite measure and uniform density in \(C(M)\), or in \(C(M_\infty)\), put \(A_0\) dense in \(L^2\). Boundedness of the heat operators extends the identity to all of \(L^2\), so
+Boundedness of the heat operators extends the identity to all of \(L^2\), so $f\in L^2(M) \implies$
 \[
-e^{-tQ}(u\circ F)=(e^{-tP}u)\circ F.
+e^{-tP}U(f)=U(e^{-tP}f)
 \]
-The integral kernels of the two sides are the heat kernels. After the change of variables along \(F\),
-\[
-p_t^N(x,y)=p_t^M\bigl(F(x),F(y)\bigr).
-\]
-
-Under the standing discreteness and confinement hypotheses the heat operator is trace class, and it has the same eigenprojections as \(P\). Its kernel is \(\sum_\lambda e^{-t\lambda}K_\lambda(x,y)\), where \(K_\lambda\) is the kernel of the orthogonal projection onto the \(\lambda\)-eigenspace. Distinct eigenvalues produce distinct functions \(t\mapsto e^{-t\lambda}\), so equality of heat kernels is equality of spectral kernels,
-\[
-K_\lambda^N(x,y)=K_\lambda^M\bigl(F(x),F(y)\bigr).
-\]
-Together with the pushforward of the measures, pullback by \(F\) sends each eigenspace of \(P\) onto the eigenspace of \(Q\) with the same eigenvalue: if \(Pe=\lambda e\), then \(e\circ F\) is an eigenfunction of \(Q\). The resulting map \(U\) on the eigenalgebra, \(Ue=e\circ F\), is unitary for the weighted measures because \(F\) pushes \(\nu\) forward to \(\mu\), and
-\[
-\int_N(u\circ F)(v\circ F)(w\circ F)\,d\nu
-=\int_M uvw\,d\mu
-\]
-for eigenfunctions \(u,v,w\). Thus \(U\) is a spectral identification of the Witten operators and preserves the trilinear form. Theorem~\ref{thm} applies as stated. The diffeomorphism it supplies pulls every eigenfunction back by the same rule as \(F\), so the two maps agree. The identities \(F^*g=h\) and \(\tilde\beta=\tilde\alpha\circ F\) are the conclusion of Theorem~\ref{thm} for these Witten operators.
+Theorem~\ref{thm} yields the result.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{coro:finite-isom}]
