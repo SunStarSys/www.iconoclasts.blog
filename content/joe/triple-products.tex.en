@@ -406,16 +406,14 @@ Since the homogeneous metric case for $n>6$ is presently unsettled, performing t
 
 For compact Abelian Lie Groups, these vector spaces $\mathscr V_\alpha$ are all one-dimensional, so their situation is entirely similar to the spectral decomposition of multiplicity-1 Laplacians above.  More on this in the Example below.
 
-Getting back to the Corollary~\ref{coro-1}, we observe that the proof involves establishing this implication:
-
+Getting back to Corollary~\ref{coro-1}, the phase relating the two bases is the ratio of diagonal slots
 \begin{equation}
 \label{fml}
-z_k = M_0^{i,\bar i,k} / M_1^{i,\bar i,k} \,\, \forall i,k\in\mathbb{N},\, ⋺ M_0^{i,\bar i,k} \ne 0 \, \implies
-\exists r,s,t \in \mathbb{N}\ ⋺\ \frac{M_0^{i,j,k}}{M_1^{i,j,k}} = \frac{M_0^{r,\bar r,i}M_0^{s,\bar s,j}\bar M_0^{t,\bar t,k}}{M_1^{r,\bar r,i}M_1^{s,\bar s,j}\bar M_1^{t,\bar t,k}}\,.
+z_k = \frac{M_0^{i,\bar i,k}}{M_1^{i,\bar i,k}},
 \end{equation}
-We may hope that for any given $k>0$, $M_0^{i,\bar i,k}$ cannot be identically $0$ for all $i$, since it is a generically true condition, but false for specific cases like the flat tori case covered in the Example below. A higher-level way of looking at this condition is to note that such a hope-violating $k$ would have $\bar e^k$ in the kernel of the adjoint map $[M^{i,\bar i,k}]^*$. Furthermore, the Formula~\ref{fml} for $z_k$ requires both $i$-independence, and sufficiency, to establish the basis map $e_0^i \mapsto z_i e_1^i$ preserves $\set{M_0^{i,j,k}}$.
+at any index $i$ for which the slot is nonzero. Section~\ref{sec:proof-of-coros} shows that agreement of the products $M^{i,\bar i,k}\overline{M^{j,\bar j,k}}$ makes this ratio independent of $i$, and that the basis map $e_0^i\mapsto\bar z_i e_1^i$ preserves $\set{M^{i,j,k}}$.
 
-We sketch a proof of Corollary~\ref{coro-1} (sufficiency) below the next set of formulae.
+A mode with $M^{i,\bar i,k}=0$ for every $i$ would place $\bar e^k$ in the kernel of the adjoint $[M^{i,\bar i,k}]^*$. Density of the squares rules that out. It does occur for the flat tori in the Example below, where that density fails.
 
 Nevertheless, let us compute some relevant identities so some intrepid future researcher can dig into this generalized conjecture. Here $v\cdot w$ is the Riemannian cometric:
 
@@ -465,26 +463,67 @@ is an explicit (if cumbersome) series in $\{\lambda_a,M^{a,b,c}\}$.
 \section{Proof of Corollaries}
 \label{sec:proof-of-coros}
 \begin{proof}
-
-Now consider the famous associativity relations from Conformal Field Theory:
-
+Take a real orthonormal eigenbasis, and write squares as \((e^i)^2\). The diagonal slot is the Fourier coefficient
+\[
+M^{i,i,k}=\int_M(e^i)^2 e^k\,\sqrt{g}\,dx,
+\]
+so
+\[
+(e^i)^2=\sum_k M^{i,i,k}e^k.
+\]
+Orthonormality gives the Gram matrix of the squares:
+\begin{equation}
+\label{eqn:gram}
+G_{ij}
+=\int_M(e^i)^2(e^j)^2\,\sqrt{g}\,dx
+=\sum_k M^{i,i,k}M^{j,j,k}.
+\end{equation}
+The same contraction in a complex basis is the associativity identity
 \begin{equation}
 \label{assoc}
-\begin{aligned}
-e^ie^je^k = \sum_\ell\bra{e^ie^j}\ket{\bar{e^k}e^\ell}e^\ell &= \sum_{\ell,r} M^{i,j,r}\bar M^{\bar k,\ell,r}e^\ell\\
-&= \sum_{\ell,r} M^{i,k,r}\bar M^{\bar j,\ell,r}e^\ell\ \therefore\\
-i = \bar j, \ell = k\text{ and relabeling } \implies \\
-\sum_r M^{i,\bar i,r}\bar M^{j,\bar j,r} &= \sum_r |M^{i,j,r}|^2
-\end{aligned}
+\sum_r M^{i,\bar i,r}\overline{M^{j,\bar j,r}}=\sum_r|M^{i,j,r}|^2.
 \end{equation}
+For a real basis the two right-hand sides agree, and both equal \(G_{ij}\).
+When the spectrum is simple, each block \(M_{\lambda_i\lambda_j\to\lambda_r}\) is one-dimensional, and its singular value is \(|M^{i,j,r}|\). Associativity therefore writes the Gram entry as a sum of squares of those singular values,
+\[
+G_{ij}=\sum_r|M^{i,j,r}|^2.
+\]
+A phase \(e^\ell\mapsto w_\ell e^\ell\), with \(|w_\ell|=1\), multiplies the slot \(M^{i,\bar i,k}\) by \(\bar w_k\). The product \(M^{i,\bar i,k}\overline{M^{j,\bar j,k}}\) is multiplied by \(w_k\bar w_k=1\). These products are invariants of the basis. The hypothesis that they agree on the two manifolds is a comparison of invariants. In particular
+\[
+\int_M|e^i|^2|e^j|^2=\sum_k M^{i,\bar i,k}\overline{M^{j,\bar j,k}}
+\]
+agrees, and the diagonal moduli agree: \(|M_0^{i,\bar i,k}|=|M_1^{i,\bar i,k}|\). Whenever the slot is nonzero, the ratios \(\zeta_i=M_0^{i,\bar i,k}/M_1^{i,\bar i,k}\) and \(\zeta_j\) therefore satisfy \(\zeta_i\bar\zeta_j=1\). Both lie on the circle, so \(\zeta_i=\zeta_j\). The ratio is independent of the row. This is the phase of Formula~\ref{fml},
+\[
+z_k=\frac{M_0^{i,\bar i,k}}{M_1^{i,\bar i,k}},
+\]
+and the columns match by that one factor,
+\[
+M_0^{i,\bar i,k}=z_k\,M_1^{i,\bar i,k}.
+\]
+Density of the squares keeps the column from vanishing, so \(z_k\) is defined for every \(k\). On a real basis each \(z_k\) is a sign.
 
-Corollary~\ref{coro-1} follows from the fact that $z_k\in U_1$ is well-defined under its presumed hypotheses, and the prior observation that the bounded, trilinear operators defined by $z_iz_j\bar z_kM_1^{i,j,k}$ and $M_0^{i,j,k}$ are both associative, and agree with pointwise function multiplication by squares of absolute values of eigenfunctions, the linear span of which is dense in $\mathscr H$. So they agree everywhere. This completes the proof of Corollary~\ref{coro-1}.
+Gram–Schmidt, applied to the ordered family of squares, uses only the entries \(G_{ij}\). The coefficient of \(|e^m|^2\) in the \(n\)th Gram–Schmidt vector is a fixed rational function of those entries. The same products on both manifolds therefore produce the same coefficients. Call the resulting vectors \(g_n\) on the first manifold and \(h_n\) on the second. The assignment \(g_n\mapsto h_n\) is an isomorphism of the two constructions.
 
-Corollary~\ref{coro-2}If for some choice of $i,j,k$, the product $M^{i,\bar i,k} \bar M^{j,\bar j,k}$ disagreed between bases, it would disagree in every pair of bases.
+Density of the squares makes \(\{g_n\}\) an orthonormal basis of \(L^2\). The vectors are real-valued. With \(\bra{f}\ket{u}=\int f\,\bar u\,\sqrt{g}\,dx\),
+\[
+\bra{g_n}\ket{e_0^k}
+=\sum_m a_{nm}(G)\,M_0^{m,\bar m,k}
+=z_k\,\bra{h_n}\ket{e_1^k},
+\]
+and the expansion coefficient is the conjugate,
+\[
+\bra{e_0^k}\ket{g_n}=\bar z_k\,\bra{e_1^k}\ket{h_n}=\bra{\bar z_k e_1^k}\ket{h_n}.
+\]
+The coefficients of \(e_0^k\) and of \(\bar z_k e_1^k\) in the two Gram bases are the same numbers.
 
-Why? Since generic manifolds can be presumed to also have multiplicity-1 spectra, this reduces the full symmetry group to $U_1^\infty$ where these products are invariants, contradicting Theorem~\ref{thm}. Further reduction to $\mathbb{Z}_2^\infty$ via real-valued bases ensures the products are real-valued. This establishes the necessity of the hypothesis, and completes the proof of Corollary~\ref{coro-2}.
+Each Gram vector is the same linear combination of squares. The three-square integrals of Corollary~\ref{coro-1} are the structure constants of those squares, so \(\int g_ng_pg_q\) agrees with \(\int h_nh_ph_q\). Expanding the product gives
+\[
+M_0^{i,j,k}
+=\bar z_i\,\bar z_j\,z_k\,M_1^{i,j,k}.
+\]
+The rephased basis \(\tilde e_1^i=\bar z_i e_1^i\) is the \(U_1^\infty\) action from the discussion above, the phase for which \(M_0^{i,j,k}=w_i w_j\bar w_k M_1^{i,j,k}\) with \(w_k=\bar z_k\). Theorem~\ref{thm} supplies the isometry.
 
-Further, the arguments in the proof of Corollary~\ref{coro-1} are valid even when the manifolds are non-isospectral, so we can represent the basis map as a homeomorphism if and only if the products match in the generic case above. Isospectrality then becomes equivalent to this homeomorphism being promoted to a Riemannian isometry -- due to Sobolev norm equivalence on the corresponding Fourier coefficients (realizing it as a diffeomorphism), and leading to principal symbol preservation on the Laplacians for full isometry as in the proof of the Theorem.
+Under Corollary~\ref{coro-2} the same phase is a sign, \(z_k=\pm 1\), so \(\bar z_k=z_k\) and \(M_0^{i,j,k}=z_iz_jz_k M_1^{i,j,k}\). Simplicity makes \(G_{ij}\) the sum of the squares of the singular values \(|M^{i,j,r}|\), the products \(M^{i,i,k}M^{j,j,k}\) are the real values of the products in Corollary~\ref{coro-1}, and the three-square integrals are the inherited integrals on the squares. The Gram basis is unchanged, and the coefficients of \(e_0^k\) and of \(z_k e_1^k\) agree.
 \end{proof}
 \begin{remark}[Associativity and Crossing] Suppose a compact Riemannian manifold $M$ carries a smooth right $G$-action by isometries, with $G$ a connected Lie group, so that the Laplace–Beltrami operator commutes with the action and $L^2(M)$ decomposes into unitary representations of $G$. The associativity identity (in a real basis)
 $$\sum_k M^{i,j,k}M^{\ell,m,k}=\sum_k M^{j,\ell,k}M^{i,m,k}$$
